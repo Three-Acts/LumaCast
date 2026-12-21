@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { createApiClient } from "@three-acts/sdk";
 import type { ContentEnvironment } from "./source";
 
@@ -67,6 +67,15 @@ export async function startPublicationCheck(env: ContentEnvironment, features: r
   const before = await read();
   return async (output: URL) => {
     if (await read() !== before) throw new Error("Published content changed while the website was building. Rebuild to use one revision.");
-    await writeFile(new URL("three-acts-publication.json", output), before + "\n", "utf8");
+    // Identify what the compiled homepage actually rendered. A revision alone
+    // cannot distinguish the original launch copy from published CMS rows.
+    let marker = before;
+    if (env.PUBLIC_WORKSPACE === "three-acts" && env.PUBLIC_SITE === "lumacast") {
+      const html = await readFile(new URL("index.html", output), "utf8");
+      if (/<html[^>]* data-three-acts-content="launch"/.test(html)) {
+        marker = JSON.stringify({ ...JSON.parse(before), homepageSource: "launch" });
+      }
+    }
+    await writeFile(new URL("three-acts-publication.json", output), marker + "\n", "utf8");
   };
 }

@@ -129,7 +129,7 @@ export function prepare(input: Input, revision?: string) {
         throw new Error("Check filenames against the latest release");
     }
   }
-  return { ...content, page, latest, paths };
+  return { ...content, page, latest, paths, usesLaunchCopy: bootstrap };
 }
 
 export function sections(body: string) {

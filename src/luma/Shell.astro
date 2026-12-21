@@ -16,7 +16,7 @@ interface Props {
 const { title, summary, kind, detail } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const docs = kind === "docs";
-const [{ links, page }, settings, { seo }] = await Promise.all([
+const [{ links, page, usesLaunchCopy }, settings, { seo }] = await Promise.all([
   loadSite(),
   loadSiteSettings(),
   staticPageMeta(path, { title, description: summary }),
@@ -36,7 +36,7 @@ const defaults =
 ---
 
 <!doctype html>
-<html lang={resolved.locale} data-site-locale={settings.locale}>
+<html lang={resolved.locale} data-site-locale={settings.locale} data-three-acts-content={usesLaunchCopy ? "launch" : "cms"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" data-page-defaults={defaults} />
