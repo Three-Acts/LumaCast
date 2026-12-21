@@ -35,8 +35,11 @@ const fixture = {
 };
 
 test("managed staging rejects a newer snapshot between review and build", async (t) => {
-  const request = { ...env, API_ORIGIN: "https://api.example", SOURCE_STAGING_REVISION: marker.revision };
-  const response = t.mock.method(globalThis, "fetch", async () => Response.json({ ok: true, data: fixture }));
+  const request = { ...env, API_ORIGIN: "https://api.example", SOURCE_STAGING_REVISION: marker.revision, VERCEL_DEPLOYMENT_ID: "dpl_example" };
+  const response = t.mock.method(globalThis, "fetch", async (_url: unknown, init?: RequestInit) => {
+    assert.equal(new Headers(init?.headers).get("x-staging-deployment"), "dpl_example");
+    return Response.json({ ok: true, data: fixture });
+  });
   assert.equal((await readStaging(request)).revision, marker.revision);
   response.mock.mockImplementation(async () => Response.json({ ok: true, data: { ...fixture, revision: crypto.randomUUID() } }));
   await assert.rejects(readStaging(request), /revision changed/);
