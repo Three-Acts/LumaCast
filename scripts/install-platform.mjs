@@ -46,6 +46,9 @@ async function githubApi(url, accept) {
 let assets;
 async function acquire(name, target, stage) {
   if (local) return copyFile(resolve(local, name), target);
+  // The private LumaCast repo includes the exact build artifact for CI and Vercel.
+  const bundled = join(root, "vendor", name);
+  if (await matchesDigest(bundled, artifacts[name])) return copyFile(bundled, target);
   if (offline) throw new Error(`Verified platform archive is missing in offline mode: ${name}`);
 
   if (token) {

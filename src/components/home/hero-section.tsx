@@ -1,3 +1,4 @@
+import { site } from "../../site";
 import { siteCapabilities } from "../../site-capabilities";
 import { Section } from "../layout/section";
 import { Button } from "../ui/button";
@@ -20,7 +21,7 @@ export function HeroSection({ coverImage }: HeroSectionProps) {
     <div className="pb-2xl pt-6xl">
       <Section.Container>
         <div className="mx-auto max-w-measure text-center">
-          <Typography.Display>The client website template that ships production-ready.</Typography.Display>
+          <Typography.Display>{site.name}</Typography.Display>
           <Typography.Lede className="mx-auto mt-xl max-w-narrow">
             {siteCapabilities.commerce
               ? "A static Astro site with a storefront, journal, forms and accounts. Connect it to your workspace in the shared CMS when you’re ready to publish."

@@ -83,7 +83,7 @@ export async function staticPageMeta(path: string, fallback: { title: string; de
 export function homeMeta(): Promise<PageMeta> {
   return staticPageMeta(
     "/",
-    { title: "The client website template that ships production-ready", description: site.description },
+    { title: "Home", description: site.description },
     { changefreq: "weekly", priority: 1 }
   );
 }

@@ -1,6 +1,7 @@
 name: Web checks
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -21,11 +22,35 @@ jobs:
           node-version: 24
           cache: npm
       - name: Verify and stage the pinned platform SDK release
-        env:
-          THREE_ACTS_RELEASE_READ_TOKEN: ${{ secrets.THREE_ACTS_RELEASE_READ_TOKEN }}
-        run: node scripts/install-platform.mjs
+        run: node scripts/install-platform.mjs --offline
       - run: npm ci --no-audit
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
+      - name: Check the published Source content and canonical URL
+        run: cp .env.example .env && THREE_ACTS_RELEASE=1 npm run build
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: lumacast-production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
+          audience: https://github.com/Three-Acts
+      - name: Deploy the website to Vercel
+        run: npx --yes vercel@69.6.1 deploy --prod --yes

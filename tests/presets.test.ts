@@ -74,7 +74,7 @@ test("Astro profiles generate only the selected routes, links and client bundles
       const home = await readFile(join(outDir, "index.html"), "utf8");
       const sitemap = await readFile(join(outDir, "sitemap.xml"), "utf8");
       const jsFiles = (await readdir(join(outDir, "_astro"))).filter((file) => file.endsWith(".js"));
-      assert.match(home, /client website template/i);
+      assert.match(home, /<h1[^>]*>LumaCast<\/h1>/i);
       assert.equal(/newsletter-form\.[\w-]+\.js/.test(home), profile.forms, name);
       assert.equal(jsFiles.some((file) => /^(newsletter|contact|inquiry)-form\./.test(file)), profile.forms, name);
       assert.equal(jsFiles.some((file) => file.startsWith("site-analytics.")), profile.analytics, name);

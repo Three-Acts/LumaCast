@@ -5,21 +5,15 @@ export type FooterNavGroup = { title: string; links: NavLink[] };
 
 export type OpeningHours = { days: string; hours: string };
 
-/**
- * Brand fallbacks for the Three Acts template's own site — the template
- * selling itself. The layout renders these values when the API returns
- * no `site-settings` record. `lib/seo.ts`
- * and `page-meta` read `name`/`url`/`description`/`locale`/
- * `twitter` — keep those keys stable. A client fork edits this file.
- */
+/** Brand defaults used until site settings are published in Source. */
 export const site = {
-  name: "Three Acts",
+  name: "LumaCast",
   // `site` from astro.config.mjs (sourced from VITE_SITE_URL at build time,
   // derived from the Vercel project on production, or thrown on a
   // misconfigured production build — see astro.config.mjs `resolveSiteUrl`).
   url: (import.meta.env?.SITE ?? "").replace(/\/+$/, ""),
   description:
-    "An Astro website template with a storefront, journal, forms and accounts. Connect your site to its workspace in the shared CMS.",
+    "LumaCast website preview.",
   locale: "en_US",
   twitter: "@threeacts",
   email: "hello@threeacts.dev",

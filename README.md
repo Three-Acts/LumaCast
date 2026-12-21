@@ -1,15 +1,26 @@
-# Three Acts Web
+# LumaCast
 
-An Astro template for Three Acts websites. It generates published editorial pages as HTML and runs forms, accounts and commerce through the shared platform API and the official SDK. Each website owns its presentation and connects to its own registered site. [Three Acts Source](https://github.com/Three-Acts/three-acts-source) · [Three Acts API](https://github.com/Three-Acts/three-acts-api) · [Three Acts SDK](https://github.com/Three-Acts/three-acts-sdk)
+[Website](https://lumacast-tawny.vercel.app) · [Source](https://source.threeacts.dev/workspaces/three-acts/lumacast) · [Vercel](https://vercel.com/craig-chihururu/lumacast) · [Web checks](https://github.com/Three-Acts/LumaCast/actions/workflows/ci.yml)
 
-## Create a website
+LumaCast starts with the [Three Acts Web](https://github.com/Three-Acts/three-acts-web) Astro template. Its editorial content comes from the `lumacast` website in the Three Acts workspace and LumaCast project. Site settings are in `src/site.ts` and the design is still the template default.
 
-1. Use the GitHub template to create the website repository. Run `npm run bootstrap` and `npm run dev` with Node.js 24.
-2. Choose the website's capabilities in Source. Update the brand in `src/site.ts`, the visual tokens in `src/theme.css`, and the pages and views for the new site. Optional routes are under `src/feature-pages/`. [Review sample offers, support wording and the optional licence pilot](docs/sample-offers.md).
-3. Register the client workspace, project and website in Source, then configure editor access and the site’s build hook on the API. Use the immutable workspace key and the site slug in the website configuration.
-4. Connect the website to the correct API and media origins. Run the checks below, deploy `dist/`, and verify a publish and rebuild before handoff.
+## Run locally
 
-The default `CONTENT_SOURCE=mock` runs on this template's published demo fixture without service credentials. A demo with a registered runtime API reads that site's capabilities even while the content is local. Its example account, form and checkout operations still need a running local API. [Upgrade the platform SDK](#install-and-upgrade).
+Use Node.js 24. On a fresh checkout, run the following commands.
+
+```sh
+cp .env.example .env
+npm run bootstrap
+npm run dev
+```
+
+The example settings are public identifiers. Use `CONTENT_SOURCE=mock` to develop with sample content offline. A production build reads published content from the shared API. Keep the website repository private because it includes the approved SDK package.
+
+## Deploy
+
+Push to `main` or select **Web checks → Run workflow → main** to rebuild the site from published content. The checks run lint, type checking, tests and a production build. The deploy job exchanges its GitHub identity for short-lived access to the LumaCast Vercel project. It uses the repository variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. The Vercel policy checks the repository, branch and workflow path.
+
+A rebuild cannot publish a draft. The optional verified publishing workflow in Source requires additional configuration on the API. Keep the public values in `.env.example` and Vercel aligned when changing domains and update the API verification origin.
 
 ## Hand a static page to an editor
 
@@ -48,7 +59,7 @@ Add `analytics` only where enabled for the site and configure the measurement pr
 
 ## Install and upgrade
 
-Run `npm run bootstrap` on a clean checkout. The installer downloads the approved SDK release pinned in `platform-release.json`, verifies its SHA-256 and installs the lockfile. Local development can use the signed-in GitHub CLI. Set `THREE_ACTS_RELEASE_READ_TOKEN` as a CI or Vercel build secret with read access to the private SDK release. To use a locally built copy with the pinned digest, set `THREE_ACTS_RELEASE_DIR`. Update the release manifest and regenerate the npm lockfile together when adopting a new release. [SDK release instructions](https://github.com/Three-Acts/three-acts-sdk)
+The installer verifies the SDK in `vendor/` against the SHA-256 in `platform-release.json` before installing from the lockfile. Update the archive, manifest and lockfile together when upgrading. The signed-in GitHub CLI can download a new release locally. [SDK release instructions](https://github.com/Three-Acts/three-acts-sdk)
 
 ## Environment
 
