@@ -34,6 +34,17 @@ const fixture = {
   redirects: [{ sourcePath: "/previous", targetUrl: "/about", statusCode: 301, permanent: true }]
 };
 
+test("managed staging rejects a newer snapshot between review and build", async (t) => {
+  const request = { ...env, API_ORIGIN: "https://api.example", SOURCE_STAGING_REVISION: marker.revision, VERCEL_DEPLOYMENT_ID: "dpl_example" };
+  const response = t.mock.method(globalThis, "fetch", async (_url: unknown, init?: RequestInit) => {
+    assert.equal(new Headers(init?.headers).get("x-staging-deployment"), "dpl_example");
+    return Response.json({ ok: true, data: fixture });
+  });
+  assert.equal((await readStaging(request)).revision, marker.revision);
+  response.mock.mockImplementation(async () => Response.json({ ok: true, data: { ...fixture, revision: crypto.randomUUID() } }));
+  await assert.rejects(readStaging(request), /revision changed/);
+});
+
 test("staging refuses untrusted origins, short credentials, drafts and snapshots from any other site", async (t) => {
   const api = { ...env, API_ORIGIN: "https://api.example" };
   const stagingFetch = t.mock.method(globalThis, "fetch", async () => Response.json({ ok: true, data: { ...fixture, site: "test/main" } }));

@@ -11,7 +11,11 @@ export const loadSite = once(async () => {
       return [key, records.map((record) => record.values)] as const;
     }),
   );
-  let revision;
+  // An empty first staging build may use the exact same launch snapshot
+  // as production. After any publication the launch revision no longer matches.
+  let revision = import.meta.env.SITE_STAGING
+    ? (await import("virtual:three-acts-staging")).default?.revision
+    : undefined;
   if (
     entries.every(([, rows]) => !rows.length) &&
     (import.meta.env.CONTENT_SOURCE ?? process.env.CONTENT_SOURCE) === "api"
