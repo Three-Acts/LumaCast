@@ -1,3 +1,4 @@
+import { ApiRequestError } from "@three-acts/sdk";
 import { createContentClient, createPublishedContent } from "@three-acts/sdk/content";
 import { withProjectJournal } from "./journal";
 
@@ -10,6 +11,17 @@ export type ContentEnvironment = {
   /** Selected by the platform's website profile. */
   JOURNAL_SOURCE_SITE?: string;
 };
+
+// A blank website has no editorial collections. Only optional template sections
+// may be absent. A missing site, invalid credentials or a server failure must stop the build.
+async function optionalSection<T>(request: Promise<T>, empty: T): Promise<T> {
+  try {
+    return await request;
+  } catch (error) {
+    if (error instanceof ApiRequestError && error.status === 404 && error.code === "not_found") return empty;
+    throw error;
+  }
+}
 
 /** The redirect loader and every page use the same website identity and API origin. */
 export function createSiteContent(env: ContentEnvironment) {
@@ -58,6 +70,17 @@ export function createSiteContent(env: ContentEnvironment) {
   const workspace = env.PUBLIC_WORKSPACE?.trim();
   if (!workspace) throw new Error("Set PUBLIC_WORKSPACE to the client workspace key.");
 
-  const client = createPublishedContent({ origin, workspace, site: env.PUBLIC_SITE?.trim() || undefined });
+  const published = createPublishedContent({ origin, workspace, site: env.PUBLIC_SITE?.trim() || undefined });
+  const client: typeof published = {
+    ...published,
+    listArticles: () => optionalSection(published.listArticles(), []),
+    getArticle: (slug) => optionalSection(published.getArticle(slug), null),
+    listAuthors: () => optionalSection(published.listAuthors(), []),
+    listArticleCategories: () => optionalSection(published.listArticleCategories(), []),
+    listTestimonials: () => optionalSection(published.listTestimonials(), []),
+    listFaqs: () => optionalSection(published.listFaqs(), []),
+    // The FAQ language loader needs the original records.
+    listRecords: (id) => id === "faqs" ? optionalSection(published.listRecords(id), []) : published.listRecords(id)
+  };
   return env.JOURNAL_SOURCE_SITE ? withProjectJournal(client, env.JOURNAL_SOURCE_SITE) : client;
 }
