@@ -25,7 +25,7 @@ function validSnapshot(value: StagingSnapshot, identity: string) {
 }
 
 /** Runs only in astro.config. The credential never enters a page module or client bundle. */
-export async function readStaging(env: ContentEnvironment & { STAGING_CONTENT_SECRET?: string }): Promise<StagingSnapshot> {
+export async function readStaging(env: ContentEnvironment & { STAGING_CONTENT_SECRET?: string; SOURCE_STAGING_REVISION?: string }): Promise<StagingSnapshot> {
   const workspace = env.PUBLIC_WORKSPACE?.trim();
   const site = env.PUBLIC_SITE?.trim() || "main";
   const secret = env.STAGING_CONTENT_SECRET;
@@ -39,6 +39,9 @@ export async function readStaging(env: ContentEnvironment & { STAGING_CONTENT_SE
     credentials: "omit", cache: "no-store", headers: { "x-staging-secret": secret }
   });
   if (!validSnapshot(snapshot, workspace + "/" + site)) throw new Error("Invalid staging snapshot for this website.");
+  if (env.SOURCE_STAGING_REVISION && snapshot.revision !== env.SOURCE_STAGING_REVISION) {
+    throw new Error("The staging revision changed. Review the latest deployment in Source.");
+  }
   return snapshot;
 }
 
