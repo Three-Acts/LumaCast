@@ -11,12 +11,14 @@
     "lint": "eslint . && node scripts/check-design-tokens.mjs",
     "typecheck": "astro check",
     "test": "tsx --test \"tests/**/*.test.ts\"",
-    "preview:drafts": "node --env-file-if-exists=.env scripts/draft-preview/server.mjs"
+    "preview:drafts": "node --env-file-if-exists=.env scripts/draft-preview/server.mjs",
+    "review:source": "node scripts/draft-preview/lumacast.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.2",
     "@astrojs/runtime": "0.1.4",
     "@base-ui-components/react": "^1.0.0-rc.0",
+    "@fontsource-variable/geist": "^5.3.1",
     "@tailwindcss/vite": "^4.3.1",
     "@three-acts/sdk": "file:.platform/releases/three-acts-sdk-0.4.0-rc.1.tgz",
     "astro": "^7.2.1",

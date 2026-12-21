@@ -1,0 +1,47 @@
+.utilities,
+nav {
+  gap: var(--size-sm);
+}
+footer .wrap {
+  flex-direction: column-reverse;
+  gap: var(--size-15);
+}
+footer nav {
+  gap: var(--size-control) var(--size-brand);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+footer:before {
+  bottom: calc(-1 * var(--size-body));
+}
+
+.docs .mast {
+  padding: 0 var(--size-body);
+}
+.doc-label {
+  display: none;
+}
+.open-search {
+  left: 40%;
+  width: 23vw;
+}
+.open-search kbd {
+  display: none;
+}
+.guide-layout {
+  padding: var(--size-30) var(--size-brand) var(--size-display);
+  gap: var(--size-xl);
+  grid-template-columns: var(--size-180) minmax(0, 1fr);
+}
+.reading-grid {
+  grid-template-columns: 1fr;
+  padding-top: 0;
+  gap: var(--size-toolbar);
+}
+.reading-grid .contents {
+  position: static;
+  max-height: none;
+}
+.reading .intro {
+  min-height: 0;
+}

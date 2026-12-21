@@ -1,0 +1,39 @@
+---
+import Media from "./Media.astro";
+import Inline from "./Inline.astro";
+import { sections } from "./model";
+const { body } = Astro.props as { body: string };
+---
+
+<div class="article">
+  {sections(body).map(({ heading, id, line }) => {
+    const illustration = line.match(/^!(canvas|layers|tools|zoom|(?:show|stream|automations)[1-4])\|(.+)$/);
+    if (illustration)
+      return (
+        <figure>
+          <Media name={illustration[1]!} alt={illustration[2]!} />
+          <figcaption>{illustration[2]}</figcaption>
+        </figure>
+      );
+    if (heading)
+      return (
+        <h2 id={id}>
+          <a href={"#" + id}>{heading}</a>
+        </h2>
+      );
+    if (line.startsWith("> "))
+      return (
+        <aside>
+          <Media icon name="info" />
+          <div>
+            <Inline text={line.slice(2)} />
+          </div>
+        </aside>
+      );
+    return (
+      <p>
+        <Inline text={line} />
+      </p>
+    );
+  })}
+</div>

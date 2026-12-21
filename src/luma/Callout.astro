@@ -1,0 +1,20 @@
+---
+import { loadSite } from "./content";
+import Media from "./Media.astro";
+import Actions from "./Actions.astro";
+const { name = "rehearsal" } = Astro.props;
+const { title, summary } = (await loadSite()).page(name);
+---
+
+<section class:list={["callout", "wrap", name]}>
+  {name !== "next" && (
+    <div class="tile">
+      <Media icon name="logo" />
+    </div>
+  )}
+  <div>
+    <h2 class="shine">{title}</h2>
+    <p>{summary}</p>
+  </div>
+  <Actions onlyDocs={name === "ready"} />
+</section>

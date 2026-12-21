@@ -1,0 +1,28 @@
+.installer {
+  padding: var(--size-brand) var(--size-15);
+}
+.installer .btn {
+  font-size: var(--size-meta);
+  padding: 0 var(--size-xs);
+}
+.platforms-page .cards {
+  gap: var(--size-control);
+}
+.features {
+  gap: var(--size-body);
+}
+.features button {
+  font-size: var(--size-15);
+}
+.release {
+  grid-template-columns: var(--size-230) 1fr;
+  gap: var(--size-42);
+}
+.release small {
+  display: block;
+  margin: var(--size-xs) 0 0;
+  width: fit-content;
+}
+.questions h2 {
+  font-size: var(--size-compact-button);
+}

@@ -1,0 +1,84 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import test from "node:test";
+import { keys, launchRevision, prepare, type Input } from "../src/luma/model";
+import launch from "../src/luma/launch.json";
+import guides from "../src/luma/guides.json";
+import pages from "../src/luma/pages.json";
+import { withDraftBuild, previewIndex } from "../scripts/draft-preview/render.mjs";
+
+const empty: Input = Object.fromEntries(keys.map((key) => [key, []]));
+const initial = { ...launch, pages, guides };
+
+test("only the initial empty Source revision may use the LumaCast launch copy", () => {
+  assert.equal(prepare(empty, launchRevision).latest.version, "0.3.3");
+  assert.throws(() => prepare(empty, "after-withdrawal"), /Missing LumaCast content/);
+  assert.throws(() => prepare({ ...empty, guides }, launchRevision), /Missing LumaCast content/);
+});
+
+test("withdrawing a guide is safe only after links to it are removed", () => {
+  const without = (slug: string) => prepare({ ...initial, guides: guides.filter((g) => g.slug !== slug) });
+  const partial = without("troubleshooting");
+  assert.equal(partial.guides.length, guides.length - 1);
+  assert.equal(partial.paths.includes("/docs/troubleshooting"), false);
+  for (const slug of ["cloud", "permissions", "install", "chord"]) {
+    assert.throws(() => without(slug), new RegExp("Missing link target /docs/" + slug));
+  }
+});
+
+test("an unsafe link, a duplicate guide or mismatched release must stop the build", () => {
+  const invalid = { ...launch.links[0]!, path: "//example.org" };
+  assert.throws(() => prepare({ ...initial, links: [invalid] }), /navigation/);
+  assert.throws(() => prepare({ ...initial, guides: [...guides, guides[0]!] }), /slug/);
+  const invalidDate = { ...launch.releases[0]!, released: "2026-02-31" };
+  assert.throws(() => prepare({ ...initial, releases: [invalidDate] }), /Invalid release/);
+  const wrongVersion = { ...launch.downloads[0]!, file: "LumaCast-0.0.0-mac.dmg" };
+  assert.throws(() => prepare({ ...initial, downloads: [wrongVersion] }), /filenames/);
+});
+
+test(
+  "private guide edits reach the HTML, search index and Source route picker without writing to dist",
+  { timeout: 40000 },
+  async () => {
+    const config = {
+      workspace: "three-acts",
+      site: "lumacast",
+      siteUrl: "https://lumacast-tawny.vercel.app",
+    };
+    const marker = crypto.randomUUID();
+    const collections = Object.fromEntries(
+      keys.map((key) => [
+        "custom-" + key,
+        initial[key].map((row, i) => ({
+          id: String(i),
+          publishStatus: "draft",
+          createdAt: "2026-12-21",
+          modifiedAt: "2026-12-21",
+          values: row.slug === "canvas" ? { ...row, title: marker } : row,
+        })),
+      ]),
+    );
+    const target = {
+      collectionId: "custom-guides",
+      recordId: String(guides.findIndex((g) => g.slug === "canvas")),
+    };
+    const input = { collections, target, features: [] };
+    await withDraftBuild(input, config, undefined, async (dir: string) => {
+      const index = await previewIndex(dir, config, input);
+      assert.equal(index?.path, "/docs/canvas");
+      assert.ok(
+        index?.pageRecords.some(
+          (r: { recordId: string; path: string }) => r.path === index.path && r.recordId === target.recordId,
+        ),
+      );
+      for (const path of ["docs/canvas/index.html", "search.json"]) {
+        const text = await readFile(join(dir, path), "utf8");
+        assert.ok(text.includes(marker));
+        if (path.endsWith(".html")) assert.ok(text.includes("noindex,nofollow"));
+        const publicText = await readFile(join("dist", path), "utf8").catch(() => "");
+        assert.equal(publicText.includes(marker), false);
+      }
+    });
+  },
+);

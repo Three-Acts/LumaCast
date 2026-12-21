@@ -1,0 +1,112 @@
+.hero,
+.platforms-page {
+  padding-top: var(--size-65);
+}
+.hero > p,
+.tour > p {
+  white-space: normal;
+  font-size: var(--size-17);
+  line-height: var(--size-copy);
+}
+.window {
+  margin-top: var(--size-55);
+  padding: var(--size-tiny);
+  border-radius: var(--size-xs);
+}
+.platforms {
+  font-size: var(--size-13);
+  gap: var(--size-9);
+}
+.overview,
+.tour,
+.callout {
+  padding-top: var(--size-updates);
+}
+.split {
+  align-items: start;
+  flex-direction: column;
+  gap: var(--size-md);
+  margin-bottom: var(--size-2xl);
+}
+.split p {
+  max-width: var(--size-520);
+  font-size: var(--size-17);
+}
+.cards,
+.questions {
+  grid-template-columns: 1fr;
+}
+.mode-card {
+  display: grid;
+  grid-template-columns: 1fr 43%;
+  align-items: center;
+  padding: var(--size-xs);
+}
+.features {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--size-tiny) var(--size-lg);
+}
+.features button {
+  padding-top: var(--size-body);
+  font-size: var(--size-meta);
+  line-height: var(--size-21);
+}
+.tabs {
+  margin-bottom: var(--size-body);
+}
+.autoplay {
+  bottom: var(--size-compact);
+  right: var(--size-compact);
+}
+.platforms-page .cards {
+  max-width: var(--size-bank);
+  margin: var(--size-group) auto var(--size-2xl);
+  gap: var(--size-body);
+}
+.installer {
+  padding: var(--size-xl);
+}
+.installer p {
+  margin-bottom: var(--size-23);
+}
+.questions {
+  gap: var(--size-2xl);
+  padding: var(--size-display) 0;
+}
+.questions .article p {
+  font-size: var(--size-md);
+}
+.release {
+  display: block;
+  padding-left: var(--size-lead);
+  border-left: var(--size-hairline) solid var(--line);
+}
+.release > div:first-child:before {
+  left: calc(-1 * var(--size-37));
+}
+.release > div:first-child:after {
+  display: none;
+}
+.release h2 {
+  font-size: var(--size-27);
+  line-height: var(--size-34);
+  margin-top: var(--size-25);
+}
+.release > div:last-child {
+  padding-bottom: var(--size-toolbar);
+  margin-bottom: 0;
+}
+.release + .release {
+  padding-top: var(--size-toolbar);
+}
+.release small {
+  display: inline;
+  margin-left: var(--size-xs);
+}
+.updates .intro {
+  min-height: var(--size-355);
+}
+[data-theme="light"] .updates .next {
+  display: block;
+  text-align: center;
+}

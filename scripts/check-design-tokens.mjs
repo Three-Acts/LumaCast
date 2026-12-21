@@ -1,4 +1,4 @@
-// Fails when source uses a value that isn't a design token from src/theme.css:
+// Fails when source uses a value that isn't a design token from the active Astro source directory’s theme.css:
 // arbitrary values (`p-[30px]`), Tailwind's default numeric scales (`mt-4`, `z-40`,
 // `opacity-60`, `bg-ink/10`), removed defaults (`text-sm`, `max-w-3xl`, `sm:`), and
 // classes that compile to nothing (typos such as `gap-xxs`).
@@ -13,7 +13,7 @@ import ts from "typescript";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2).map((f) => path.relative(root, path.resolve(f)));
 const files = (args.length ? args : execFileSync("git", ["ls-files", "src"], { cwd: root, encoding: "utf8" }).split("\n"))
-  .filter((f) => /\.(tsx|ts|astro|css)$/.test(f) && !f.endsWith(".d.ts") && f !== "src/theme.css");
+  .filter((f) => /\.(tsx|ts|astro|css)$/.test(f) && !f.endsWith(".d.ts") && !["src/theme.css", "src/luma/theme.css"].includes(f));
 
 // ---------------------------------------------------------------------------
 // Rules for a single utility (variants already stripped).

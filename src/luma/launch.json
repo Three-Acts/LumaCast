@@ -1,0 +1,136 @@
+{
+  "links": [
+    {
+      "slug": "docs",
+      "title": "Docs",
+      "header": true,
+      "path": "/docs",
+      "position": 2
+    },
+    {
+      "slug": "whats-new",
+      "title": "What’s new",
+      "header": true,
+      "path": "/whats-new",
+      "position": 3
+    },
+    {
+      "slug": "download",
+      "title": "Download",
+      "header": true,
+      "path": "/download",
+      "position": 1
+    },
+    {
+      "slug": "terms",
+      "title": "Terms",
+      "header": false,
+      "path": "/terms",
+      "position": 4
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy",
+      "header": false,
+      "path": "/privacy",
+      "position": 5
+    },
+    {
+      "slug": "security",
+      "title": "Security",
+      "header": false,
+      "path": "/security",
+      "position": 6
+    }
+  ],
+  "modes": [
+    {
+      "slug": "show",
+      "title": "Show",
+      "position": 1,
+      "summary": "Run lyrics, slides and videos for the room while the team on stage sees what’s next.",
+      "features": "Follow the set list. Jump back to a chorus or skip to the next song without losing your place.\nGive the stage its own view. Show the band a cue and a clock while the room sees lyrics.\nWatch the countdown. Keep a timer next to your slides so you know when to start.\nIntroduce the speaker. Put a name over the current slide, then clear it when you’re ready."
+    },
+    {
+      "slug": "stream",
+      "title": "Stream",
+      "position": 2,
+      "summary": "Bring cameras, slides and sound together for people watching from home.",
+      "features": "Preview the next shot. Line up a camera or slide off air and switch when the moment is right.\nMix for people at home. Balance voices and music on the stream without changing the room mix.\nKeep recording. End the livestream and keep a local recording going for your team.\nSave a replay. With the replay buffer on, save the last 30 seconds while the stream continues."
+    },
+    {
+      "slug": "automations",
+      "title": "Automations",
+      "position": 3,
+      "summary": "Set up a sequence of cues in advance, then run them together when a slide goes live.",
+      "features": "Start with a slide. Bring up the title slide to trigger the speaker’s cues in one click.\nRun cues together. Change the backdrop and stage view at once. Clear the speaker’s name eight seconds later.\nAdapt to each service. Let the time of day decide which overlay appears on the same slide.\nReset after the message. Set cues to undo their changes when you leave a playlist item."
+    }
+  ],
+  "downloads": [
+    {
+      "slug": "mac",
+      "title": "macOS",
+      "position": 1,
+      "requirements": "macOS 13 or newer, Apple silicon",
+      "file": "LumaCast-0.3.3-mac.dmg",
+      "size": 917,
+      "alternate": "LumaCast-0.3.3-arm64-mac.zip",
+      "otherSize": 921
+    },
+    {
+      "slug": "windows",
+      "title": "Windows",
+      "position": 2,
+      "requirements": "Windows 10 or newer, 64-bit",
+      "file": "LumaCast-0.3.3-win.exe",
+      "size": 798
+    },
+    {
+      "slug": "linux",
+      "title": "Linux",
+      "position": 3,
+      "requirements": "64-bit Linux",
+      "file": "LumaCast-0.3.3-linux.AppImage",
+      "size": 337,
+      "alternate": "LumaCast-0.3.3-linux.deb",
+      "otherSize": 435
+    }
+  ],
+  "releases": [
+    {
+      "slug": "cast-0-3-3",
+      "title": "Zoom spotlight and rename in place",
+      "version": "0.3.3",
+      "released": "2026-12-20",
+      "changes": "Zoom requests a spotlight for Program on macOS and Windows while the feed keeps running.\nYouTube and Zoom confirm sign-in after saving the account.\nRename titles in place without switching scenes or shifting tiles.\nRename or delete a library source across every Stream scene.\nNotices stack above the status bar and keyboard focus is easier to see.\nThe status bar shows CPU use and, on Windows, memory use.\nLumaCast opens in Show and remembers your layout."
+    },
+    {
+      "slug": "cast-0-3-2",
+      "title": "Lower latency and steadier outputs",
+      "version": "0.3.2",
+      "released": "2026-12-20",
+      "changes": "Display outputs follow the latest completed frames.\nStream NDI keeps a shorter queue under load.\nThe status bar separates missed frames from encoder drops and repeats.\nRecording, replay and live streams stay in sync under encoder pressure.\nEach Show NDI sender has its own frame rate."
+    },
+    {
+      "slug": "cast-0-3-1",
+      "title": "Window controls and menus",
+      "version": "0.3.1",
+      "released": "2026-12-20",
+      "changes": "Window buttons follow the selected app theme.\nOn Windows and Linux, open the menus from one toolbar button."
+    },
+    {
+      "slug": "cast-0-3-0",
+      "title": "Shortcuts everywhere",
+      "version": "0.3.0",
+      "released": "2026-12-19",
+      "changes": "Look up shortcuts for Show, Stream and each editor in Settings.\nControl streaming, recording and replay with system-wide shortcuts.\nUndo and redo project edits and cue layout changes.\nInclude media in a LumaCast file and review it before import."
+    },
+    {
+      "slug": "cast-0-2-0",
+      "title": "Blank slides and exit automations",
+      "version": "0.2.0",
+      "released": "2026-10-11",
+      "changes": "Add a blank slide between lyric lines in Show.\nRun an automation as you leave a slide."
+    }
+  ]
+}

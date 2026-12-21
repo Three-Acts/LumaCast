@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "home",
+    "title": "One app for the",
+    "summary": "Run slides, stage screens and a live stream from one computer.\nFree for churches, events and small production teams.",
+    "body": "whole service."
+  },
+  {
+    "slug": "overview",
+    "title": "Keep up when the",
+    "summary": "When the plan changes, keep the room and the livestream in sync. Switch between Show, Stream and Automations as the service unfolds.",
+    "body": "service goes off script."
+  },
+  {
+    "slug": "tour",
+    "title": "Built for crews of every size.",
+    "summary": "Run slides and the stream solo, or share the booth with your team.\nSet up cues in advance so you can keep your eyes on the stage.",
+    "body": ""
+  },
+  {
+    "slug": "rehearsal",
+    "title": "Try it at rehearsal.",
+    "summary": "Install LumaCast for free. No account required.",
+    "body": ""
+  },
+  {
+    "slug": "next",
+    "title": "Get the latest version.",
+    "summary": "Download LumaCast for macOS, Windows or Linux.",
+    "body": ""
+  },
+  {
+    "slug": "ready",
+    "title": "Ready for your first service?",
+    "summary": "Follow the guide to set up your slides, stage display and stream.",
+    "body": ""
+  },
+  {
+    "slug": "docs",
+    "title": "Docs",
+    "summary": "A practical guide to LumaCast and its companion apps.",
+    "body": ""
+  },
+  {
+    "slug": "whats-new",
+    "title": "What’s new",
+    "summary": "See what changed in each release of LumaCast.",
+    "body": ""
+  },
+  {
+    "slug": "download",
+    "title": "Get LumaCast.",
+    "summary": "Free for macOS, Windows and Linux. No account required.",
+    "body": "## Does it run on Intel Macs?\nThe Mac release is for Apple silicon only.\n## Why does my computer warn me the first time?\nThe current macOS and Windows installers are unsigned. Your system may display a warning. Check the source with your administrator before installing.\n## What do I need for NDI?\nInstall the NDI runtime before you turn on NDI outputs.\n## Is anything missing on Linux?\nZoom output and application audio capture aren’t available on Linux.\n## How do I update LumaCast?\nDownload the latest version here or check [LumaCloud](/docs/cloud). Back up your show and allow time for rehearsal before updating.\n## Where are older versions?\nFind previous installers and release notes on [GitHub](https://github.com/IT-PSAPE/LumaCast/releases)."
+  },
+  {
+    "slug": "terms",
+    "title": "Terms",
+    "summary": "A guide to using LumaCast, the material in your shows and the services you connect.",
+    "body": "## Using LumaCast\nLumaCast is a desktop app for preparing presentations and running live outputs. You can work on a local show without creating a LumaCast account. Streaming services, connected accounts and assistant providers have separate requirements.\n## Software and licences\nCheck the notices distributed with your version before copying, modifying or redistributing software. The desktop bundle includes components with their own licences. The availability of a download or a public repository does not establish permission to redistribute every component.\n## Price and provider fees\nThe installers linked here are free to download. Internet access, streaming, meeting accounts and model requests may carry separate charges. Review the plan for each account you use, especially before enabling a service on a shared computer.\n## Your content\nCheck that your team has permission to use the lyrics, photographs, recordings, typefaces and video in the show. A venue’s permission to display material in the room may differ from its permission to include that material in a recording or broadcast.\nWhen sharing a project, check what the exported file includes. A .cst file with media can contain copies of local material. Share it only with intended recipients.\n## Recording and broadcasting\nConfirm what the camera and microphones capture. Explain the recording plans to participants, check the intended audience and obtain the permissions required for your event. Check screen captures for private notes and notifications.\n## Connected services\nYouTube, Zoom and custom destinations operate independently. Check each provider’s terms and privacy settings before sending a feed. Ending one destination may leave other outputs or a local recording running.\n## Assistant and automations\nReview suggested changes and test triggers before a service. Check which tools have permission to write or affect a broadcast. An automatic action can reach a live display even when you aren’t looking at the app.\n## Managing a shared computer\nDecide who can install updates, approve requests and change outputs. Keep copies of the running order and show material. Check the release notes before upgrading and retain a working backup.\n## Changes and questions\nUse the [release history](/whats-new) to identify changes between builds. Refer to the notices supplied with the particular build you use. For a non-sensitive product question, use the [project issue tracker](https://github.com/IT-PSAPE/LumaCast/issues)."
+  },
+  {
+    "slug": "privacy",
+    "title": "Privacy",
+    "summary": "Where show files, website preferences and service connections are used, and what you can control.",
+    "body": "## This website\nThe website serves prebuilt pages. The theme button saves a light or dark preference in this browser’s local storage. Clear this site’s browser data to reset it. If no preference is saved, the site uses your system setting.\nDocumentation search runs in the browser against the site’s guide index. Typing a query does not send the search terms to a search service. The hosting service receives requests for pages, fonts, images and the search index.\n## Downloads and external links\nInstaller and release links go to GitHub. Following a link sends a request to that destination, which can receive connection details such as an IP address and browser information. Review the provider’s privacy information there.\n## Local projects\nCast uses a local library for show material, preferences and connections. Other suite apps keep their own data. Flux works with photographs where you keep them. Soundboard copies imported audio. Chord projects can refer to files outside the project folder.\nExports can create additional copies. Check portable projects, .cst files, removable drives and shared folders separately before handing over a computer.\n## Camera, microphone and screen\nThe sources you choose determine what enters a scene. A display capture can include private windows and notifications. Prefer a single window where practical. Check the actual Program output before enabling a destination.\n## Recordings and replays\nYour chosen folder holds local recordings and may contain temporary tracks after an interruption. Check the replay buffer and recording controls separately from streaming. Stop them when finished. Review copies and backups before deleting files.\n## Network outputs\nNDI sends audio or video to receivers on the production network. Check that the network and the intended receivers are appropriate for your content. A projector can be off while a network feed is still running.\n## Connected accounts\nSigning into a destination connects the account used for that service. YouTube, Zoom and custom servers receive the material you send and handle it under their own settings. Check the account, meeting, broadcast visibility and provider-side recordings.\n## Assistant requests\nA connected model provider can receive your request and the context supplied for it, including slide images and text. Check the provider and its data settings before sending sensitive content. Limit readable folders and remove unused connections.\n## External tools\nA client connected through MCP can request data or actions within its permissions. Review clients on shared machines. Revoke obsolete grants and check the client’s own storage for any exported data.\n## Keeping and removing data\nRemoving a project from a library may leave original media elsewhere. Flux and Soundboard retain removed entries for recovery for 30 days. Check each app’s recovery area and inspect exported files separately.\n## Getting help\nRemove names, account identifiers and private show material before posting a public issue. For a possible exposure, see [Security](/security) and contact the person responsible for your organisation’s accounts."
+  },
+  {
+    "slug": "security",
+    "title": "Security",
+    "summary": "How LumaCast handles credentials and permissions, and what to check before connecting a production computer.",
+    "body": "## Download from a trusted source\nStart at [Download](/download). Installer links point to the public LumaCast release repository. Check the app name, version, platform and filename before installing. Keep the previous show backup until the new build has passed rehearsal.\n## Signing and system warnings\nThe Cast 0.3.3 macOS and Windows installers are unsigned. A warning can appear when you open one. If the source or publisher is unclear, pause installation and check with your administrator. Avoid disabling system-wide protections.\n[Check the release notes](https://github.com/IT-PSAPE/LumaCast/releases/tag/cast-v0.3.3)\n## Keys and connected accounts\nTreat stream keys, assistant API keys and client tokens as credentials. Keep them out of slide notes, exported projects, screenshots and support tickets. Check the signed-in account before starting a broadcast.\n## Shared production computers\nUse a separate computer account for each operator where possible. Limit access to recording folders. Review installed clients, assigned shortcuts, connected services and startup automations when responsibility changes.\n## Assistant permissions\nChoose the smallest permission tier that supports the job. Review both write and broadcast access. Keep confirmation enabled while outputs are live. A request to edit a schedule or an automation can change what happens during the show.\n[Review assistant permissions](/docs/permissions)\n## External tools and files\nGive each connected client a distinct name and review its permissions separately. Restrict file access to the project folders it needs. Revoke unused clients and disable the server when no tool needs it.\n## Live outputs and networks\nCheck local screens, NDI senders, stream destinations and recording separately. Use a production network whose receivers you know. Confirm the destination before showing sensitive material even if the room projector is off.\n## If a key is exposed\nStop using the exposed credential. Revoke or rotate it at its provider, update the affected connection and check recent account activity. For a local MCP token, revoke the client and issue a replacement.\n## Report a security problem\nKeep credentials, personal data and detailed reproduction steps out of public issues. Check the [repository security page](https://github.com/IT-PSAPE/LumaCast/security) for private reporting options. If none are listed, ask a maintainer for a private channel without disclosing the details.\nGive the affected app, version and platform, the observed impact and a minimal example using non-sensitive material. Notify the account owner separately if a live service or participant’s information may be affected."
+  }
+]

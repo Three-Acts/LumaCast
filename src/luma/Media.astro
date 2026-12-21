@@ -1,0 +1,25 @@
+---
+interface Props {
+  name: string;
+  alt?: string;
+  icon?: boolean;
+  eager?: boolean;
+  width?: number;
+  height?: number;
+}
+const { name, alt = "", icon = false, eager = false, width, height } = Astro.props;
+const path = "/media/" + name + "-";
+const suffix = icon ? ".svg" : ".webp";
+---
+
+<picture class:list={[icon ? "glyph" : "art"]}>
+  <source media="(prefers-color-scheme: light)" srcset={path + "light" + suffix} />
+  <img
+    src={path + "dark" + suffix}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={icon || eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+</picture>

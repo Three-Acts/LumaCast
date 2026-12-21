@@ -1,0 +1,290 @@
+@import "./base.css";
+@import "./marketing.css";
+@import "./reading.css";
+@import "./article.css" (max-width: 1170px);
+@import "./cards.css" (max-width: 1040px);
+@import "./tablet.css" (max-width: 900px);
+@import "./stack.css" (max-width: 800px);
+@import "./phone.css" (max-width: 720px);
+@import "./compact.css" (max-width: 520px);
+@import "./small.css" (max-width: 395px);
+
+/* Figma 0.0.2 dimensions and optical spacing. */
+:root {
+  --tracking-012: 0.012em;
+  --tracking-014: 0.014em;
+  --tracking-018: 0.018em;
+  --tracking-022: 0.022em;
+  --tracking-025: 0.025em;
+  --tracking-04: 0.04em;
+  --tracking-042: 0.042em;
+  --tracking-045: 0.045em;
+  --tracking-046: 0.046em;
+  --tracking-05: 0.05em;
+  --tracking-056: 0.056em;
+  --tracking-059: 0.059em;
+  --underline: 0.22em;
+  --size-hairline: 1px;
+  --platform-icon: 1.1em;
+  --glyph: 1.2em;
+  --size-1-5: 1.5px;
+  --size-1-6: 1.6px;
+  --size-rule: 2px;
+  --size-focus: 3px;
+  --size-tiny: 4px;
+  --size-5: 5px;
+  --size-compact: 6px;
+  --size-7: 7px;
+  --size-xs: 8px;
+  --size-9: 9px;
+  --size-control: 10px;
+  --size-11: 11px;
+  --size-sm: 12px;
+  --size-13: 13px;
+  --size-meta: 14px;
+  --size-15: 15px;
+  --size-md: 16px;
+  --size-17: 17px;
+  --size-body: 18px;
+  --size-19: 19px;
+  --size-lg: 20px;
+  --size-21: 21px;
+  --size-brand: 22px;
+  --size-23: 23px;
+  --size-xl: 24px;
+  --size-25: 25px;
+  --size-copy: 26px;
+  --size-27: 27px;
+  --size-lead: 28px;
+  --size-29: 29px;
+  --size-30: 30px;
+  --size-31: 31px;
+  --size-2xl: 32px;
+  --size-34: 34px;
+  --size-compact-button: 36px;
+  --size-37: 37px;
+  --size-38: 38px;
+  --size-39: 39px;
+  --size-toolbar: 40px;
+  --size-42: 42px;
+  --size-43: 43px;
+  --size-touch: 44px;
+  --size-45: 45px;
+  --size-46: 46px;
+  --size-button: 48px;
+  --size-article-title: 52px;
+  --size-section: 54px;
+  --size-55: 55px;
+  --size-group: 56px;
+  --size-feature-title: 58px;
+  --size-display: 60px;
+  --size-bar: 64px;
+  --size-65: 65px;
+  --size-callout: 66px;
+  --size-intro: 68px;
+  --size-entry: 70px;
+  --size-mast: 72px;
+  --size-docs-bar: 76px;
+  --size-headline: 82px;
+  --size-updates: 84px;
+  --size-platforms: 88px;
+  --size-outro: 90px;
+  --size-column: 92px;
+  --size-hero: 94px;
+  --size-hero-line: 96px;
+  --size-100: 100px;
+  --size-questions: 104px;
+  --size-105: 105px;
+  --size-112: 112px;
+  --size-block: 120px;
+  --size-122: 122px;
+  --size-134: 134px;
+  --size-rehearsal: 137px;
+  --size-tour: 143px;
+  --size-caption: 166px;
+  --size-180: 180px;
+  --size-190: 190px;
+  --size-download: 212px;
+  --size-220: 220px;
+  --size-230: 230px;
+  --size-rail: 232px;
+  --size-policy-rail: 280px;
+  --size-release: 284px;
+  --size-295: 295px;
+  --size-footer: 340px;
+  --size-355: 355px;
+  --size-365: 365px;
+  --size-390: 390px;
+  --size-404: 404px;
+  --size-tabs: 408px;
+  --size-410: 410px;
+  --size-434: 434px;
+  --size-intro-copy: 440px;
+  --size-bank: 480px;
+  --size-520: 520px;
+  --size-535: 535px;
+  --size-sky-small: 555px;
+  --size-640: 640px;
+  --size-680: 680px;
+  --size-sky: 720px;
+  --size-reading: 740px;
+  --size-horizon: 756px;
+  --size-article: 768px;
+  --size-studio: 1098px;
+  --size-side-sky: 1110px;
+  --size-policy: 1112px;
+  --size-wrap: 1200px;
+  --size-desktop: 1440px;
+}
+:root {
+  --horizon: linear-gradient(
+    180deg,
+    rgb(8, 8, 8) 0%,
+    rgba(8, 8, 8, 0.61) 6%,
+    rgba(8, 8, 8, 0.11) 18%,
+    rgba(8, 8, 8, 0.01) 34%,
+    rgba(8, 8, 8, 0.02) 52%,
+    rgba(8, 8, 8, 0.07) 70%,
+    rgba(8, 8, 8, 0.42) 83%,
+    rgba(8, 8, 8, 0.92) 93%,
+    rgb(8, 8, 8) 100%
+  );
+  --high: linear-gradient(
+    180deg,
+    rgba(8, 8, 8, 0.9) 0%,
+    rgba(8, 8, 8, 0.05) 31%,
+    rgba(8, 8, 8, 0.04) 64%,
+    rgba(8, 8, 8, 0.97) 90%,
+    rgb(8, 8, 8) 100%
+  );
+  --edge:
+    linear-gradient(
+      180deg,
+      rgb(8, 8, 8) 0%,
+      rgba(8, 8, 8, 0.23) 18%,
+      rgba(8, 8, 8, 0.01) 46%,
+      rgba(8, 8, 8, 0.07) 64%,
+      rgb(8, 8, 8) 91%,
+      rgb(8, 8, 8) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(8, 8, 8) 0%,
+      rgb(8, 8, 8) 38%,
+      rgba(8, 8, 8, 0.36) 62%,
+      rgba(8, 8, 8, 0.02) 85%,
+      rgba(8, 8, 8, 0.02) 100%
+    );
+  --footer: linear-gradient(
+    180deg,
+    rgb(8, 8, 8) 0%,
+    rgb(8, 8, 8) 25%,
+    rgba(8, 8, 8, 0.62) 30%,
+    rgba(8, 8, 8, 0.09) 38%,
+    rgba(8, 8, 8, 0.035) 46%,
+    rgba(8, 8, 8, 0.06) 53%,
+    rgba(8, 8, 8, 0.16) 62%,
+    rgba(8, 8, 8, 0.54) 69%,
+    rgba(8, 8, 8, 0.95) 76%,
+    rgb(8, 8, 8) 81%,
+    rgb(8, 8, 8) 100%
+  );
+}
+[data-theme="light"] {
+  --horizon: linear-gradient(
+    180deg,
+    rgba(251, 251, 252, 0.04) 0%,
+    rgba(251, 251, 252, 0) 62%,
+    rgba(251, 251, 252, 0.03) 78%,
+    rgba(251, 251, 252, 0.78) 93%,
+    rgb(251, 251, 252) 100%
+  );
+  --high: linear-gradient(
+    180deg,
+    rgba(251, 251, 252, 0.14) 0%,
+    rgba(251, 251, 252, 0.05) 31%,
+    rgba(251, 251, 252, 0.04) 64%,
+    rgba(251, 251, 252, 0.97) 90%,
+    rgb(251, 251, 252) 100%
+  );
+  --edge:
+    linear-gradient(
+      180deg,
+      rgb(251, 251, 252) 0%,
+      rgba(251, 251, 252, 0.49) 18%,
+      rgba(251, 251, 252, 0.01) 46%,
+      rgba(251, 251, 252, 0.07) 64%,
+      rgb(251, 251, 252) 91%,
+      rgb(251, 251, 252) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(251, 251, 252) 0%,
+      rgb(251, 251, 252) 38%,
+      rgba(251, 251, 252, 0.36) 62%,
+      rgba(251, 251, 252, 0.02) 85%,
+      rgba(251, 251, 252, 0.02) 100%
+    );
+  --footer: linear-gradient(
+    180deg,
+    rgb(251, 251, 252) 0%,
+    rgb(251, 251, 252) 24%,
+    rgba(251, 251, 252, 0.72) 32%,
+    rgba(251, 251, 252, 0.03) 41%,
+    rgba(251, 251, 252, 0.02) 52%,
+    rgba(251, 251, 252, 0.35) 66%,
+    rgba(251, 251, 252, 0.96) 77%,
+    rgb(251, 251, 252) 81%,
+    rgb(251, 251, 252) 100%
+  );
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #080808;
+  --bar: #101011db;
+  --ink: #fff;
+  --headline: #f6f6f7;
+  --end: #bfbec5;
+  --body: #c3c3ca;
+  --secondary: #b8b8c0;
+  --muted: #a2a2ad;
+  --line: #ffffff1f;
+  --rim: #ffffff33;
+  --panel: #141415;
+  --surface: #1b1b1e;
+  --accent: #91c2ff;
+  --tint: #182538;
+  --shadow: #0003;
+  --deep: #0005;
+  --btn: #fff;
+  --btn-end: #e1e1e4;
+  --on-btn: #0c0c0d;
+  --sky: url("/media/sky-dark.webp");
+  --bank: url("/media/bank-dark.webp");
+  --gutter: clamp(22px, 6vw, 120px);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #fbfbfc;
+  --bar: #ffffffbd;
+  --ink: #141417;
+  --headline: #141417;
+  --end: #434550;
+  --body: #41434d;
+  --secondary: #505360;
+  --muted: #636571;
+  --line: #171a221f;
+  --rim: #181a222e;
+  --panel: #fff;
+  --surface: #f0f1f4;
+  --accent: #1259aa;
+  --tint: #e7f1ff;
+  --shadow: #1820350f;
+  --deep: #18203524;
+  --btn: #292a2e;
+  --btn-end: #101013;
+  --on-btn: #fff;
+  --sky: url("/media/sky-light.webp");
+  --bank: url("/media/bank-light.webp");
+}

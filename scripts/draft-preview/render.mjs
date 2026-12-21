@@ -29,6 +29,7 @@ await initModuleLexer();
 // These are the routes owned by this particular website. Client sites can change
 // them alongside getStaticPaths, without changing Source or the platform API.
 const detailRoutes = new Map([
+  ["custom-guides", "/docs/"],
   ["articles", "/blog/"],
   ["authors", "/authors/"],
   ["article-categories", "/blog/category/"],
@@ -102,6 +103,12 @@ function selectedPage({ path, target }, collections, settingsPages) {
     // exact owner in the local manifest and a generated HTML file.
     return !settingsPages || settingsPages.has(values.pagePath) ? values.pagePath : null;
   }
+  if (collectionId === "custom-pages") {
+    return ["download", "whats-new", "terms", "privacy", "security", "docs"].includes(values.slug) ? "/" + values.slug : "/";
+  }
+  if (collectionId === "custom-modes" || collectionId === "custom-links") return "/";
+  if (collectionId === "custom-releases") return "/whats-new";
+  if (collectionId === "custom-downloads") return "/download";
   if (collectionId === "site-settings") return rows[0]?.id === recordId ? "/" : null;
   if (collectionId === "faqs") return FAQ_TOPICS.some(topic => topic.value === values.topic) ? "/faq" : null;
   if (collectionId === "testimonials") {
@@ -220,6 +227,22 @@ async function collectRuntimeModules(output) {
 export async function render(input, config, signal) {
   const collections = routedCollections(input.collections);
   if (!selectedPage(input, collections)) return null;
+  return withDraftBuild({ ...input, collections }, config, signal, async output => {
+    const index = await previewIndex(output, config, { ...input, collections });
+    if (!index) return null;
+    const { file, path, paths, pageRecords } = index;
+    if ((await stat(file)).size > 2 * 1024 * 1024) throw new Error("Page exceeds preview size limit.");
+    if (runtimeScripts.length > maxRuntimeScripts || runtimeScripts.some(script => typeof script !== "string" || script.length > maxRuntimeScriptLength)) {
+      throw new Error("Preview hydration scripts exceed the size limit.");
+    }
+    const runtime = { modules: await collectRuntimeModules(output), scripts: [...runtimeScripts] };
+    return { path, html: await readFile(file, "utf8"), runtime, paths, pageRecords, mediaOrigin: config.mediaOrigin };
+  });
+}
+
+/** The callback can read the private build only until it resolves. */
+export async function withDraftBuild(input, config, signal, inspect) {
+  const { collections } = input;
   const cwd = await mkdtemp(join(tmpdir(), "three-acts-render-"));
   try {
     // Only copy trusted website source. Never reuse the deployable dist directory,
@@ -256,18 +279,7 @@ export async function render(input, config, signal) {
         SITE_FEATURES: input.features.filter((name) => name !== "analytics").join(",")
       }
     });
-    const index = await previewIndex(join(cwd, "dist"), config, { ...input, collections });
-    if (!index) return null;
-    const { file, path, paths, pageRecords } = index;
-    if ((await stat(file)).size > 2 * 1024 * 1024) throw new Error("Page exceeds preview size limit.");
-    if (runtimeScripts.length > maxRuntimeScripts || runtimeScripts.some(script => typeof script !== "string" || script.length > maxRuntimeScriptLength)) {
-      throw new Error("Preview hydration scripts exceed the size limit.");
-    }
-    const runtime = {
-      modules: await collectRuntimeModules(join(cwd, "dist")),
-      scripts: [...runtimeScripts]
-    };
-    return { path, html: await readFile(file, "utf8"), runtime, paths, pageRecords, mediaOrigin: config.mediaOrigin };
+    return await inspect(join(cwd, "dist"));
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }

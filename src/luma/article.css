@@ -1,0 +1,15 @@
+.guide-layout {
+  grid-template-columns: var(--size-download) minmax(0, var(--size-article));
+  justify-content: center;
+}
+.docs .contents {
+  display: none;
+}
+.reading-grid {
+  gap: var(--size-button);
+  grid-template-columns: var(--size-220) 1fr;
+}
+.open-search {
+  width: 26vw;
+  left: 46%;
+}

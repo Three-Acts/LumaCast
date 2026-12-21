@@ -1,0 +1,94 @@
+---
+import Shell from "../../Shell.astro";
+import Contents from "../../Contents.astro";
+import Article from "../../Article.astro";
+import Media from "../../Media.astro";
+import Search from "../../Search";
+import { loadSite } from "../../content";
+import { guidePath, type Guide } from "../../model";
+export async function getStaticPaths() {
+  const { guides } = await loadSite();
+  return [undefined, ...guides.map((g) => g.slug)].map((slug) => ({ params: { slug } }));
+}
+const { guides } = await loadSite();
+const slug = Astro.params.slug;
+const guide = guides.find((g) => g.slug === (slug || "canvas")) || guides[0]!;
+const { title, summary, body, section } = guide;
+const i = guides.indexOf(guide);
+const groups = new Map<string, Guide[]>();
+for (const g of guides) groups.set(g.section, [...(groups.get(g.section) || []), g]);
+const icons = [
+  "rocket",
+  "presentation",
+  "pencilsimple",
+  "broadcast",
+  "lightning",
+  "sparkle",
+  "stack",
+  "question",
+];
+---
+
+<Shell {title} {summary} kind="docs" detail={!!slug} landingSlug={guide.slug}>
+  <Search client:load />
+  <div class="guide-layout">
+    <button class="topics-toggle" aria-expanded="false" aria-controls="topics">
+      All topics
+    </button>
+    <nav id="topics" aria-label="Documentation">
+      {[...groups].map(([label, items], n) => (
+        <div>
+          <strong>
+            <Media icon name={icons[n] || "question"} />
+            {label}
+          </strong>
+          {items.map((g) => (
+            <a href={guidePath(g)} aria-current={g === guide ? "page" : undefined}>
+              {g.title}
+            </a>
+          ))}
+        </div>
+      ))}
+    </nav>
+    <article>
+      <div class="crumb">
+        <a href={guidePath(groups.get(section)![0]!)}>{section}</a> <span>/</span> {title}
+      </div>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+      <Article {body} />
+      <nav class="pager" aria-label="Reading order">
+        {[guides[i - 1], guides[i + 1]].map((g, n) =>
+          g ? (
+            <a href={guidePath(g)}>
+              <Media icon name={n ? "right" : "left"} />
+              <span>
+                <small>{n ? "Next" : "Previous"}</small>
+                {g.title}
+              </span>
+            </a>
+          ) : (
+            <div />
+          ),
+        )}
+      </nav>
+    </article>
+    <Contents {body} docs />
+  </div>
+</Shell>
+<script>
+  const topics = document.querySelector<HTMLButtonElement>(".topics-toggle")!;
+  const nav = document.getElementById("topics")!;
+  topics.addEventListener("click", () =>
+    topics.setAttribute("aria-expanded", String(topics.getAttribute("aria-expanded") !== "true")),
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && topics.getAttribute("aria-expanded") === "true") {
+      topics.setAttribute("aria-expanded", "false");
+      topics.focus();
+    }
+  });
+  const current = nav.querySelector<HTMLElement>('[aria-current="page"]');
+  if (current && nav.offsetHeight && current.offsetTop > nav.offsetHeight - 48)
+    nav.scrollTop = current.offsetTop - nav.offsetHeight / 2;
+</script>

@@ -1,0 +1,168 @@
+---
+import "@fontsource-variable/geist";
+import "./theme.css";
+import Media from "./Media.astro";
+import { loadSite } from "./content";
+import { loadSiteSettings } from "../content/loaders";
+import { staticPageMeta } from "../page-meta";
+import { resolveSeo, openGraphLocale } from "../lib/seo";
+interface Props {
+  title: string;
+  summary: string;
+  kind: string;
+  detail?: boolean;
+  landingSlug?: string;
+}
+const { title, summary, kind, detail } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const docs = kind === "docs";
+const [{ links, page }, settings, { seo }] = await Promise.all([
+  loadSite(),
+  loadSiteSettings(),
+  staticPageMeta(path, { title, description: summary }),
+]);
+const header = links.filter((l) => l.header && l.slug !== "download" && (!docs || l.slug !== "docs"));
+const download = links.find((l) => l.header && l.slug === "download");
+const privatePage = import.meta.env.SITE_DRAFT || import.meta.env.SITE_STAGING || kind === "missing";
+if (docs && !detail && seo.canonicalPath === "/docs")
+  seo.canonicalPath = "/docs/" + (Astro.props.landingSlug ?? "canvas");
+const resolved = resolveSeo({ ...seo, noindex: privatePage, type: detail ? "article" : "website" }, settings);
+const defaults =
+  !detail && kind !== "missing"
+    ? Buffer.from(JSON.stringify({ ...seo.pageDefaults, titleTemplate: settings.titleTemplate })).toString(
+        "base64url",
+      )
+    : undefined;
+---
+
+<!doctype html>
+<html lang={resolved.locale} data-site-locale={settings.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" data-page-defaults={defaults} />
+    <title>{resolved.title}</title>
+    <meta name="description" content={resolved.description} />
+    <meta name="robots" content={resolved.robots} />
+    <link rel="canonical" href={resolved.canonical} />
+    <link rel="icon" href={resolved.favicon || "/media/logo-light.svg"} />
+    <meta property="og:title" content={resolved.ogTitle} />
+    <meta property="og:description" content={resolved.ogDescription} />
+    <meta property="og:type" content={resolved.type} />
+    <meta property="og:site_name" content={resolved.siteName} />
+    <meta property="og:url" content={resolved.canonical} />
+    <meta property="og:locale" content={openGraphLocale(resolved.locale)} />
+    <meta
+      property="og:image"
+      content={resolved.image || new URL("/media/studio-dark.webp", Astro.site).href}
+    />
+    <script is:inline type="application/ld+json" set:html={resolved.jsonLd} />
+    <script is:inline>
+      const preferred = matchMedia("(prefers-color-scheme: light)");
+      let choice;
+      try {
+        choice = localStorage.getItem("lumacast-theme");
+      } catch {}
+      function applyTheme() {
+        const light = choice ? choice === "light" : preferred.matches;
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+        document
+          .querySelectorAll("picture source")
+          .forEach((source) => (source.media = light ? "all" : "not all"));
+        document.querySelector("#theme")?.setAttribute("aria-checked", String(!light));
+      }
+      applyTheme();
+      preferred.addEventListener("change", applyTheme);
+      document.addEventListener("DOMContentLoaded", () => {
+        applyTheme();
+        document.querySelector("#theme").addEventListener("click", () => {
+          choice = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          try {
+            localStorage.setItem("lumacast-theme", choice);
+          } catch {}
+          applyTheme();
+        });
+      });
+    </script>
+  </head>
+  <body class={kind}>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    {!docs && <div class="sky"></div>}
+    <header class:list={["mast", !docs && "wrap"]}>
+      <a class="brand" href="/">
+        <Media icon name="logo" />
+        LumaCast
+      </a>
+      {docs && (
+        <>
+          <a class="doc-label" href="/docs" title={page("docs").summary}>
+            {page("docs").title}
+          </a>
+          <button class="open-search" aria-label="Search docs" aria-haspopup="dialog">
+            <Media icon name="search" />
+            <span>Search docs</span>
+            <kbd>⌘ K</kbd>
+          </button>
+        </>
+      )}
+      <div class="utilities">
+        <nav id="navigation" aria-label="Main">
+          {header.map((l) => (
+            <a href={l.path} aria-current={path === l.path ? "page" : undefined}>
+              {l.title}
+            </a>
+          ))}
+        </nav>
+        <button id="theme" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode">
+          <span></span>
+        </button>
+        {download && (
+          <a class="btn primary" href={download.path}>
+            <Media icon name="download" />
+            {download.title}
+          </a>
+        )}
+        <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu">
+          <span></span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} LumaCast</span>
+        <nav aria-label="Footer">
+          {links.map((l) => (
+            <a href={l.path}>{l.title}</a>
+          ))}
+        </nav>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>(".menu")!;
+      function close() {
+        menu.setAttribute("aria-expanded", "false");
+      }
+      menu.onclick = () => {
+        const open = menu.getAttribute("aria-expanded") !== "true";
+        menu.setAttribute("aria-expanded", String(open));
+        if (open) document.querySelector<HTMLAnchorElement>("#navigation a")?.focus();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+          close();
+          menu.focus();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target as Node)) close();
+      });
+      document.addEventListener("focusin", (e) => {
+        if (!(e.target as Element).closest(".utilities")) close();
+      });
+    </script>
+  </body>
+</html>
