@@ -41,3 +41,28 @@ test("published content, redirects and runtime calls use the same workspace and 
     PUBLIC_SITE: "../unknown"
   }), /site identifier/);
 });
+
+test("a blank CMS leaves template sections empty without masking site or infrastructure errors", async (context) => {
+  let status = 404;
+  let code = "not_found";
+  context.mock.method(globalThis, "fetch", async () => Response.json(
+    { ok: false, error: { code, message: "Missing" } }, { status }
+  ));
+  const make = () => createSiteContent({ CONTENT_SOURCE: "api", API_ORIGIN: "https://api.example.com", PUBLIC_WORKSPACE: "studio" });
+  const content = make();
+  assert.deepEqual(await content.listArticles(), []);
+  assert.equal(await content.getArticle("example"), null);
+  assert.deepEqual(await content.listAuthors(), []);
+  assert.deepEqual(await content.listArticleCategories(), []);
+  assert.deepEqual(await content.listTestimonials(), []);
+  assert.deepEqual(await content.listFaqs(), []);
+  assert.deepEqual(await content.listRecords("faqs"), []);
+  await assert.rejects(content.listRecords("custom-speakers"), { code });
+  await assert.rejects(content.listPageSettings(), { code });
+  await assert.rejects(content.getSiteSettings(), { code });
+  code = "site_not_found";
+  await assert.rejects(make().listArticles(), { code });
+  status = 503;
+  code = "unavailable";
+  await assert.rejects(make().listTestimonials(), { code });
+});
