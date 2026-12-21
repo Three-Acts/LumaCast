@@ -1,0 +1,24 @@
+---
+import Shell from "../Shell.astro";
+import Contents from "../Contents.astro";
+import Article from "../Article.astro";
+import { loadSite } from "../content";
+export function getStaticPaths() {
+  return ["terms", "privacy", "security"].map((policy) => ({ params: { policy } }));
+}
+const { title, summary, body } = (await loadSite()).page(Astro.params.policy!);
+---
+
+<Shell {title} {summary} kind="policy">
+  <div class="reading">
+    <div class="intro">
+      <h1 class="shine">{title}</h1>
+      <p>{summary}</p>
+      <small>Product guide</small> <span> LumaCast for desktop</span>
+    </div>
+    <div class="reading-grid">
+      <Contents {body} />
+      <Article {body} />
+    </div>
+  </div>
+</Shell>

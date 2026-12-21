@@ -13,7 +13,7 @@ export const site = {
   // misconfigured production build — see astro.config.mjs `resolveSiteUrl`).
   url: (import.meta.env?.SITE ?? "").replace(/\/+$/, ""),
   description:
-    "LumaCast website preview.",
+    "Run slides, stage screens and a live stream from one computer with LumaCast.",
   locale: "en_US",
   twitter: "@threeacts",
   email: "hello@threeacts.dev",

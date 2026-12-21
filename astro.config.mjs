@@ -50,6 +50,8 @@ export default defineConfig({
   // (exposed to code as `import.meta.env.SITE`).
   site,
   output: "static",
+  // Keep the platform fixture routes separate from the LumaCast editorial site.
+  srcDir: env.PUBLIC_WORKSPACE === "three-acts" && env.PUBLIC_SITE === "lumacast" ? "./src/luma" : "./src",
   ...(env.CONTENT_SOURCE === "draft" ? { cacheDir: "./.draft-cache", build: { inlineStylesheets: "always" } } : {}),
   redirects,
   integrations: [

@@ -1,0 +1,17 @@
+---
+import Media from "./Media.astro";
+const { onlyDocs = false } = Astro.props;
+---
+
+<div class="actions">
+  {!onlyDocs && (
+    <a href="/download" class="btn primary">
+      <Media icon name="install" />
+      Download LumaCast
+    </a>
+  )}
+  <a href="/docs" class="btn">
+    <Media icon name="book" />
+    Read the docs
+  </a>
+</div>

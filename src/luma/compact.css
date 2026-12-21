@@ -1,0 +1,36 @@
+.mode-card {
+  display: flex;
+  padding: 0 var(--size-xs) var(--size-xs);
+  align-items: stretch;
+}
+.mode-card > div {
+  min-height: 0;
+}
+.hero h1 {
+  font-size: clamp(var(--size-39), 11vw, var(--size-article-title));
+}
+.hero > p {
+  margin: var(--size-lg) 0 var(--size-copy);
+}
+.split h2 {
+  font-size: clamp(var(--size-29), 9vw, var(--size-toolbar));
+}
+.tabs button {
+  font-size: var(--size-13);
+}
+.meta {
+  gap: var(--size-xs);
+  font-size: var(--size-13);
+}
+.tour .meta {
+  flex-wrap: wrap;
+}
+.tour .meta span {
+  display: none;
+}
+.callout p {
+  font-size: var(--size-md);
+}
+.version {
+  gap: var(--size-xs);
+}

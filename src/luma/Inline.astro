@@ -1,0 +1,7 @@
+---
+import { inlineTokens } from "./model";
+const { text } = Astro.props as { text: string };
+const tokens = inlineTokens(text);
+---
+
+{tokens.map((t) => (t.href ? <a href={t.href}>{t.text}</a> : t.key ? <kbd>{t.key}</kbd> : t.text))}

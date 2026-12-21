@@ -1,0 +1,226 @@
+[
+  {
+    "position": 10,
+    "section": "Getting started",
+    "slug": "install",
+    "title": "Install LumaCast",
+    "summary": "Choose the right build for the booth computer, connect your displays and check the signal before rehearsal.",
+    "body": "## Choose an installer\nOpen [Download](/download) on the machine that will run the service. For an Apple silicon Mac running macOS 13 or later, choose DMG or the ZIP archive. Check the chip in About This Mac first. The Mac build won’t run on Intel.\nFor 64-bit Windows 10 or later choose EXE. For a supported x64 Linux desktop, choose the Debian package on a compatible system or AppImage. The AppImage needs permission to run as a program.\n> The 0.3.3 Mac and Windows builds are unsigned. Check the release page and your organisation’s software policy if the system shows a warning. Ask your administrator before installing on a shared machine.\n## Prepare the computer\nInstall from the disk image, extract the archive or run the installer. Open LumaCast. It starts in Show and keeps your workspace layout between sessions. You can prepare a local show without a service login.\nConnect the projector and confidence monitor before assigning outputs. Choose extended displays in the operating system if each screen needs different content. For network video, install the NDI runtime separately.\n## Check the build\nThese guides cover Cast, its Stream workspace and the companion apps. Look for version notes in individual guides. Some features in development, including video marker sync, may be missing from your installer.\nRead [What’s new](/whats-new) before changing a working show computer. Cast has no built-in update check. Download a newer installer manually or use [LumaCloud](/docs/cloud) where available."
+  },
+  {
+    "position": 20,
+    "section": "Getting started",
+    "slug": "first-service",
+    "title": "Your first service",
+    "summary": "Rehearse a welcome slide, a song and a speaker cue with the audience displays off. Then check each screen from the room.",
+    "body": "## Build the running order\nIn Show, create a playlist with `Mod+Shift+P`. Name it for the service. Use `Mod+N` to create a presentation and `Mod+Shift+L` for a lyric. Add your items to the playlist in order and use `Mod+Shift+S` for a separator between sections.\nOpen the presentation in Edit. Press `T` and enter a greeting. Add another text box for the time. Save with `Mod+S`. For a walkthrough, see [Canvas](/docs/canvas).\n> Mod means Command on macOS and Ctrl on Windows and Linux. Use the system menu on Mac or the Application menu at the top left on Windows and Linux.\n## Rehearse the take\nReturn to Show with `Mod+1`. Choose the welcome item and preview its slide. Take it to Program with `Enter` in the slide browser. Program is the live picture. Check it before enabling a physical output.\nOpen the song and browse a different slide without taking it. The greeting should stay on Program. Take the first verse. While the selected slide is live, `→` advances the room. Practise going back to the chorus.\n## Check both screens\nAssign the Audience output to the room display. Choose a Stage layout for the musicians and send it to their monitor. Ask someone on stage to confirm that they can read the cues from their position.\n## Finish cleanly\nFor a stream, start with [Studio mode](/docs/studio) and record a short test. At the end, stop streaming and recording individually. In Show, focus outside a bin or control and use `Mod+Shift+Backspace` to stop audio and clear all layers. Check the physical screens too."
+  },
+  {
+    "position": 30,
+    "section": "Getting started",
+    "slug": "shortcuts",
+    "title": "Keyboard shortcuts",
+    "summary": "Find a command by action, workspace or key. Learn which shortcuts still work when another window is in front.",
+    "body": "## Find a command\nPress `Mod+/` for Settings → Shortcuts. Live marks actions that can affect playback or output. Mod is Command on Mac and Ctrl elsewhere. Alt is Option on Mac. Open Settings with `Mod+,` and the command palette with `Mod+K`.\nPress `Mod+1` through `Mod+7` for Show, Stream, Edit, Themes, Overlay, Stage and Automations in that order. `F6` and `Shift+F6` move among visible panels. Use `Tab` and `Shift+Tab` inside them.\n## Work with selections\nUse `Mod+A` to select all in the focused area. Use Mod with C, X, V or D to copy, cut, paste or duplicate a supported selection. `F2` edits a title. `Enter` accepts it and `Esc` cancels. Use `Shift+F10` for a context menu where supported.\nOn a sortable row press `Space`, move it with the arrows, then press `Space` to drop or `Esc` to cancel. On a divider, arrows resize, Shift speeds up movement and Home or End goes to a limit.\n## Undo and save\nUse `Mod+Z` and `Mod+Shift+Z` for undo and redo. Lyrics and Stream also accept `Mod+Y` for redo. Text fields, open drafts and Stream collections have their own history. Check the Edit menu before undoing a project change. Changes affecting live output can block undo.\n`Mod+S` saves the active editor or automation draft. Use `Mod+O` to review a Cast file, `Mod+E` to export a selection and `Mod+Shift+E` for workspace export.\n## Global live controls\nOn Mac and Windows hold `Ctrl+Alt` with `F9` to start or stop streaming, `F10` for recording or `F11` for the replay buffer. Use Control even on a Mac. To save a replay, use `Ctrl+Alt+F12` on Mac or `Ctrl+Alt+Shift+F11` on Windows.\nOn Linux hold `Ctrl+Shift` with F9, F10, F11 or F12 respectively. With no destinations selected the streaming shortcut opens setup. Saving a replay requires an active buffer.\n## Change a system shortcut\nIn System-wide shortcuts select the field. Hold Command, Control or Option on Mac, or Ctrl or Alt elsewhere. Add Shift if needed, then one letter, number, punctuation or function key. Release the keys and choose Apply shortcuts to check availability. Clear with Delete or Backspace.\nOutputs and scene or source actions start unassigned. A screen toggle works while another app has focus. Rehearse each shortcut with public feeds disconnected.\n> Focused fields, menus and dialogs keep their own keys. Space fires on release. Moving focus, changing selection or pressing another key can cancel it."
+  },
+  {
+    "position": 40,
+    "section": "Show",
+    "slug": "playlists",
+    "title": "Playlists and slides",
+    "summary": "Build an order of service without giving up the freedom to jump to a different item when the plan changes.",
+    "body": "!show1|A service playlist beside the available slides in Show.\n## Organise the service\nUse the Deck bin for presentations and lyrics. A playlist puts them in running order. Create one with `Mod+Shift+P`. Add a separator with `Mod+Shift+S`. Use `F2` on a title to rename an item and `Space` on a sortable row to pick it up, move and drop it.\nUse `Page Up` and `Page Down` in the playlist to browse nearby items without taking them live. You can also take a slide directly from Deck without creating a playlist.\n## Preview and take\nClick into the slide browser or focus it with `F6`. Switch between grid and list with `Alt+1` and `Alt+2`. Arrows browse when the selection is off air. Use `Enter` or `Space` in the browser to take. Number keys `1` to `9` activate slides.\nOn a slide row reached by Tab, Enter first selects for preview. Press Enter again to take. Space on the row can begin reordering.\n## Keep your place\nWhen the selection and the live slide match, left and right advance Program. If you browse a different item or another occurrence of the same song, the current slide stays live. Return to the live selection before advancing again.\nReordering leaves the same slide on Program. Removing the live slide clears the selection. Take a replacement deliberately. Use `Mod+Shift+Backspace` outside controls and bins to clear all layers and stop audio."
+  },
+  {
+    "position": 50,
+    "section": "Show",
+    "slug": "lyrics",
+    "title": "Lyrics",
+    "summary": "Prepare verses and choruses as reusable blocks and leave room for instrumental breaks.",
+    "body": "## Create the song\nUse `Mod+Shift+L` to create a lyric. Give it a title you can find from the Deck bin. Organise the words into blocks and move selected blocks with `↑` and `↓`. Keep phrases together and check line breaks at the audience screen’s actual size.\n## Check repeated lines\nUse `Mod+F` to find a phrase, then `Enter` or `Shift+Enter` to check later or earlier matches. This is useful when a chorus changes by a single word on its final repeat. Save lyrics with `Mod+Enter`. Undo with `Mod+Z`.\n## Leave a gap\nAdd a blank slide in Show where the band plays without words. Take that slide rather than leaving the previous verse on screen. Rehearse the change back into the song and verify what the stage sees.\nApply a [theme](/docs/themes) for consistent type and background. To create a timed lyric video instead, see [LumaChord](/docs/chord)."
+  },
+  {
+    "position": 60,
+    "section": "Show",
+    "slug": "media",
+    "title": "Media and timers",
+    "summary": "Bring in stills, video and music. Start a countdown and learn what the focused transport controls.",
+    "body": "## Import and find files\nFocus Images, Videos or Audio and press `Mod+I` to import. Search a supported bin with `Mod+F`. Pick the clip before using its transport. A non-sortable media tile may start playing when you press Space.\n## Control a clip\nFocus the transport. `Space` toggles playback. `←` and `→` seek five seconds. Press `L` to loop and `U` to mute. Check the volume before resuming. Shortcuts apply to the focused source, so verify its name before making a live change.\nFor timed slide changes, see [Sync slides with media](/docs/sync). Test each transition through the actual outputs.\n## Time the opening\n!show3|A countdown alongside the slide controls.\nChoose a timer for the service. On the timer row, use `Space` to start or pause. A countdown to a specific clock time follows the clock and cannot be paused this way. Check the computer’s time before relying on one.\n## Recover space\nSettings → Media library → Reclaim unused media deletes library files no longer used by an item, theme, overlay or stage. Export a copy with media first. Undo cannot bring a reclaimed file back."
+  },
+  {
+    "position": 70,
+    "section": "Show",
+    "slug": "sync",
+    "title": "Sync slides with media",
+    "summary": "Follow a song or presentation from the playhead. A marker pairs a moment in the clip with a slide.",
+    "body": "> Development feature. These instructions describe the updated audio and video controls. If your build lacks Sync slides with, advance manually in Show.\n## Mark the cues\nPick the track in Audio or Videos. Play it, and press `M` or choose Add marker at each change. You can pause, move the playhead to an exact moment and add a marker there too. Video cues appear on the filmstrip and audio cues on the waveform.\n## Attach a deck\nOpen More → Sync slides with. Choose a lyric or presentation and inspect the marker assignments. Select a marker to correct its time or slide. Point repeated choruses at the same slide if needed. Remove any stray marker before starting.\nPress Sync. Playback opens the linked deck in Show and follows the live slide without switching playlists. Start just before a marker to check the change, then repeat from the middle of the clip.\n## Take back control\nTaking a slide manually or clearing Program pauses slide following. Press Sync again when ready. If two linked clips play together, the most recently started one controls slides. Check both transports before troubleshooting a missed cue.\nDetach removes the link and keeps the markers. Use it to keep timing work while changing decks. After a save error, retry the edit before leaving the track."
+  },
+  {
+    "position": 80,
+    "section": "Show",
+    "slug": "outputs",
+    "title": "Displays and NDI",
+    "summary": "Route the room, confidence monitor and network receivers separately. Check each destination before you take a slide.",
+    "body": "## Assign local displays\nExtend the desktop in system display settings. In Show, check the Audience and Stage destinations one at a time. Send a distinctive title to the room and a [stage layout](/docs/stage) to the presenter. Confirm the labels against the physical screens, especially after reconnecting a dock.\nIn Settings → Shortcuts → Outputs, assign a different system shortcut to each output you need to toggle. Leave unused outputs unassigned.\n## Send over NDI\nInstall the NDI runtime on the sending computer. Select an NDI output and check that the receiver can discover and display the intended feed on the production network. Test sound separately from picture.\nOpen More → Frame rate on a Show NDI output. The default is 29.97 fps. The 30, 60 and 120 choices are integer rates. Pick a rate the source, graphics hardware, network and receiver can sustain. Each Show sender can use a different rate.\n## Diagnose uneven motion\nCheck Settings → Observability for audio queue drops on each sender. Compare a local display with the receiver and test a lower rate. The workbench FPS reading alone does not measure delivered frames.\nStream NDI uses the Stream video settings. Restart Stream NDI after changing the output format. See [Video and audio](/docs/video)."
+  },
+  {
+    "position": 90,
+    "section": "Edit",
+    "slug": "canvas",
+    "title": "Canvas",
+    "summary": "Arrange text, images and video on a slide. Follow along to build a welcome slide, then change the service time without disturbing the title.",
+    "body": "!canvas|Select the service time in Layers to see its position, size and text settings on the right.\n## Open the canvas\nOpen a presentation in Show, then choose Edit in the toolbar or press `Mod+3` to open the canvas. Select a slide on the left. The surface and the thumbnail tell you which slide you’re editing.\nIn the slide list, use `↑` and `↓` to move between slides. Click the slide itself before using the drawing shortcuts. The same tools are available in Themes, Overlay and Stage.\n> On Windows and Linux, use Ctrl in place of Command and Alt in place of Option.\n## Add objects\nGive the greeting and the service time separate text boxes. You can then change the time each week without moving or reformatting the greeting.\nChoose the Text tool or press `T` to add a box. With the box selected, press `Mod+Enter` to edit it. Type “Welcome Home” and press `Mod+Enter` again to finish. Repeat for the service time.\n!tools|The toolbar above the slide has tools for text, shapes, images and video.\nTo add a photograph, press `I` and choose an image. For a video, press `V`. If it covers the words, send it behind the text layers with `Shift+[` or drag it to a lower position in Layers.\nWorking on a song? A lyric slide lays out text for its words. To change the lyrics, open the lyric editor and edit the lines there.\n## Select, move and resize\nClick the time on your slide to select it. When objects overlap, use `Page Up` or `Page Down` to move between them. Home and End select the first and last object.\nDrag the box into place or tap an arrow key to move it one pixel. Hold `Shift` to move ten pixels at a time. To change the size, drag a handle or hold `Alt` while pressing an arrow.\nSelect the greeting and time together and press `Mod+G` to group them. You can now move both in one go. Press `Mod+Shift+G` to ungroup. Delete removes a selected object. Use `Mod+Z` to undo.\n## Layers\nThe Layers list sits below the slide thumbnails. Each entry represents one object on the slide. Select the time in the list to work on the box without clicking through the title.\n!layers|The selected layer and its text box on the slide. The handles show which object will move.\nIf a shape covers your text, select the shape in Layers and press `[` to move it back one step. Press `]` to bring it forward. Hold Shift with either key to move it all the way back or to the front.\nUse `F2` to give a layer a name you’ll recognise, such as “Service time”. Press `L` to lock a finished layer or `H` to hide it temporarily. Press the same key again to reverse the change.\n## Edit text\nSelect the time and press `Mod+Enter` to edit the words inside the box. Replace the time and press the same keys to finish. Press `Esc` to discard the text change.\nIn a text selection, use `Mod+B` for bold, `Mod+I` for italic or `Mod+U` for underline. With the box selected, use the text controls on the right to adjust the font, size and alignment.\nPress `Mod+S`, return to Show with `Mod+1` and inspect the slide in preview. Check the title near the edge and make sure another line hasn’t wrapped.\n> If a shortcut types a letter instead of adding an object, finish editing the text first. Click the canvas and try again."
+  },
+  {
+    "position": 100,
+    "section": "Edit",
+    "slug": "themes",
+    "title": "Themes",
+    "summary": "Set a consistent style for a whole song or presentation. Keep a second version for rooms with different lighting.",
+    "body": "## Prepare a style\nOpen Themes with `Mod+4`. Duplicate an existing theme before trying a different look. Rename the copy and select it for editing. Use the canvas and inspector to place content and adjust type, colour and background.\n## Apply and inspect\nReturn to the Themes bin. Check Apply to before changing the selection. Try the theme on a short slide and then on the longest verse. Inspect wrapping against the actual output aspect ratio and check pale type against the brightest video frame.\n## Adjust without losing the original\nIf a layout works on the projector but fails on the stream, make a separate copy before changing object sizes. Keep important text away from edges and from any overlay you intend to show. Save the theme before exporting the workspace."
+  },
+  {
+    "position": 110,
+    "section": "Edit",
+    "slug": "overlays",
+    "title": "Overlays",
+    "summary": "Place a name, announcement or graphic over the current slide and clear it independently.",
+    "body": "!show4|A speaker name placed over the live picture.\n## Build a lower third\nPress `Mod+5` for Overlay. Add a shape with `R`, then add a name with `T`. Rename the objects in Layers. Use the brackets to move the shape behind the text. Group the two objects and position them above the bottom edge.\n## Set the timing\nIn Overlays, check Overlay defaults. Choose None, Fade, Dissolve or Pulse for the animation. Transition duration and Auto-clear after are measured in milliseconds. For an eight-second display use 8000 milliseconds.\n## Trigger and clear\nRehearse activating the overlay in Show, then clearing it while the slide stays visible. For a repeatable introduction, [attach a cue](/docs/triggers) to the speaker slide. Use an Exit cue to clear the name if the speaker finishes early."
+  },
+  {
+    "position": 120,
+    "section": "Edit",
+    "slug": "stage",
+    "title": "Stage",
+    "summary": "Give presenters their own view of the service while the room sees a clean slide.",
+    "body": "!show2|Program shows lyrics while the stage display carries notes and a clock.\n## Prepare the layout\nChoose Stage or press `Mod+6`. Select a layout and arrange what the presenter needs. Give the cue or notes the most room and keep the clock easy to read. Use `L` to lock finished objects. Save with `Mod+S`.\n## Route the confidence monitor\nIn Show, choose the layout in Stage layouts and check the Stage output destination. Verify that Audience still shows the presentation. If both screens match, check that the desktop is extended rather than mirrored.\n## Change between speakers\nPrepare a second layout for the next part of the service. Test the change from Show. For a repeatable handover, add a stage cue to the first slide of the next item. Check what Clear stage does on the confidence monitor before using it in the room."
+  },
+  {
+    "position": 130,
+    "section": "Stream",
+    "slug": "scenes",
+    "title": "Scenes and sources",
+    "summary": "Build a shot once and reuse its sources across scenes. Stream runs inside LumaCast and as the LumaStream studio.",
+    "body": "!stream1|Line up a shot in Preview while the other scene stays on Program.\n## Start a collection\nOpen Stream with `Mod+2` in Cast. Use `Alt+2` for the Edit layout. Enable Studio mode before you experiment. Each Stream collection has its own history. Create a scene with `Mod+N`. Double-click its title or press `F2` to name it.\n## Add a source\nFocus Sources and press `A`. Pick the camera, display, window, browser, media or other source you need. Allow access to the selected device or screen when the system asks. Check the preview, especially if you have more than one camera.\nIn the Source library, search with `Mod+F` and double-click a thumbnail to add an existing source. Use the Sources panel to adjust just one placement.\n> Renaming or deleting a library source affects every scene using it, including nested groups. To remove one placement, select it in that scene instead.\n## Frame the picture\nSelect with the arrows and extend with Shift. Use `Mod+↑` or `Mod+↓` to reorder siblings and `Mod+G` to group. On the editable canvas, arrows move, Alt and arrows resize, and Shift increases the step to ten pixels.\nUse `Shift+F` to fit, `Shift+S` to stretch, `Shift+C` to centre and `Shift+R` to reset. Stretch can change proportions. Press `Esc` to leave an interactive browser and return keys to the studio.\n## Reuse a layout\nDuplicate with `Mod+D`. Copy and paste stay inside Stream. Cut is limited to reversible Preview selections, such as unlocked text or colour sources without assigned shortcuts. If an edit would change a live output, undo may be blocked."
+  },
+  {
+    "position": 140,
+    "section": "Stream",
+    "slug": "studio",
+    "title": "Studio mode",
+    "summary": "Separate the shot you’re preparing from the picture that viewers receive. The Live and Edit buttons change your layout.",
+    "body": "## Protect Program\nTurn Studio mode on. Click a scene thumbnail to choose it in Preview. Make adjustments off air, check the meters and watch Program for the live picture. With Studio mode off, scene choices and edits can immediately change Program.\n## Make the transition\nWhen Preview is ready, use Transition or `Mod+Enter` with Preview focused. A transition requires a usable scene. Verify the new Program picture before adjusting another source. In Studio mode, changes to canvas size and frame rate also take effect on transition.\n## Work through a playlist\nUse `Mod+Shift+P` in Stream to make a playlist. Move focus with the up and down arrows. Enter chooses an item. Double-clicking a playlist thumbnail transitions to it. Double-click the title to rename instead.\n`Alt+1` selects the Live layout. Check the Studio mode switch again before using any global scene shortcut."
+  },
+  {
+    "position": 150,
+    "section": "Stream",
+    "slug": "video",
+    "title": "Video and audio",
+    "summary": "Match capture and output settings, then decide what goes to the stream, the recording and your headphones.",
+    "body": "## Set the canvas\nIn Settings → Video, choose Base (Canvas) width and height for the composition. Output (Scaled) dimensions control the picture delivered after scaling. Check framing again when the aspect ratios differ.\nMatch Frame rate to the source and display when possible. A 60 Hz capture cannot supply 120 different frames each second. YouTube uses up to 60 fps at 720p and above and up to 30 fps below that. A scheduled broadcast may impose another limit.\n## Build a monitor mix\n!stream2|Check each input in the mixer before the whole band plays.\nChoose a monitoring device if supported. In Advanced Audio Properties check Mute, Volume, Balance, Audio Monitoring and Tracks. Listen on headphones so an open microphone cannot pick up the monitor speakers.\nSelect the streaming audio track in Settings. Choose recording tracks independently. Make a short recording and play each track back. If a microphone appears twice, check for both a direct input and a captured output carrying the same signal.\n## Check capture permissions\nmacOS may request separate permissions for the camera, microphone, screen and system audio. Application capture depends on the platform. On Linux use another audio input if application audio capture is unavailable.\nIf Program audio drops out in Cast, the picture remains live and Cast retries every five seconds. If the audio device closed, reload Cast to reconnect already playing media. Plan the interruption before reloading during a service."
+  },
+  {
+    "position": 160,
+    "section": "Stream",
+    "slug": "go-live",
+    "title": "Go live",
+    "summary": "Choose destinations, confirm the audience and verify the outgoing picture from a second device.",
+    "body": "## Prepare a destination\nIn Stream settings open Streaming destinations. Choose YouTube, Zoom on supported systems or a custom server. Set up destinations before starting output. Settings can lock while a connection is starting or live.\nCheck the streaming video and audio bitrates, audio track, encoder, rate control, quality and keyframe interval against your provider’s requirements. Test with the connection and hardware you will use on the day.\n## YouTube\nComplete sign-in in the browser and wait for the confirmation that the channel was saved. Select the intended broadcast. For a new one, check title, description and privacy. Use Private for a closed rehearsal and verify the audience again before the service.\n## Zoom\nChoose the intended account and meeting. Zoom output is available on Windows and macOS. When you go live, the studio requests a spotlight for the feed. If the meeting needs more participants with video on, output continues and the app retries. Watch the Zoom channel for a warning.\n!zoom|Zoom output and the spotlight status in the channel panel.\n## Custom server\nEnter the endpoint and stream key supplied by your service in their separate fields. Keep the key out of screenshots and notes. Check the provider’s incoming preview before announcing that the feed is ready.\n## Start and stop\nSelect the destinations you intend to use. Start streaming and confirm the status for each one. If none are selected, the streaming shortcut opens setup. Monitor on a second device with headphones. Stop the stream at the end and check the destination. Recording and replay have separate controls."
+  },
+  {
+    "position": 170,
+    "section": "Stream",
+    "slug": "recording",
+    "title": "Recording and replay",
+    "summary": "Record a local copy, keep a rolling replay and recover tracks if a session ends unexpectedly.",
+    "body": "## Before recording\nChoose a recording folder with room for the full service. Check Filename format, recording format, audio tracks and bitrates. For MP4, check the encoder and hardware options. Recording and encoding changes apply on the next start.\n!stream3|Recording can continue after the livestream ends.\nStart recording, speak into each microphone and switch scenes. Stop and play the exported file before relying on the setup. Ending the stream alone can leave recording active.\n## Save the last moments\nSet Replay buffer duration and start the buffer before the moment you want to keep. Use Save replay while the buffer is running. A 30-second buffer cannot recover a moment from five minutes ago. Stop the buffer when finished. See [system shortcuts](/docs/shortcuts).\n## Convert an existing recording\nUse Convert to MP4 to repackage compatible MKV or WebM recordings without re-encoding. The original stays intact. Check playback and audio tracks in your destination player before sharing.\n## Recover after an interruption\nReopen the app that recorded the session with the same local profile and recording folder. Leave the temporary tracks in place. Recovery offers nonempty tracks once it can confirm the recorder stopped. A reused process ID can delay detection.\nCast and standalone Stream use separate profiles even when they write to the same folder. Keep profiles separate across computers. After an export fails and closes its files, either app can recover the tracks from that folder. Older unmarked temporary tracks are left alone."
+  },
+  {
+    "position": 180,
+    "section": "Automations",
+    "slug": "triggers",
+    "title": "Flows and triggers",
+    "summary": "Connect a live event to an action. For a speaker introduction, show their name when you take the title slide and clear it when you leave.",
+    "body": "!automations1|The trigger connects a specific slide to the start of a flow.\n## Choose the right event\nActivate runs when a slide becomes live, including advances. Take is specific to the Take command. Exit runs for the outgoing slide when you leave it. Startup runs when LumaCast starts. Previewing a different slide alone isn’t a take.\n## Attach a cue\nOpen the slide’s context menu and choose Automation → When. Select Activate, Take or Exit. Choose the matching action and target, such as an overlay. Check which slides are selected first. A binding can apply to more than one slide.\n## Build a flow\nPress `Mod+7` for Automations. Create a flow and give it a descriptive name. Press `T` to focus the trigger. In Add a trigger choose When, then the item and slide when required. Select Add trigger and check Triggered by for other bindings.\nAdd a step, select the cue and choose its target. Use `Mod+S` to save without running. Without a trigger you can still run it manually. Remove an unwanted binding with Remove trigger.\n## Rehearse both directions\nWith outputs off, use Run to check the actions. Then test the real take, arrow advance and return to the slide. Check for an old name left on screen and for duplicate bindings if something fires twice. Review startup triggers before relaunching at a venue."
+  },
+  {
+    "position": 190,
+    "section": "Automations",
+    "slug": "steps",
+    "title": "Steps and timing",
+    "summary": "Combine cues, waits and branches. Decide which changes happen together and which depend on the time of day.",
+    "body": "## Add a cue\nUse Add step or press `A` while the flow is idle. Choose Cue to change an overlay, media layer or stage layout, arm audio or video, or clear a layer. Verify the target by name. Arming a clip prepares it for playback.\n## Wait and clear\nAdd a Wait after displaying an overlay. Set the duration in seconds or minutes, then add a cue to clear that overlay. Try eight seconds for a name. Test what happens if you leave the slide sooner and check for a competing auto-clear setting.\n## Run actions together\n!automations2|Parallel branches let the background and stage change together.\nAdd Parallel and put independent actions in separate branches. When all finish joins the branches before the next step. Put a wait inside one branch if only that action needs a delay. A wait after the join delays the whole remaining sequence.\n## Choose a path\nAdd a Decision and set a Time of day condition. Choose an action for the matching path and provide an Otherwise path. Verify the computer’s clock and rehearse the fallback as well as the expected path.\nUse `F` to fit the flow. `Mod+D` duplicates a supported selection. Delete or Backspace removes eligible steps or paths. Save and check the changes before choosing Run."
+  },
+  {
+    "position": 200,
+    "section": "Assistant",
+    "slug": "assistant",
+    "title": "Connect a model",
+    "summary": "Choose which service receives a request and what it can do in your project. Keep the first test read-only.",
+    "body": "## Add a connection\nOpen Settings and find the assistant’s Connections. Choose Add connection, select the provider and enter its requested details. Check the Base URL before supplying an API key. Validate the connection and choose a model under Assistant models. Composer models are selected separately.\n## Set the context\nKeep Custom instructions specific, such as the usual slide size or line length. Under Folders the assistant can read, add just the folder for this service. Remove it after the session. Avoid including personal notes or credentials.\n## Review a slide\nAsk for a readability check before requesting edits. A contact sheet accepts up to 256 slides. Each slide image or sheet can be at most 8192 pixels per axis and 16,777,216 pixels overall. Split large decks or request fewer images if the review fails.\n## Send and recover\nEnter sends the message and Shift+Enter adds a line. Esc stops generation or denies a pending request. If delivery is uncertain, refresh the conversation first and look for the message before restoring the draft. Restoring it leaves it unsent."
+  },
+  {
+    "position": 210,
+    "section": "Assistant",
+    "slug": "permissions",
+    "title": "Permissions and MCP",
+    "summary": "Keep project editing, live controls and access for external clients separate.",
+    "body": "## Choose permissions\nIn Settings choose a Permission tier and inspect the individual actions. Use Deny for capabilities the session doesn’t need or Ask to review each request. Enable Ask before broadcast while an output is live. To approve a prompt, focus Allow and activate it separately.\nChanging permissions cancels active requests and clears previous session approvals. If the configuration cannot be read, the assistant stays disabled until you choose permissions again.\n## Understand live effects\nEditing a playback schedule, a trigger binding or an existing cue or automation requires both write and broadcast access. A change to a later cue can still affect a live service. Check the target and what is already on Program before approving.\n## Connect an external tool\nEnable the MCP server only when a client needs it. Choose Add client, give it a recognisable name and pick its tier. Copy the setup into the intended client. The token is displayed once. Keep it out of shared notes and screenshots.\nReview Last seen and revoke clients you no longer use. If a token is exposed, revoke that client before creating a replacement. The in-app assistant and individual clients have separate permissions."
+  },
+  {
+    "position": 220,
+    "section": "Companion apps",
+    "slug": "cloud",
+    "title": "LumaCloud",
+    "summary": "Manage available app versions from the Apps screen and see which installations, updates and removals completed.",
+    "body": "## Choose what to install\nGet [LumaCloud 0.2.2](https://github.com/IT-PSAPE/LumaCast/releases/tag/cloud-v0.2.2) for the target platform. Its macOS and Windows builds are unsigned. On the Apps screen, compare Installed with Latest. Open an installed app when no update is needed. An entry without a published version may not be installable.\nIn Settings → Install location, check the destination. Where offered, For me installs for your account. All users requires administrator rights on Windows. On the first request to manage an app, check its identity before choosing Allow.\n## Check versions\nReview the version history and notes before selecting a release. Reconnect if another version is unavailable offline. Select multiple eligible apps for a bulk action only after checking the selection. Follow progress in Activity and retry failed actions individually.\nSettings → Updates can check at launch or in the background. Background checks notify you. Downloads and installations need your action. A Mac self-update requires a properly signed Cloud build.\n## Remove carefully\nBack up your projects first. When removing an app, check Also delete its data separately. Leave it clear to keep the data. To take away management permission without uninstalling, use Settings → Apps LumaCloud can manage and revoke the grant."
+  },
+  {
+    "position": 230,
+    "section": "Companion apps",
+    "slug": "chord",
+    "title": "LumaChord",
+    "summary": "Make a lyric video from an audio track and timed text. Work through one verse before timing the full song.",
+    "body": "## Prepare the song\nOpen [LumaChord releases](https://github.com/IT-PSAPE/LumaCast/releases/tag/chord-v0.1.1) for installers. Set the project title. In Project settings choose Composition and Frame rate to match the final destination. Try a theme preset, then use Import to bring in the song material.\n## Time the lyrics\nUse `Space` to play and pause and `M` to place a cue. Press `T` for Tap mode. Move the playhead with the arrows. To break a long line at the current time, select its cue and press `S`. Use `Mod+Z` to undo.\nPlay from a few seconds before the first line. Check that each phrase arrives early enough to read and that the last word clears before the next cue. Export lyrics for a timed text handoff or use the video export for playback.\n## Move the project\nSave a .lumachord project. Media inside its folder can be referenced relatively. For another computer use File → Collect Media to create a separate portable copy with the referenced files. Move the entire folder and install the same fonts. Check the copy before retiring the original."
+  },
+  {
+    "position": 240,
+    "section": "Companion apps",
+    "slug": "flux",
+    "title": "LumaFlux",
+    "summary": "Organise photographs, adjust a selection and export copies for slides. Originals stay in their existing folders.",
+    "body": "## Cull a shoot\nGet the [Flux installer](https://github.com/IT-PSAPE/LumaCast/releases/tag/flux-v0.11.1) for your system. Bring photographs into the library, then step through with left and right. Use `F` to toggle a favourite, `1` through `5` for a rating and `0` to clear the rating.\n## Edit and export\nPress `E` for the editor. Check the crop against the slide, adjust the light and use `J` to toggle the clipping display. Press `G` or `Esc` to return to the library.\nChoose an export folder and JPEG, PNG or WebP. The quality control is unavailable for PNG. Resize to a maximum dimension if needed. Open a copy at full size before adding it to the Cast Images bin.\n## Restore a photo\nLibrary → Recently removed keeps removed entries for 30 days, including after restart. Removing a catalog entry leaves the original file in place. If a drive is disconnected, reconnect it before looking for the original.\n## Agent access\nThe header menu can enable Agent access for a local client. Check Allowed folders for imports and exports. Keep its token private. Turning access off closes the local endpoint and removes the connection file."
+  },
+  {
+    "position": 250,
+    "section": "Companion apps",
+    "slug": "soundboard",
+    "title": "LumaSoundboard",
+    "summary": "Prepare named boards of short audio clips. Board shortcuts work only while the soundboard window has focus.",
+    "body": "## Build a board\nCreate a board for the event and choose Add sounds or drop audio files into it. Imports copy audio into managed storage. Give cues distinct names so the operator can tell similar clips apart.\n## Trim and play\nPick a tile and use Set in and Set out to define the range. Play from the new start to check the first sound. Enable looping only for clips that should repeat. Test the join and locate Stop all before rehearsal.\nAssign a key on the tile and test it with the board in front. Esc cancels key capture. If the key stops working after switching to Cast, bring Soundboard back into focus.\n## Transfer or recover\nChoose Export board from the board’s context menu. Move the entire resulting folder and choose Import board on the other machine. The new copy retains audio, names, ranges, loops and shortcuts.\nUse `Mod+Z` for the latest removal or Recently removed for boards and sounds removed within 30 days. Check restored assignments before the next show."
+  },
+  {
+    "position": 260,
+    "section": "Companion apps",
+    "slug": "recast",
+    "title": "Recast",
+    "summary": "Convert, compress or edit a batch of local files. Use the category views when a folder contains several kinds of media.",
+    "body": "## Set up a batch\nDrop files into a workspace or choose Add files. All files shows the complete batch. Choose a category, tool and files, then review the settings for that category. A workspace holds up to 200 files.\n## Choose an operation\nImages can be converted, compressed, cropped, rotated or resized. Only the first page or frame is exported. Convert, compress or trim audio and video. Extract audio from a video that has an audio track.\nFor PDFs, render pages, extract text or pages, or compress the document. PDF input is limited to 128 MB. Reopen a PDF export to check forms and other interactive features, which can be flattened.\nConvert tabular data between CSV, TSV and JSON within the 16 MB limit. Use distinct headers. ZIP or GZIP can archive regular files.\n## Check dependencies\nOpen Supported formats for input types, output choices and missing tools. Media work needs FFmpeg and FFprobe. PDF compression and page extraction need Ghostscript. Restart Recast after installing them.\n## Export and retry\nSave to starts in Downloads. Existing outputs get distinct names. If you cancel, completed files remain available through Show in folder. Retry a partially failed batch to process the outstanding files."
+  },
+  {
+    "position": 270,
+    "section": "Help",
+    "slug": "files",
+    "title": "Import and export",
+    "summary": "Carry show material to another machine without replacing its entire local setup.",
+    "body": "## Decide what to take\nUse `Mod+E` to export the current item or Deck selection. Use `Mod+Shift+E` for workspace export. A .cst file can carry presentations, lyrics, themes, overlays, stages and automations together with the slide triggers and cues they use.\nEnable Include media files for a self-contained handoff. Playlists, devices and settings stay on the computer. Keep a separate running order and a record of the booth’s routing.\n## Review an import\nUpdate the receiving copy of Cast first. Press `Mod+O` to review the file. Check any name and kind conflicts or requests to connect missing items. The import adds the material in one operation. Older files open without their playlists.\n## Check the receiving machine\nOpen Settings → Import & Export for anything that still needs connecting. Rebuild the running order. Test media, fonts, slide triggers and the Stage layout with outputs off, then check each local and NDI destination. Keep the original copy until rehearsal is complete."
+  },
+  {
+    "position": 280,
+    "section": "Help",
+    "slug": "troubleshooting",
+    "title": "Troubleshooting",
+    "summary": "Start with the last working signal. Compare the local preview, Program and physical destination before changing settings.",
+    "body": "## The wrong slide is live\nCheck whether the selected slide matches Program. Browsing another playlist item leaves the current one live. Take the intended slide and check for a linked media schedule. In Stream, check Studio mode and transition the prepared shot.\n## A key does nothing\nLeave the text field, menu or dialog. Focus the correct panel with F6 and try again. Check Shortcuts for Live actions and the exact modifiers. For a global key, choose Apply shortcuts to test whether another app already owns the combination.\n## The picture stutters\nCompare the source rate, canvas, capture and destination. The status bar separates missed display or capture frames from encoder drops and repeats. Repeats are possible when a slower source feeds a faster output. Check per-sender NDI audio drops in Settings → Observability.\nOn Windows a leading ≈ indicates estimated memory use. CPU represents the app’s share across logical processors. Compare readings over several seconds while changing one setting at a time.\n## A recording is missing\nCheck the destination folder and leave partial files untouched. Reopen the same app under the same profile. Follow [recording recovery](/docs/recording) before changing folders.\n## Report a problem\nFor a reproducible non-sensitive fault, [open an issue](https://github.com/IT-PSAPE/LumaCast/issues/new). Include the app, version, operating system, the steps and which outputs were active. Remove personal content and credentials. For a private concern, see [Security](/security)."
+  }
+]

@@ -1,0 +1,62 @@
+---
+import Shell from "../Shell.astro";
+import Media from "../Media.astro";
+import Article from "../Article.astro";
+import Callout from "../Callout.astro";
+import { loadSite } from "../content";
+import { day, installPath, repository } from "../model";
+const { page, downloads, latest } = await loadSite();
+const { title, summary, body } = page("download");
+const base = repository + "/releases/download/cast-v" + latest.version + "/";
+const ext = (file: string) =>
+  file
+    .split(".")
+    .pop()!
+    .replace(/^(?!AppImage).+$/, (s) => s.toUpperCase());
+---
+
+<Shell {title} {summary} kind="download">
+  <section class="wrap platforms-page">
+    <h1 class="shine">{title}</h1>
+    <p>{summary}</p>
+    <div class="cards">
+      {downloads.map((d) => (
+        <div class="installer">
+          <h2>
+            <Media name={d.slug} icon />
+            {d.title}
+          </h2>
+          <p>{d.requirements}</p>
+          <a class="btn primary" aria-label={"Download LumaCast for " + d.title} href={base + d.file}>
+            <Media icon name="install" />
+            Download LumaCast
+          </a>
+          <div>
+            {ext(d.file)} · {d.size} MB{" "}
+            {d.alternate && (
+              <a href={base + d.alternate}>
+                {ext(d.alternate)} · {d.otherSize} MB
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="version">
+      LumaCast {latest.version}　·　{day(latest.released)}
+      <a href="/whats-new">Release notes →</a>
+    </div>
+    <p class="warning">
+      {latest.version === "0.3.3" && "Unsigned on macOS and Windows. "}
+      <a href="#good-to-know">Read before installing</a>
+    </p>
+  </section>
+  <section class="questions wrap" id="good-to-know">
+    <div>
+      <h2>Good to know</h2>
+      <a href={installPath}>Read the docs →</a>
+    </div>
+    <Article {body} />
+  </section>
+  <Callout name="ready" />
+</Shell>

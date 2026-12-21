@@ -1,0 +1,181 @@
+---
+import Shell from "../Shell.astro";
+import Media from "../Media.astro";
+import Actions from "../Actions.astro";
+import Callout from "../Callout.astro";
+import { loadSite } from "../content";
+import { lines } from "../model";
+const { page, modes, latest } = await loadSite();
+const hero = page("home"),
+  overview = page("overview"),
+  tour = page("tour");
+---
+
+<Shell title={hero.title + " " + hero.body} summary={hero.summary} kind="home">
+  <section class="hero wrap">
+    <h1 class="shine">
+      {hero.title}
+      <br />
+      {hero.body}
+    </h1>
+    <p>{hero.summary}</p>
+    <Actions />
+    <div class="platforms">
+      {["mac", "windows", "linux"].map((name) => (
+        <Media name={name} icon />
+      ))}
+      <span />
+      macOS, Windows and Linux
+    </div>
+    <div class="window">
+      <Media
+        name="studio"
+        width={1080}
+        height={675}
+        eager
+        alt="LumaCast Stream workspace with a live camera, countdown preview, audio mixer and scene thumbnails"
+      />
+    </div>
+    <div class="meta">
+      LumaCast {latest.version}
+      <span />
+      <a href="/whats-new">
+        What’s new <Media icon name="arrow" />
+      </a>
+    </div>
+  </section>
+  <section class="overview wrap">
+    <div class="split">
+      <h2>
+        {overview.title}
+        <br />
+        <span>{overview.body}</span>
+      </h2>
+      <p>{overview.summary}</p>
+    </div>
+    <div class="cards">
+      {modes.map((mode) => (
+        <a href={"#" + mode.slug} class="mode-card">
+          <div>
+            <h3>{mode.title}</h3>
+            <p>{mode.summary}</p>
+          </div>
+          <Media name={mode.slug} width={379} height={315} alt={mode.title + " workspace"} />
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="tour wrap" aria-label="Product tour">
+    <h2 class="shine">{tour.title}</h2>
+    <p>{tour.summary}</p>
+    <div class="tabs" role="group" aria-label="Workspaces">
+      {modes.map((mode, i) => (
+        <button id={mode.slug} aria-pressed={i === 0}>
+          {mode.title}
+        </button>
+      ))}
+    </div>
+    {modes.map((mode, i) => (
+      <div class="panel" hidden={i !== 0}>
+        <div class="stage">
+          {lines(mode.features).map((line, j) => (
+            <div hidden={j !== 0}>
+              <Media name={mode.slug + (j + 1)} width={1200} height={508} alt={line} />
+            </div>
+          ))}
+          <button class="autoplay" aria-label="Pause tour">
+            Ⅱ
+          </button>
+        </div>
+        <div class="features">
+          {lines(mode.features).map((line, j) => (
+            <button aria-pressed={j === 0}>
+              <Media name={["playlist", "monitor", "timer", "stack"][j]!} icon />
+              <span>
+                <strong>
+                  {line.split(".")[0]}
+                  {line.includes(".") ? "." : ""}
+                </strong>
+                {line.includes(".") ? line.slice(line.indexOf(".") + 1) : ""}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+    <div class="meta">
+      Want the details?
+      <span />
+      <a href="/docs">
+        Explore all features in the docs <Media icon name="arrow" />
+      </a>
+    </div>
+  </section>
+  <Callout />
+</Shell>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tabs button")];
+  const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = reduce.matches,
+    visible = false,
+    mode = 0,
+    step = 0;
+  let timer: number;
+  function render() {
+    window.clearTimeout(timer);
+    panels.forEach((panel, i) => {
+      const active = mode === i;
+      panel.hidden = !active;
+      tabs[i]!.setAttribute("aria-pressed", String(active));
+      if (!active) return;
+      const play = panel.querySelector("button")!;
+      play.setAttribute("aria-label", paused ? "Play tour" : "Pause tour");
+      play.textContent = paused ? "▶" : "Ⅱ";
+      panel
+        .querySelectorAll(".stage>div")
+        .forEach((picture, j) => picture.toggleAttribute("hidden", j !== step));
+      panel
+        .querySelectorAll(".features button")
+        .forEach((button, j) => button.setAttribute("aria-pressed", String(j === step)));
+    });
+    if (!paused && visible && !document.hidden)
+      timer = window.setTimeout(() => {
+        step = (step + 1) % 4;
+        render();
+      }, 6500);
+  }
+  function select(i: number, j = 0) {
+    mode = i;
+    step = j;
+    paused = true;
+    render();
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => select(i);
+    document.querySelectorAll(".mode-card")[i]!.addEventListener("click", () => select(i));
+    panels[i]!.querySelectorAll<HTMLButtonElement>(".features button").forEach(
+      (b, j) => (b.onclick = () => select(i, j)),
+    );
+    panels[i]!.querySelector("button")!.onclick = () => {
+      paused = !paused;
+      render();
+    };
+    if (location.hash === "#" + tab.id) select(i);
+  });
+  new IntersectionObserver(
+    (entries) => {
+      visible = entries[0]!.isIntersecting;
+      render();
+    },
+    { threshold: 0.35 },
+  ).observe(document.querySelector(".tour")!);
+  document.addEventListener("visibilitychange", render);
+  reduce.onchange = () => {
+    if (reduce.matches) {
+      paused = true;
+      render();
+    }
+  };
+  render();
+</script>

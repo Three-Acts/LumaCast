@@ -1,0 +1,64 @@
+[
+  {
+    "id": "custom-guides",
+    "label": "LumaCast guides",
+    "fields": [
+      { "key": "section", "label": "Sidebar group", "type": "text", "required": true },
+      { "key": "position", "label": "Reading order", "type": "number", "required": true },
+      { "key": "summary", "label": "Introduction", "type": "textarea", "required": true },
+      { "key": "body", "label": "Instructions and headings", "type": "textarea", "required": true }
+    ]
+  },
+  {
+    "id": "custom-pages",
+    "label": "LumaCast pages and sections",
+    "fields": [
+      { "key": "summary", "label": "Introduction", "type": "textarea" },
+      { "key": "body", "label": "Page sections", "type": "textarea" }
+    ]
+  },
+  {
+    "id": "custom-modes",
+    "label": "Product tour",
+    "fields": [
+      { "key": "position", "label": "Display order", "type": "number", "required": true },
+      { "key": "summary", "label": "Overview card", "type": "textarea", "required": true },
+      {
+        "key": "features",
+        "label": "Four captions in artwork order, one per line",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "custom-links",
+    "label": "LumaCast navigation",
+    "fields": [
+      { "key": "path", "label": "Website path", "type": "text", "required": true },
+      { "key": "header", "label": "Include in header", "type": "boolean" },
+      { "key": "position", "label": "Display order", "type": "number", "required": true }
+    ]
+  },
+  {
+    "id": "custom-releases",
+    "label": "LumaCast release notes",
+    "fields": [
+      { "key": "version", "label": "Cast version", "type": "text", "required": true },
+      { "key": "released", "label": "Release date (YYYY-MM-DD)", "type": "text", "required": true },
+      { "key": "changes", "label": "Changes, one per line", "type": "textarea", "required": true }
+    ]
+  },
+  {
+    "id": "custom-downloads",
+    "label": "LumaCast installers",
+    "fields": [
+      { "key": "position", "label": "Platform order", "type": "number", "required": true },
+      { "key": "requirements", "label": "Requirements", "type": "text", "required": true },
+      { "key": "file", "label": "GitHub installer filename", "type": "text", "required": true },
+      { "key": "size", "label": "Size in MB", "type": "number", "required": true },
+      { "key": "alternate", "label": "Alternate filename", "type": "text" },
+      { "key": "otherSize", "label": "Alternate size in MB", "type": "number" }
+    ]
+  }
+]
