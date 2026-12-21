@@ -7,6 +7,7 @@
     "bootstrap": "node scripts/install-platform.mjs && npm ci",
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node --env-file-if-exists=.env scripts/homepage-thumbnail.mjs",
     "preview": "astro preview --host 0.0.0.0 --port 4173",
     "lint": "eslint . && node scripts/check-design-tokens.mjs",
     "typecheck": "astro check",
@@ -31,6 +32,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@eslint/js": "^9.39.1",
+    "@sparticuz/chromium": "158.0.1",
     "@types/node": "^25.0.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
@@ -39,6 +41,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "playwright-core": "1.66.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.3",
