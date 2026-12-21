@@ -1,0 +1,10 @@
+---
+import CartButton from "../../islands/cart-button";
+---
+
+<CartButton client:load />
+
+<script>
+  import { watchStockBadges } from "../../shop/stock-badges";
+  watchStockBadges();
+</script>

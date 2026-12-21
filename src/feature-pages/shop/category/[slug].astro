@@ -1,0 +1,32 @@
+---
+import type { Product, ProductCategory } from "@three-acts/sdk/commerce";
+import BaseLayout from "../../../layouts/base-layout.astro";
+import { loadProductCategories, loadProducts } from "../../../content/loaders";
+import { loadProductOptions, productComparisons, remainingCategoryProducts } from "../../../content/product-options";
+import { ProductOptions } from "../../../components/islands/product-options";
+import { productCategoryMeta } from "../../../page-meta";
+import { ShopCategoryPage } from "../../../views/shop/shop-category-page";
+
+export async function getStaticPaths() {
+  const [categories, products] = await Promise.all([loadProductCategories(), loadProducts()]);
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category, products: products.filter((product) => product.categorySlug === category.slug) }
+  }));
+}
+
+type Props = { category: ProductCategory; products: Product[] };
+
+const { category, products } = Astro.props;
+const meta = productCategoryMeta(category);
+const comparison = productComparisons.find((group) => group.category === category.slug);
+const options = comparison ? await loadProductOptions(comparison, await loadProducts()) : [];
+---
+
+<BaseLayout seo={meta.seo}>
+  {options.length > 0 ? (
+    <ShopCategoryPage category={category} products={remainingCategoryProducts(products, options)}>
+      <ProductOptions client:load options={options} />
+    </ShopCategoryPage>
+  ) : <ShopCategoryPage category={category} products={products} />}
+</BaseLayout>

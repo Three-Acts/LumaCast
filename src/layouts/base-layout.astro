@@ -1,0 +1,261 @@
+---
+import "../styles.css";
+import { Button } from "../components/ui/button";
+import Wordmark from "../components/brand/wordmark.astro";
+import { loadArticleCategories, loadSiteSettings } from "../content/loaders";
+import { journalFooter } from "../content/journal";
+import { openGraphLocale, resolveSeo } from "../lib/seo";
+import type { SeoMetadata } from "../page-meta/types";
+import { footerNav, navLinks, site } from "../site";
+import { siteCapabilities } from "../site-capabilities";
+
+type Props = {
+  seo: SeoMetadata;
+  pageLanguage?: string;
+  alternates?: { language: string; path: string }[];
+  /** Display only announcements explicitly supplied by the page. */
+  announcement?: string;
+};
+
+// Keep the Astro entrypoints that declare each island out of builds that
+// disable the corresponding feature.
+const AccountAction = import.meta.env.SITE_AUTH
+  ? (await import("../components/layout/header-actions/account-action.astro")).default
+  : undefined;
+const CartAction = import.meta.env.SITE_COMMERCE
+  ? (await import("../components/layout/header-actions/cart-action.astro")).default
+  : undefined;
+
+const SavedCart = import.meta.env.SITE_COMMERCE && import.meta.env.SITE_AUTH &&
+  import.meta.env.PUBLIC_SAVED_CART === "true" && !import.meta.env.SITE_READ_ONLY
+  ? (await import("../components/layout/saved-cart.astro")).default
+  : undefined;
+
+const Newsletter = import.meta.env.SITE_FORMS
+  ? (await import("../components/forms/newsletter.astro")).default
+  : undefined;
+
+const AnalyticsSettings = import.meta.env.SITE_ANALYTICS
+  ? (await import("../components/layout/analytics-settings.astro")).default
+  : undefined;
+
+const { seo, announcement } = Astro.props;
+const siteSettings = await loadSiteSettings();
+const footerGroups = import.meta.env.JOURNAL_SOURCE_SITE ? journalFooter(footerNav, await loadArticleCategories()) : footerNav;
+// Only the matching static route exposes its code defaults. Aliases and detail pages never claim them.
+const pageDefaults = seo.pageDefaults && seo.pageDefaults.path === (Astro.url.pathname.replace(/\/$/, "") || "/")
+  ? Buffer.from(JSON.stringify({
+      ...seo.pageDefaults,
+      description: seo.pageDefaults.description || siteSettings.defaultMetaDescription || site.description,
+      titleTemplate: siteSettings.titleTemplate
+    })).toString("base64url")
+  : undefined;
+const resolved = resolveSeo(seo, siteSettings, Astro.props.pageLanguage);
+const ogLocale = openGraphLocale(resolved.locale);
+const year = new Date().getFullYear();
+const footerDescription = siteSettings.defaultMetaDescription || site.description;
+---
+
+<!doctype html>
+<html lang={resolved.locale} data-site-locale={siteSettings.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-defaults={pageDefaults} />
+    <title>{resolved.title}</title>
+    <meta name="description" content={resolved.description} />
+    {resolved.keywords && <meta name="keywords" content={resolved.keywords} />}
+    <meta name="robots" content={resolved.robots} />
+    <link rel="canonical" href={resolved.canonical} />
+    {Astro.props.alternates?.map(({ language, path }) => (
+      <link rel="alternate" hreflang={language} href={new URL(path, site.url).href} />
+    ))}
+    <meta name="theme-color" content={"#000000"} />
+    {resolved.favicon && <link rel="icon" href={resolved.favicon} />}
+    <!-- Fonts: Inter only — one grotesque for headings, body and UI. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={resolved.siteName} />
+    <meta property="og:title" content={resolved.ogTitle} />
+    <meta property="og:description" content={resolved.ogDescription} />
+    <meta property="og:url" content={resolved.canonical} />
+    <meta property="og:type" content={resolved.type} />
+    {resolved.image && <meta property="og:image" content={resolved.image} />}
+    {ogLocale && <meta property="og:locale" content={ogLocale} />}
+    <!-- Twitter -->
+    <meta name="twitter:card" content={resolved.image ? "summary_large_image" : "summary"} />
+    <meta name="twitter:site" content={resolved.twitter} />
+    <meta name="twitter:title" content={resolved.ogTitle} />
+    <meta name="twitter:description" content={resolved.ogDescription} />
+    {resolved.image && <meta name="twitter:image" content={resolved.image} />}
+    <!-- Structured data (SEO + AEO) -->
+    <script is:inline type="application/ld+json" set:html={resolved.jsonLd} />
+  </head>
+  <body lang={siteSettings.locale}>
+    <a
+      href="#main-content"
+      class="focus-ring sr-only rounded-control bg-ink px-md py-sm text-body font-medium text-surface focus:not-sr-only focus:fixed focus:left-md focus:top-md focus:z-top"
+    >
+      Skip to content
+    </a>
+
+    <div class="flex min-h-screen flex-col">
+      {
+        announcement && (
+          <p class="bg-ink px-gutter py-sm text-center text-small text-surface">{announcement}</p>
+        )
+      }
+
+      <header class="h-header border-b border-line-strong">
+        <div class="mx-auto flex h-full w-full max-w-content items-center justify-between gap-md px-gutter">
+          <a href="/" aria-label={resolved.siteName} class="focus-ring inline-flex shrink-0 items-center text-ink">
+            <Wordmark />
+          </a>
+
+          <div class="hidden items-center gap-2xl tablet:flex">
+            <nav aria-label="Primary" class="flex items-center gap-2xl">
+              {
+                navLinks.map((item) => (
+                  <a href={item.href} class="focus-ring text-body text-ink hover:underline">
+                    {item.label}
+                  </a>
+                ))
+              }
+            </nav>
+
+            <div class="flex items-center gap-2xl">
+              <slot name="header-actions">
+                {CartAction && <CartAction />}
+                {AccountAction && <AccountAction />}
+              </slot>
+            </div>
+
+            {siteCapabilities.commerce && (
+              <Button.Link href="/shop" variant="secondary" size="sm">
+                Shop
+              </Button.Link>
+            )}
+          </div>
+
+          {/* Mobile nav: a native <details>/<summary> disclosure — no JavaScript. */}
+          <details class="group relative tablet:hidden">
+            <summary class="focus-ring flex size-control list-none cursor-pointer items-center justify-center rounded-control border border-line-strong [&::-webkit-details-marker]:hidden">
+              <span class="sr-only">Menu</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-lg group-open:hidden">
+                <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <svg aria-hidden="true" viewBox="0 0 20 20" class="hidden size-lg group-open:block">
+                <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </summary>
+            <nav
+              aria-label="Mobile"
+              class="absolute right-0 top-full mt-px z-overlay flex max-h-menu-height w-menu flex-col gap-2xs overflow-y-auto rounded-card border border-line-strong bg-surface p-md"
+            >
+              {
+                navLinks.map((item) => (
+                  <a href={item.href} class="focus-ring px-2xs py-xs text-body text-ink hover:underline">
+                    {item.label}
+                  </a>
+                ))
+              }
+              {(siteCapabilities.auth || siteCapabilities.commerce) && <div class="my-xs border-t border-line" />}
+              <slot name="header-actions">
+                {CartAction && <CartAction />}
+                {AccountAction && <AccountAction />}
+              </slot>
+              {siteCapabilities.commerce && (
+                <div class="mt-sm">
+                  <Button.Link href="/shop" variant="secondary" size="sm" className="w-full justify-center">
+                    Shop
+                  </Button.Link>
+                </div>
+              )}
+            </nav>
+          </details>
+        </div>
+      </header>
+      {SavedCart && <SavedCart />}
+
+      <main id="main-content" class="flex-1">
+        <slot />
+      </main>
+
+      <footer>
+        <div class="mx-auto w-full max-w-content px-gutter py-5xl">
+          <div class="flex flex-col gap-4xl tablet:flex-row tablet:justify-between">
+            <div class="flex max-w-narrow flex-col gap-md">
+              <p class="text-body font-medium text-ink">{resolved.siteName}</p>
+              <p class="text-body text-ink">{footerDescription}</p>
+              <ul class="flex flex-col gap-2xs text-small text-ink">
+                <li>{site.address.street}</li>
+                <li>
+                  {site.address.locality}, {site.address.postalCode}
+                </li>
+                <li>{site.address.country}</li>
+              </ul>
+              <ul class="flex flex-col gap-2xs text-small text-ink">
+                <li>
+                  <a href={`mailto:${site.email}`} class="focus-ring hover:underline">
+                    {site.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={`tel:${site.phoneHref}`} class="focus-ring hover:underline">
+                    {site.phone}
+                  </a>
+                </li>
+              </ul>
+              {(Newsletter || Astro.slots.has("footer-newsletter")) && (
+                <div class="mt-xs">
+                  <slot name="footer-newsletter">
+                    {Newsletter && <Newsletter />}
+                  </slot>
+                </div>
+              )}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2xl tablet:flex tablet:gap-5xl">
+              {
+                footerGroups.map((group) => (
+                  <nav aria-label={group.title}>
+                    <p class="text-small font-medium uppercase tracking-eyebrow text-ink">{group.title}</p>
+                    <ul class="mt-md flex flex-col gap-sm">
+                      {group.links.map((link) => (
+                        <li>
+                          <a href={link.href} class="focus-ring text-body text-ink hover:underline">
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="mt-5xl flex flex-col gap-md border-t border-line-strong pt-2xl tablet:flex-row tablet:items-center tablet:justify-between">
+            <p class="text-small text-ink">
+              © {year} {resolved.siteName}. All rights reserved.
+            </p>
+            <ul class="flex flex-wrap items-start gap-xl text-small text-ink">
+              <li>
+                <a href="/terms" class="focus-ring hover:underline">
+                  Terms
+                </a>
+              </li>
+              <li>
+                <a href="/privacy" class="focus-ring hover:underline">
+                  Privacy
+                </a>
+              </li>
+              {AnalyticsSettings && siteSettings.analytics && siteSettings.analytics.provider !== "fathom" && <AnalyticsSettings settings={siteSettings.analytics} />}
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

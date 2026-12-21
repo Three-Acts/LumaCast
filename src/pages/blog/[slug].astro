@@ -1,0 +1,39 @@
+---
+import type { Article, ArticleCategory, Author } from "@three-acts/sdk/content";
+import { extractShopSlugs } from "../../components/blog/extract-shop-slugs";
+import { loadArticleCategories, loadArticles, loadAuthors, loadProducts, relatedArticles } from "../../content/loaders";
+import BaseLayout from "../../layouts/base-layout.astro";
+import { articleMeta } from "../../page-meta";
+import { BlogPostPage } from "../../views/blog/blog-post-page";
+import { siteCapabilities } from "../../site-capabilities";
+
+export async function getStaticPaths() {
+  const [articles, authors, categories] = await Promise.all([loadArticles(), loadAuthors(), loadArticleCategories()]);
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: {
+      article,
+      author: authors.find((author) => author.slug === article.authorSlug),
+      category: categories.find((category) => category.slug === article.categorySlug)
+    }
+  }));
+}
+
+type Props = { article: Article; author?: Author; category?: ArticleCategory };
+
+const { article, author, category } = Astro.props;
+const meta = articleMeta(article, author);
+
+const [allArticles, categories, products] = await Promise.all([loadArticles(), loadArticleCategories(), siteCapabilities.commerce ? loadProducts() : []]);
+const related = relatedArticles(article, allArticles, 3);
+
+const shopSlugs = extractShopSlugs(article.body);
+const shopProducts = shopSlugs
+  .map((slug) => products.find((product) => product.slug === slug))
+  .filter((product): product is NonNullable<typeof product> => Boolean(product))
+  .slice(0, 3);
+---
+
+<BaseLayout seo={meta.seo}>
+  <BlogPostPage article={article} author={author} category={category} categories={categories} related={related} shopProducts={shopProducts} />
+</BaseLayout>

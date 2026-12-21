@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+import SignInForm from "../components/islands/sign-in-form";
+import { Section } from "../components/layout/section";
+import { Typography } from "../components/ui/typography";
+import { signInMeta } from "../page-meta/builders";
+---
+
+<BaseLayout seo={signInMeta.seo}>
+  <Section.Root>
+    <Section.Container>
+      <div class="mx-auto flex w-full max-w-narrow flex-col gap-xl rounded-card border border-line-strong bg-surface p-2xl">
+        <Typography.Title as="h1" className="text-center">
+          Sign in to your Three Acts account
+        </Typography.Title>
+        <SignInForm client:load />
+      </div>
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+import SignUpForm from "../components/islands/sign-up-form";
+import { Section } from "../components/layout/section";
+import { Typography } from "../components/ui/typography";
+import { signUpMeta } from "../page-meta/builders";
+import { siteCapabilities } from "../site-capabilities";
+---
+
+<BaseLayout seo={signUpMeta.seo}>
+  <Section.Root>
+    <Section.Container>
+      <div class="mx-auto flex w-full max-w-narrow flex-col gap-xl rounded-card border border-line-strong bg-surface p-2xl">
+        <div class="flex flex-col gap-sm text-center">
+          <Typography.Title as="h1">Create your Three Acts account</Typography.Title>
+          <Typography.Lede className="mx-auto">
+            {siteCapabilities.commerce ? "Your licences and downloads live here." : "Set up your profile to manage your account."}
+          </Typography.Lede>
+        </div>
+        <SignUpForm client:load />
+      </div>
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

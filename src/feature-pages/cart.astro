@@ -1,0 +1,19 @@
+---
+import ShoppingPreview from "../components/checkout/shopping-preview.astro";
+import CartPage from "../components/islands/cart-page";
+import { Section } from "../components/layout/section";
+import { Typography } from "../components/ui/typography";
+import BaseLayout from "../layouts/base-layout.astro";
+import { cartMeta } from "../page-meta";
+---
+
+<BaseLayout seo={cartMeta.seo}>
+  <Section.Root>
+    <Section.Container>
+      <Typography.Title as="h1">Your cart</Typography.Title>
+      <div class="mt-3xl">
+        {import.meta.env.SITE_READ_ONLY ? <ShoppingPreview /> : <CartPage client:load />}
+      </div>
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

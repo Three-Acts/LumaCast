@@ -1,0 +1,35 @@
+---
+import ContactDetails from "../components/info/contact-details";
+import { Section } from "../components/layout/section";
+import BaseLayout from "../layouts/base-layout.astro";
+import { site } from "../site";
+import { contactMeta } from "../page-meta";
+
+const formId = import.meta.env.PUBLIC_CONTACT_FORM_ID?.trim();
+const ConfiguredForm = import.meta.env.SITE_FORMS && formId
+  ? (await import("../components/forms/configured.astro")).default
+  : undefined;
+const ContactForm = import.meta.env.SITE_FORMS && !formId
+  ? (await import("../components/forms/contact.astro")).default
+  : undefined;
+
+const meta = await contactMeta();
+---
+
+<BaseLayout seo={meta.seo}>
+  <Section.Root>
+    <Section.Container>
+      <div class="grid gap-x-gap gap-y-gap-y min-landscape:grid-cols-2">
+        <div class="flex flex-col">
+          <Section.Header
+            eyebrow="Contact"
+            title="Get in touch"
+            lede={`Questions about the template, a licence or an order? ${site.replies.contact}`.trim()}
+          />
+          <ContactDetails orderHelp={import.meta.env.SITE_COMMERCE} />
+        </div>
+        {ConfiguredForm && formId ? <ConfiguredForm id={formId} /> : ContactForm && <ContactForm />}
+      </div>
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

@@ -1,0 +1,63 @@
+import { createContentClient, createPublishedContent } from "@three-acts/sdk/content";
+import { withProjectJournal } from "./journal";
+
+export type ContentEnvironment = {
+  CONTENT_SOURCE?: string;
+  CONTENT_API_ORIGIN?: string;
+  API_ORIGIN?: string;
+  PUBLIC_WORKSPACE?: string;
+  PUBLIC_SITE?: string;
+  /** Selected by the platform's website profile. */
+  JOURNAL_SOURCE_SITE?: string;
+};
+
+/** The redirect loader and every page use the same website identity and API origin. */
+export function createSiteContent(env: ContentEnvironment) {
+  const mode = env.CONTENT_SOURCE || "mock";
+  if (mode === "staging") {
+    const snapshot = import("virtual:three-acts-staging").then(({ default: current }) => {
+      if (!current) throw new Error("No staging snapshot loaded for this build.");
+      return current;
+    });
+    return createContentClient({
+      origin: "https://staging.invalid",
+      async fetch(url) {
+        const { redirects, collections } = await snapshot;
+        const { pathname, searchParams } = new URL(url);
+        if (pathname === "/api/content/redirects") return Response.json({ ok: true, data: { redirects } });
+        const match = /^\/api\/content\/collections\/([^/]+)\/records$/.exec(pathname);
+        if (!match) throw new Error("Unsupported staging content request.");
+        const id = decodeURIComponent(match[1]);
+        const rows = Object.hasOwn(collections, id) ? collections[id] : [];
+        const offset = Number(searchParams.get("offset") ?? 0);
+        const limit = Number(searchParams.get("limit") ?? rows.length);
+        return Response.json({ ok: true, data: { records: rows.slice(offset, offset + limit), total: rows.length } });
+      }
+    });
+  }
+  if (mode === "draft") {
+    if (process.env.THREE_ACTS_DRAFT_WORKER !== "1" || process.env.VERCEL) {
+      throw new Error("Draft data is only available inside the isolated preview worker.");
+    }
+    const transport = Promise.all([import("node:fs/promises"), import("./draft")])
+      .then(async ([fs, { draftTransport }]) => draftTransport(JSON.parse(await fs.readFile(".draft-content.json", "utf8"))));
+    return createContentClient({ origin: "http://draft.local", fetch: async (url) => (await transport)(url) });
+  }
+  if (mode === "mock") {
+    return createContentClient({
+      origin: "http://seed.local",
+      fetch: async (url) => (await import("./demo/preview")).fetchDemoContent(url)
+    });
+  }
+  if (mode !== "api") {
+    throw new Error(`Unknown CONTENT_SOURCE "${mode}". Use "api", "staging" or "mock".`);
+  }
+
+  const origin = env.CONTENT_API_ORIGIN || env.API_ORIGIN;
+  if (!origin) throw new Error("Set CONTENT_API_ORIGIN or API_ORIGIN to load published content.");
+  const workspace = env.PUBLIC_WORKSPACE?.trim();
+  if (!workspace) throw new Error("Set PUBLIC_WORKSPACE to the client workspace key.");
+
+  const client = createPublishedContent({ origin, workspace, site: env.PUBLIC_SITE?.trim() || undefined });
+  return env.JOURNAL_SOURCE_SITE ? withProjectJournal(client, env.JOURNAL_SOURCE_SITE) : client;
+}

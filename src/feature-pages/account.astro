@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+import AccountPage from "../components/islands/account-page";
+import { Section } from "../components/layout/section";
+import { accountMeta } from "../page-meta/builders";
+---
+
+<BaseLayout seo={accountMeta.seo}>
+  <Section.Root>
+    <Section.Container className="mx-auto max-w-article">
+      <Section.Header eyebrow="Account" title="Your account" />
+      {import.meta.env.SITE_DRAFT ? (
+        <p class="text-body text-ink">
+          Customer accounts are private. <a class="underline" href="/sign-in">Preview the sign-in page</a>
+        </p>
+      ) : <AccountPage client:load />}
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

@@ -1,0 +1,10 @@
+---
+import { isCustomFormId } from "@three-acts/sdk/forms";
+import ConfiguredForm from "../islands/configured-form";
+
+type Props = { id: string };
+const { id } = Astro.props;
+if (!isCustomFormId(id)) throw new Error("Choose a configured form ID beginning with custom-.");
+---
+
+<ConfiguredForm id={id} client:visible />

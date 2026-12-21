@@ -1,0 +1,23 @@
+---
+import { loadFaqEditions } from "../../content/loaders";
+import type { FaqEdition } from "../../content/faq-languages";
+import BaseLayout from "../../layouts/base-layout.astro";
+import { faqMeta } from "../../page-meta";
+import { FaqPage } from "./index";
+
+type Props = { edition: FaqEdition; previewId?: string };
+
+const { edition, previewId } = Astro.props;
+const { links } = await loadFaqEditions();
+const { seo } = await faqMeta(edition.faqs, edition);
+---
+
+<BaseLayout seo={seo} pageLanguage={edition.language} alternates={links}>
+  <FaqPage
+    faqs={edition.faqs}
+    language={edition.language}
+    links={links}
+    previewId={previewId}
+    translationTitle={edition.path === "/faq" ? undefined : seo.title}
+  />
+</BaseLayout>

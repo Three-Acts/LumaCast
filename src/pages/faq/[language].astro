@@ -1,0 +1,14 @@
+---
+import { loadFaqEditions } from "../../content/loaders";
+import type { FaqEdition } from "../../content/faq-languages";
+import FaqRoute from "../../views/faq/route.astro";
+
+type Props = { edition: FaqEdition };
+
+export async function getStaticPaths() {
+  const { editions } = await loadFaqEditions();
+  return editions.map(edition => ({ params: { language: edition.language }, props: { edition } }));
+}
+---
+
+<FaqRoute edition={Astro.props.edition} />

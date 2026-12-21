@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+import { infoPageMeta } from "../page-meta";
+import { InfoPage } from "../views/info/info-page";
+
+const meta = await infoPageMeta("/docs", {
+  title: "Docs",
+  description: "How to create and deploy a website from the template and connect it to a client workspace."
+});
+
+const sections = [
+  {
+    heading: "Getting started",
+    body: "Create a repository from the GitHub template. Use Node.js 24, run npm ci to install dependencies, and run npm run dev to preview the site with sample content."
+  },
+  {
+    heading: "Connect a client workspace",
+    body: "Set CONTENT_SOURCE=api, PUBLIC_WORKSPACE to the client workspace key and API_ORIGIN to the shared Three Acts API. Set PUBLIC_SITE for a website other than the main site. Editors manage drafts and publish in Three Acts Source."
+  },
+  {
+    heading: "Media and branding",
+    body: "Set PUBLIC_MEDIA_ORIGIN to the Cloudflare delivery domain for CMS uploads. Change src/site.ts for branding and navigation and src/theme.css for design tokens. Add general routes in src/pages or adjust capability-controlled routes in src/feature-pages."
+  },
+  {
+    heading: "Deploying",
+    body: "Set the environment values in the website project. Run npm run build and publish dist. Configure the workspace with the website's deploy hook so a CMS publish rebuilds the static site."
+  },
+  {
+    heading: "Guides",
+    body: "Longer walkthroughs — forking the registry for a new client, swapping the CMS backend, wiring a payment provider — live in the journal's guides category.\n\n/blog/category/guides"
+  }
+];
+---
+
+<BaseLayout seo={meta.seo}>
+  <InfoPage
+    eyebrow="Documentation"
+    title="Docs"
+    lede="How to clone, run and deploy the template — start here, then dig into the journal's guides for anything deeper."
+    sections={sections}
+  />
+</BaseLayout>

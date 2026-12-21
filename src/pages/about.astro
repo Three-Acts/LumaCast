@@ -1,0 +1,14 @@
+---
+import { loadAuthors, loadTestimonials } from "../content/loaders";
+import BaseLayout from "../layouts/base-layout.astro";
+import { aboutMeta } from "../page-meta";
+import { AboutPage } from "../views/about";
+import { pickFeaturedTestimonials } from "../views/home/select";
+
+const [authors, testimonials] = await Promise.all([loadAuthors(), loadTestimonials()]);
+const meta = await aboutMeta();
+---
+
+<BaseLayout seo={meta.seo}>
+  <AboutPage authors={authors} testimonials={pickFeaturedTestimonials(testimonials, 3, 4)} />
+</BaseLayout>

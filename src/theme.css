@@ -1,0 +1,196 @@
+/*
+ * Public site theme — black, white and one light gray.
+ * The CMS has its own isolated theme in the Source repository.
+ *
+ * Visual language (see "Design recalibration v3" in
+ * docs/superpowers/specs/2026-09-25-storefront-domain-packages-and-api-bridge.md):
+ * one grotesque typeface at regular weight, hairline structure, a page frame,
+ * square corners, no shadows, no tints. Hierarchy comes from size and spacing.
+ *
+ * THIS FILE IS THE ONLY PLACE VALUES ARE DEFINED.
+ * Tailwind's default scales are switched off below (`--<namespace>-*: initial`),
+ * so components can only use the tokens named here — `mt-4`, `max-w-3xl`,
+ * `text-sm`, `font-semibold` and friends no longer exist. Never use arbitrary
+ * values (`p-[30px]`) or bare numbers (`z-40`, `opacity-60`, `border-2`) either;
+ * add a token here instead. `npm run lint` enforces this.
+ */
+@theme {
+  /* Switch off Tailwind's defaults — only the tokens below exist. */
+  --spacing-*: initial;
+  --container-*: initial;
+  --breakpoint-*: initial;
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --aspect-*: initial;
+
+  /* ---------------------------------------------------------------------
+   * Fonts — a single Swiss grotesque for everything. Inter is loaded via a
+   * Google Fonts <link> in base-layout.astro.
+   * --------------------------------------------------------------------- */
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Two weights only: regular for everything, medium for emphasis and UI labels. */
+  --font-weight-normal: 400; /* font-normal */
+  --font-weight-medium: 500; /* font-medium */
+
+  /* ---------------------------------------------------------------------
+   * Palette — exactly three values. Nothing else may be introduced.
+   *   black: text, strong strokes (buttons, inputs), dark bands, primary fills
+   *   white: the page and every card/panel
+   *   gray:  the ONE light gray — hairlines, image placeholders, skeletons,
+   *          muted panels, disabled fills. Never a text colour.
+   * --------------------------------------------------------------------- */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray: #e6e6e6;
+
+  /* Semantic aliases — components reference these, not the raw names. */
+  --color-ink: var(--color-black);
+  --color-surface: var(--color-white);
+  --color-block: var(--color-gray); /* placeholder / skeleton / muted surface */
+  --color-line: var(--color-gray); /* hairline structure: frame, dividers, card and tile borders */
+  --color-line-strong: var(--color-black); /* buttons, inputs, emphasised rules */
+
+  /* ---------------------------------------------------------------------
+   * Type scale — measured from the reference. Headings are REGULAR weight;
+   * size and space carry the hierarchy. Tracking is a touch tight everywhere.
+   * Change sizes here, never in components.
+   * --------------------------------------------------------------------- */
+  --text-display: 3.5rem; /* 56px — hero h1 and the closing CTA (refs: 56 / 60) */
+  --text-display--line-height: 1.1;
+  --text-h2: 2.5rem; /* 40px — section headings (refs: 37.5 / 40) */
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.5rem; /* 24px — sub-headings, card titles (refs: 22.5 / 24) */
+  --text-h3--line-height: 1.3;
+  --text-lede: 1.125rem; /* 18px — intro paragraphs */
+  --text-lede--line-height: 1.5;
+  --text-body: 1rem; /* 16px — default (refs: 15 / 16) */
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem; /* 14px — meta, captions, card roles */
+  --text-small--line-height: 1.5;
+  --text-code: 0.875em; /* inline code — relative to the surrounding text */
+  --tracking-ui: -0.01em; /* a touch tight, as both references */
+  --tracking-eyebrow: 0.08em;
+
+  /* Text decoration — links and ghost buttons. */
+  --text-decoration-thickness-hairline: 1px; /* decoration-hairline */
+  --text-underline-offset-sm: 2px; /* underline-offset-sm — inline links */
+  --text-underline-offset-md: 4px; /* underline-offset-md — ghost buttons, nav */
+
+  /* ---------------------------------------------------------------------
+   * Spacing scale — every padding, margin, gap, inset and small fixed size
+   * (icons, avatars, thumbnails) comes from this list. 4px base.
+   *   p-md, mt-2xl, gap-xs, size-md, top-7xl, -mt-sm …
+   * `0` and `px` (1px) are the only other values allowed.
+   * --------------------------------------------------------------------- */
+  --spacing-0: 0;
+  --spacing-3xs: 0.125rem; /* 2px */
+  --spacing-2xs: 0.25rem; /* 4px */
+  --spacing-xs: 0.5rem; /* 8px */
+  --spacing-sm: 0.75rem; /* 12px */
+  --spacing-md: 1rem; /* 16px */
+  --spacing-lg: 1.25rem; /* 20px */
+  --spacing-xl: 1.5rem; /* 24px */
+  --spacing-2xl: 2rem; /* 32px */
+  --spacing-3xl: 2.5rem; /* 40px */
+  --spacing-4xl: 3rem; /* 48px */
+  --spacing-5xl: 4rem; /* 64px */
+  --spacing-6xl: 5rem; /* 80px */
+  --spacing-7xl: 8rem; /* 128px */
+
+  /* Layout rhythm — Relume wireframe structure. Sections and bands run edge to
+   * edge; content sits in one centred container with fluid side padding. */
+  --spacing-gutter: clamp(1rem, -2.75rem + 12vw, 4rem); /* px-gutter — 1rem on phones up to 4rem on desktop */
+  --spacing-gap: var(--spacing-2xl); /* gap-x-gap — 32px column gap between cards (Relume gap-x-8) */
+  --spacing-gap-y: var(--spacing-4xl); /* gap-y-gap-y — 48px row gap */
+  --spacing-section-sm: var(--spacing-5xl); /* py-section-sm — 64px, phones (Relume py-16) */
+  --spacing-section-md: 6rem; /* py-section-md — 96px, tablet (Relume md:py-24) */
+  --spacing-section: 7rem; /* py-section — 112px, desktop (Relume lg:py-28) */
+  --spacing-band: 12.5rem; /* py-band — 200px, the fixed closing CTA band */
+
+  /* Component dimensions. */
+  --page-min-width: 20rem; /* 320px — narrowest supported viewport (body min-width in styles.css) */
+  --spacing-header: 4.5rem; /* h-header — 72px nav height */
+  --spacing-menu-height: calc(100dvh - var(--spacing-header)); /* Keep the final action reachable on short screens. */
+  --spacing-logo: 2.25rem; /* h-logo — 36px wordmark height */
+  --spacing-control: 2.75rem; /* h-control / size-control — 44px, the minimum touch target for inputs and icon buttons */
+  --spacing-control-sm: 2.25rem; /* h-control-sm / size-control-sm — 36px, compact steppers */
+
+  /* ---------------------------------------------------------------------
+   * Containers — max-widths (and the occasional fixed width). Named by job,
+   * never by size, so they can't be confused with the spacing scale.
+   *   max-w-measure, max-w-article, w-menu …
+   * --------------------------------------------------------------------- */
+  --container-menu: 16rem; /* 256px — dropdown menus */
+  --container-narrow: 28rem; /* 448px — forms, auth cards, short supporting copy */
+  --container-measure: 42rem; /* 672px — readable line length for headings and paragraphs */
+  --container-article: 48rem; /* 768px — single-column pages: articles, account, FAQs */
+  --container-wide: 56rem; /* 896px — long-form info pages */
+  --container-content: 98rem; /* 1568px — the page container, wider than Relume's 80rem so modules have room */
+
+  /* ---------------------------------------------------------------------
+   * Breakpoints — mobile-first.
+   * --------------------------------------------------------------------- */
+  --breakpoint-portrait: 30rem; /* 480px */
+  --breakpoint-landscape: 48rem; /* 768px */
+  --breakpoint-tablet: 64rem; /* 1024px */
+  --breakpoint-desktop: 80rem; /* 1280px */
+
+  /* ---------------------------------------------------------------------
+   * Shape — square everywhere, hairlines, no shadow. Radii are tokens so the
+   * corners can change in one place; today they are all 0.
+   * --------------------------------------------------------------------- */
+  --radius-control: 0; /* rounded-control — buttons, inputs, selects, steppers, badges */
+  --radius-card: 0; /* rounded-card — cards, tiles, notices, bordered panels */
+  --radius-media: 0; /* rounded-media — avatars, thumbnails, gallery images */
+
+  /* Borders — plain `border` is the 1px hairline; these are the heavier rules. */
+  --border-width-thick: 2px; /* border-thick — selected / invalid controls, blockquote rule */
+  --border-width-heavy: 4px; /* border-l-heavy — notice accent rule */
+
+  /* Focus ring — black, 2px, offset, keyboard only (see .focus-ring in styles.css). */
+  --color-focus-ring: var(--color-black);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Layers. */
+  --z-index-overlay: 40; /* z-overlay — dropdown menus */
+  --z-index-top: 50; /* z-top — skip link */
+
+  /* Opacity. */
+  --opacity-subdued: 40%; /* opacity-subdued — background imagery behind text */
+  --opacity-disabled: 60%; /* opacity-disabled — disabled controls */
+
+  /* Motion — every `transition-*` utility uses this; don't add `duration-*`. */
+  --default-transition-duration: 150ms;
+
+  /* ---------------------------------------------------------------------
+   * Proportions reused by image blocks.
+   * --------------------------------------------------------------------- */
+  --aspect-hero: 13 / 6; /* the 1318×608 landscape hero image */
+  --aspect-card: 4 / 5; /* the 326×405 card */
+  --aspect-tall: 5 / 7; /* the 429×602 three-up image */
+  --aspect-tile: 1 / 1; /* squares: tiles, product gallery */
+  --aspect-media: 3 / 2; /* card image block */
+  --aspect-video: 16 / 9; /* embedded video */
+
+  /* ---------------------------------------------------------------------
+   * Grid templates. Plain column counts use grid-cols-1…4.
+   * --------------------------------------------------------------------- */
+  --grid-template-columns-split: 1fr 1fr;
+  --grid-template-columns-story: 2fr 3fr; /* story copy and three feature cards */
+  --grid-template-columns-label-grid: 1fr 3fr; /* label column + 3/4 grid (team section) */
+  --grid-template-columns-step: 7.5rem 1fr; /* 120px number column + step copy (numbered process lists) */
+  --grid-template-columns-check: 2.75rem 1fr;
+  --grid-template-columns-aside: var(--container-menu) 1fr; /* fixed label/nav column + content (FAQ, info pages) */
+  --grid-template-columns-summary: 1fr 22.5rem; /* content + 360px order summary (cart, checkout) */
+}

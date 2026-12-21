@@ -1,0 +1,19 @@
+---
+import ShoppingPreview from "../components/checkout/shopping-preview.astro";
+import CheckoutForm from "../components/islands/checkout-form";
+import { Section } from "../components/layout/section";
+import { Typography } from "../components/ui/typography";
+import BaseLayout from "../layouts/base-layout.astro";
+import { checkoutMeta } from "../page-meta";
+---
+
+<BaseLayout seo={checkoutMeta.seo}>
+  <Section.Root>
+    <Section.Container>
+      <Typography.Title as="h1">Checkout</Typography.Title>
+      <div class="mt-3xl">
+        {import.meta.env.SITE_READ_ONLY ? <ShoppingPreview /> : <CheckoutForm client:load />}
+      </div>
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

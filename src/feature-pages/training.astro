@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+import TrainingMaterials from "../components/islands/training-materials";
+import { Section } from "../components/layout/section";
+import { Typography } from "../components/ui/typography";
+
+const title = "Give useful feedback";
+const description = "Practise turning a general comment into a specific observation and a next step.";
+---
+
+<BaseLayout seo={{ title, description, canonicalPath: "/training", noindex: true }}>
+  <Section.Root>
+    <Section.Container>
+      <div class="mx-auto max-w-article">
+        <header class="mb-3xl flex flex-col gap-md">
+          <Typography.Eyebrow>Training</Typography.Eyebrow>
+          <Typography.Title as="h1">{title}</Typography.Title>
+          <Typography.Lede>{description}</Typography.Lede>
+        </header>
+        <TrainingMaterials client:load />
+      </div>
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

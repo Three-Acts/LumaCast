@@ -1,0 +1,20 @@
+---
+import { loadArticles, loadFaqs, loadProductCategories, loadProducts, loadTestimonials } from "../content/loaders";
+import BaseLayout from "../layouts/base-layout.astro";
+import { homeMeta } from "../page-meta";
+import { HomePage } from "../views/home";
+import { siteCapabilities } from "../site-capabilities";
+
+const [products, categories, articles, testimonials, faqs] = await Promise.all([
+  siteCapabilities.commerce ? loadProducts() : [],
+  siteCapabilities.commerce ? loadProductCategories() : [],
+  loadArticles(),
+  loadTestimonials(),
+  loadFaqs()
+]);
+const meta = await homeMeta();
+---
+
+<BaseLayout seo={meta.seo}>
+  <HomePage products={products} categories={categories} articles={articles} testimonials={testimonials} faqs={faqs} />
+</BaseLayout>

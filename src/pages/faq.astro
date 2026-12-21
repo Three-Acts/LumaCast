@@ -1,0 +1,8 @@
+---
+import { loadFaqEditions } from "../content/loaders";
+import FaqRoute from "../views/faq/route.astro";
+
+const { siteEdition, preview } = await loadFaqEditions();
+---
+
+<FaqRoute edition={preview ?? siteEdition} previewId={preview ? process.env.DRAFT_FAQ_ID : undefined} />

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/*
+ * Base element resets live in Tailwind's `base` layer (not unlayered), so
+ * that any `text-*`/`bg-*` utility — which Tailwind puts in the `utilities`
+ * layer — reliably wins over them regardless of selector specificity.
+ * Unlayered CSS always beats layered CSS in the cascade, so an unlayered
+ * `a { color: inherit }` would silently defeat `text-ink` on every anchor
+ * (exactly the bug that made inverse buttons render invisible on the black
+ * band — the `<a>` kept inheriting white instead of taking its own class).
+ */
+@layer base {
+  :root {
+    color: var(--color-ink);
+    background: var(--color-surface);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: var(--page-min-width);
+    min-height: 100vh;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    letter-spacing: var(--tracking-ui);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+}
+
+/*
+ * Shared focus-visible ring. Applied by every interactive UI-kit component
+ * instead of each one re-declaring outline styles, so the recipe (color,
+ * width, offset) only lives in one place — see the focus ring tokens in
+ * theme.css. Never fires on a plain mouse `:focus` — keyboard/AT only.
+ */
+@layer utilities {
+  .focus-ring {
+    outline: none;
+  }
+
+  .focus-ring:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

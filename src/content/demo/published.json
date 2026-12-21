@@ -1,0 +1,2894 @@
+{
+  "collections": {
+    "articles": [
+      {
+        "id": "article-cms-articles",
+        "createdAt": "2026-08-01T07:00:00.000Z",
+        "modifiedAt": "2026-08-06T09:00:00.000Z",
+        "values": {
+          "title": "Articles, field by field",
+          "slug": "articles-field-by-field",
+          "excerpt": "A field-by-field look at the Articles collection: the full editorial publish workflow, and reading time is computed from the body on every save — nobody types it in.",
+          "body": "Articles runs on the full editorial publish workflow. Its fields are defined once in packages/cms-schema/src/registry.ts, and that same definition drives the editor, the REST bridge's validation and the generated Postgres schema.\n\nChanging what an editor sees always starts here, not in a migration.\n\nThe detail worth knowing: a required cover image and an optional SEO title/description pair that falls back to the excerpt.\n\nThe quirk worth knowing: reading time is computed from the body on every save — nobody types it in.\n\nIn production, Articles is read by the Public Content Route and the mock content source. If you want the underlying logic rather than just the registry entry, it ships in /shop/journal-module.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/articles-field-by-field/1600/900\",\"fileName\":\"articles-field-by-field-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A close-up of the Articles collection open in the Editorial Workspace\"}",
+          "author": "sarah-lindqvist",
+          "category": "cms",
+          "tags": "cms, registry, articles, collections",
+          "publishedAt": "2026-08-05T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Articles, field by field",
+          "seoDescription": "A field-by-field look at the Articles collection: the full editorial publish workflow, and reading time is computed from the body on every save — nobody ty"
+        }
+      },
+      {
+        "id": "article-cms-products",
+        "createdAt": "2026-07-17T07:00:00.000Z",
+        "modifiedAt": "2026-07-22T09:00:00.000Z",
+        "values": {
+          "title": "Products, field by field",
+          "slug": "products-field-by-field",
+          "excerpt": "A field-by-field look at the Products collection: the same editorial publish workflow as Articles, and compare-at price is a plain number, not a discount rule — there's no automatic sale calculation in the registry.",
+          "body": "Products runs on the same editorial publish workflow as Articles. Its fields are defined once in packages/cms-schema/src/registry.ts, and that same definition drives the editor, the REST bridge's validation and the generated Postgres schema.\n\nChanging what an editor sees always starts here, not in a migration.\n\nThe detail worth knowing: an image gallery with a required first image, plus an optional product video and a spec-sheet upload.\n\nThe quirk worth knowing: compare-at price is a plain number, not a discount rule — there's no automatic sale calculation in the registry.\n\nIn production, Products is read by the shop routes in apps/api and the storefront pages in apps/web. If you want the underlying logic rather than just the registry entry, it ships in /shop/ecommerce-package.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/products-field-by-field/1600/900\",\"fileName\":\"products-field-by-field-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A close-up of the Products collection open in the Editorial Workspace\"}",
+          "author": "sarah-lindqvist",
+          "category": "cms",
+          "tags": "cms, registry, products, collections",
+          "publishedAt": "2026-07-21T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Products, field by field",
+          "seoDescription": "A field-by-field look at the Products collection: the same editorial publish workflow as Articles, and compare-at price is a plain number, not a discount r"
+        }
+      },
+      {
+        "id": "article-cms-orders",
+        "createdAt": "2026-06-23T07:00:00.000Z",
+        "modifiedAt": "2026-06-28T09:00:00.000Z",
+        "values": {
+          "title": "What Orders actually looks like in the registry",
+          "slug": "what-orders-actually-looks-like-in-the-registry",
+          "excerpt": "A field-by-field look at the Orders collection: \"data\" mode with Record Source \"site\" — New and Import are hidden entirely, and total, subtotal, tax and the line-items JSON are all read-only fields an editor can see but never edit.",
+          "body": "Orders runs on \"data\" mode with Record Source \"site\" — New and Import are hidden entirely. Its fields are defined once in packages/cms-schema/src/registry.ts, and that same definition drives the editor, the REST bridge's validation and the generated Postgres schema.\n\nThe Editorial Workspace never introspects the database to build its form — every input, every select option, comes from this one file.\n\nThe detail worth knowing: only Checkout's System Write Path can create or update the money fields.\n\nThe quirk worth knowing: total, subtotal, tax and the line-items JSON are all read-only fields an editor can see but never edit.\n\nIn production, Orders is read by the account page's order history, filtered to the signed-in shopper. If you want the underlying logic rather than just the registry entry, it ships in /shop/ecommerce-package.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/what-orders-actually-looks-like-in-the-registry/1600/900\",\"fileName\":\"what-orders-actually-looks-like-in-the-registry-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A close-up of the Orders collection open in the Editorial Workspace\"}",
+          "author": "thandi-mokoena",
+          "category": "cms",
+          "tags": "cms, registry, orders, collections",
+          "publishedAt": "2026-06-27T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "What Orders actually looks like in the registry",
+          "seoDescription": "A field-by-field look at the Orders collection: \"data\" mode with Record Source \"site\" — New and Import are hidden entirely, and total, subtotal, tax and th"
+        }
+      },
+      {
+        "id": "article-history-retro",
+        "createdAt": "2026-06-19T07:00:00.000Z",
+        "modifiedAt": "2026-06-24T09:00:00.000Z",
+        "values": {
+          "title": "Everything we changed, deleted, rebuilt and changed back while turning a single-tenant client build into a fork-ready template with a CMS, an API bridge and four domain packages",
+          "slug": "everything-we-changed-deleted-rebuilt-and-changed-back",
+          "excerpt": "Three Acts didn't start as a template. This is the honest version of how one client's website became the thing you're reading about now.",
+          "body": "Three Acts didn't start as a template. It started as one client's website, with a hand-written admin page, a couple of database tables nobody had diagrammed, and business logic wherever it was needed at the time. This is the honest version of how it became the thing you're reading about now.\n\nThe first real change was extracting a registry. Every field the admin page edited got written down once, in one file, and the admin UI, the database schema and the API's validation all started reading from it instead of drifting independently. That file is now packages/cms-schema/src/registry.ts, and almost nothing about its shape has changed since.\n\nThe second was pulling the business logic — cart pricing, session handling, form validation — out of route handlers and into framework-agnostic packages with no dependency on any of the three apps. That split wasn't obvious at the time; it only became necessary once a second client build needed the same checkout math with a different VAT rate, and copy-pasting it once was one time too many.\n\nThe third, and the one that took longest, was drawing a hard line around apps/api: every provider credential, every payment call, every password hash moved behind one bridge, and apps/web and apps/cms stopped being able to reach a database even if a future contributor tried. That rule is now load-bearing enough that CONTEXT.md spells it out in its own section.\n\nNone of this happened as a plan. It happened because the same problems kept showing up on the third and fourth client project, and eventually rewriting from scratch was cheaper than patching around them again. If you're forking /shop/complete-template-bundle today, you're starting from the version of that lesson we'd already learned the hard way.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/everything-we-changed-deleted-rebuilt-and-changed-back/1600/900\",\"fileName\":\"everything-we-changed-deleted-rebuilt-and-changed-back-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A long, messy whiteboard timeline covered in crossed-out boxes\"}",
+          "author": "nico-de-wet",
+          "category": "cms",
+          "tags": "cms, architecture, history, retrospective",
+          "publishedAt": "2026-06-23T09:00:00.000Z",
+          "readingTime": 2,
+          "featured": false,
+          "seoTitle": "How Three Acts Became a Template",
+          "seoDescription": "The real history behind Three Acts: from a one-off client build to a registry-driven CMS, an API bridge and four reusable domain packages."
+        }
+      },
+      {
+        "id": "article-cms-customers",
+        "createdAt": "2026-06-01T07:00:00.000Z",
+        "modifiedAt": "2026-06-06T09:00:00.000Z",
+        "values": {
+          "title": "Inside the Customers collection",
+          "slug": "inside-the-customers-collection",
+          "excerpt": "A field-by-field look at the Customers collection: \"data\" mode, Record Source \"site\", and the password hash never lives on this record — it's in a separate Identity Store an editor can't reach, even by exporting the collection.",
+          "body": "Customers runs on \"data\" mode, Record Source \"site\". Its fields are defined once in packages/cms-schema/src/registry.ts, and that same definition drives the editor, the REST bridge's validation and the generated Postgres schema.\n\nNothing about this collection is inferred from the database. If a field isn't in the registry, the editor can't show it and the schema tooling won't create a column for it.\n\nThe detail worth knowing: lifetime value and order counts are recomputed by Checkout, never typed in.\n\nThe quirk worth knowing: the password hash never lives on this record — it's in a separate Identity Store an editor can't reach, even by exporting the collection.\n\nIn production, Customers is read by sign-up and Checkout, both through the system write path. If you want the underlying logic rather than just the registry entry, it ships in /shop/auth-package.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/inside-the-customers-collection/1600/900\",\"fileName\":\"inside-the-customers-collection-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A close-up of the Customers collection open in the Editorial Workspace\"}",
+          "author": "thandi-mokoena",
+          "category": "cms",
+          "tags": "cms, registry, customers, collections",
+          "publishedAt": "2026-06-05T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "",
+          "seoDescription": ""
+        }
+      },
+      {
+        "id": "article-year-of-forks",
+        "createdAt": "2026-05-25T07:00:00.000Z",
+        "modifiedAt": "2026-05-30T09:00:00.000Z",
+        "values": {
+          "title": "A year of forks: what we changed because you asked",
+          "slug": "a-year-of-forks-what-we-changed-because-you-asked",
+          "excerpt": "A year after the first public release, we pulled the numbers on what forks actually change — and used it to decide what belongs in the template by default.",
+          "body": "A year after the template's first public release, we pulled the numbers on what forks actually change, and used it to decide what belongs in the template by default versus what stays a fork-time knob.\n\nThe single most common first edit, by a wide margin, is `packages/ecommerce/src/config.ts` — currency, VAT rate and shipping bands. That's exactly the file it's meant to be: one place, not scattered across route handlers, which is why `shopConfig` hasn't needed a shape change since we introduced it.\n\nThe second most common change surprised us: forks with no shop at all still kept apps/api running, purely for the auth and forms bridge. That's part of why the forms and auth packages now ship as fully standalone domain packages rather than bundled inside the ecommerce logic — a site with no products still needs sign-in and a contact form to go through the same privileged bridge.\n\nThe least common change: nobody has swapped the wireframe design system's component API itself, only its tokens. That's the signal we needed that the dot-notation primitives are doing their job — restyled, not rebuilt.\n\nIf you're planning a fork and want the short version of all of this, /shop/complete-template-bundle ships every package and app together with the licence question already answered.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/a-year-of-forks-what-we-changed-because-you-asked/1600/900\",\"fileName\":\"a-year-of-forks-what-we-changed-because-you-asked-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A changelog-style timeline of releases across a year\"}",
+          "author": "nico-de-wet",
+          "category": "release-notes",
+          "tags": "release notes, roadmap, community",
+          "publishedAt": "2026-05-29T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "A Year of Three Acts Forks: What Changed",
+          "seoDescription": "The most common changes agencies made after forking Three Acts, and which ones we pulled back into the template itself."
+        }
+      },
+      {
+        "id": "article-guide-add-field",
+        "createdAt": "2026-04-29T07:00:00.000Z",
+        "modifiedAt": "2026-08-26T09:00:00.000Z",
+        "values": {
+          "title": "How to add a field to a collection",
+          "slug": "how-to-add-a-field-to-a-collection",
+          "excerpt": "The short version: add it to the collection's `fields` array in registry.ts. Here's the full walkthrough, including the part that trips people up.",
+          "body": "Nothing here needs a framework upgrade or a new dependency — just the right file and the right order of operations.\n\nTo add a field to a collection: add it to the collection's `fields` array in registry.ts, run `schema:diff` to generate the migration SQL, review it, then apply it with psql or the Supabase SQL editor. Budget about ten minutes for a simple text or number field.\n\nThe gotcha: the database never defines a field — if you add a column by hand first, the diff will try to add it again.\n\nDo it once on a throwaway branch first if you're not sure — nothing here is destructive, but it's still worth seeing the diff before you commit to it. More detail ships with /shop/cms-app.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/how-to-add-a-field-to-a-collection/1600/900\",\"fileName\":\"how-to-add-a-field-to-a-collection-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A terminal and code editor open side by side, mid-edit\"}",
+          "author": "daniel-okoye",
+          "category": "guides",
+          "tags": "guide, registry, migration",
+          "publishedAt": "2026-05-03T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "How to add a field to a collection",
+          "seoDescription": "The short version: add it to the collection's `fields` array in registry.ts. Here's the full walkthrough, including the part that trips people up."
+        }
+      },
+      {
+        "id": "article-guide-wire-payment",
+        "createdAt": "2026-04-09T07:00:00.000Z",
+        "modifiedAt": "2026-04-14T09:00:00.000Z",
+        "values": {
+          "title": "A five-minute guide to wire up a real payment provider",
+          "slug": "a-five-minute-guide-to-wire-up-a-real-payment-provider",
+          "excerpt": "The short version: implement `HostedPaymentProvider` in the API. Here's the full walkthrough, including the part that trips people up.",
+          "body": "We get asked about this constantly in support, so here's the version we'd want to read.\n\nTo wire up a real payment provider: implement `HostedPaymentProvider` in the API, register the adapter and complete sandbox testing before selecting it with `PAYMENT_PROVIDER`. Budget time for redirects, webhook verification and recovery tests.\n\nThe gotcha: the local `PaymentProvider.charge` simulator cannot start or verify hosted sessions. Follow the API guide in `docs/payment-adapters.md`.\n\nDo it once on a throwaway branch first if you're not sure — nothing here is destructive, but it's still worth seeing the diff before you commit to it. More detail ships with /shop/ecommerce-package.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/a-five-minute-guide-to-wire-up-a-real-payment-provider/1600/900\",\"fileName\":\"a-five-minute-guide-to-wire-up-a-real-payment-provider-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A terminal and code editor open side by side, mid-edit\"}",
+          "author": "daniel-okoye",
+          "category": "guides",
+          "tags": "guide, wire payment, how-to",
+          "publishedAt": "2026-04-13T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "A five-minute guide to wire up a real payment provider",
+          "seoDescription": "The short version: implement `HostedPaymentProvider` in the API. Here's the full walkthrough, including the part that trips people up."
+        }
+      },
+      {
+        "id": "article-grid-section",
+        "createdAt": "2026-03-31T07:00:00.000Z",
+        "modifiedAt": "2026-04-05T09:00:00.000Z",
+        "values": {
+          "title": "Grid and Section: the two layout primitives that do most of the work",
+          "slug": "grid-and-section-the-two-layout-primitives-that-do-most-of-the-work",
+          "excerpt": "Section owns vertical rhythm, Grid owns horizontal composition. Between them they cover most of what a marketing page needs from layout.",
+          "body": "Open almost any template page and the outer structure is two components: Section for vertical rhythm, Grid for horizontal composition inside it. Between them they cover most of what a marketing page needs from layout.\n\n`Section.Root` owns spacing between blocks of a page — a hero, a features block, a testimonial strip — and `Section.Container` owns the horizontal max-width and gutters inside each one. They're deliberately separate: nesting a Grid directly in `Section.Root` without a Container is the most common layout bug we see in early forks, because the grid then spans the full viewport instead of the content column.\n\nGrid takes a column count and a gap token, and its children don't need to know how many columns exist — a three-card row and a four-card row are the same component with a different prop, not two different components.\n\nBoth are token-driven rather than pixel-driven: gap, max-width and the vertical rhythm scale all come from theme.css, so restyling a client's spacing scale changes every Section and Grid on the site without touching a single page. The full set, with every subcomponent, ships in /shop/wireframe-theme.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/grid-and-section-the-two-layout-primitives-that-do-most-of-the-work/1600/900\",\"fileName\":\"grid-and-section-the-two-layout-primitives-that-do-most-of-the-work-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A page wireframe with grid lines overlaid to show its section structure\"}",
+          "author": "kabelo-sithole",
+          "category": "design-system",
+          "tags": "design system, layout, grid, section",
+          "publishedAt": "2026-04-04T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Grid and Section: Core Layout Primitives",
+          "seoDescription": "How Section and Grid divide vertical rhythm from horizontal composition, and why most template pages need nothing else for layout."
+        }
+      },
+      {
+        "id": "article-guide-add-redirect",
+        "createdAt": "2026-03-20T07:00:00.000Z",
+        "modifiedAt": "2026-03-25T09:00:00.000Z",
+        "values": {
+          "title": "How to add a redirect",
+          "slug": "how-to-add-a-redirect",
+          "excerpt": "The short version: create a `redirect-rules` record with a source path. Here's the full walkthrough, including the part that trips people up.",
+          "body": "This is one of the first things most forks need to do, and it's simpler than it looks once you know where the file lives.\n\nTo add a redirect: save a source path, target URL and status code under Site → Redirects, then rebuild the website. Budget under a minute.\n\nThe gotcha: saving a rule updates the API immediately. The static site uses it on the next successful build.\n\nNone of this needs the CMS or the API running if you're just checking the shape of the change. More detail ships with /shop/content-package.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/how-to-add-a-redirect/1600/900\",\"fileName\":\"how-to-add-a-redirect-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A terminal and code editor open side by side, mid-edit\"}",
+          "author": "sarah-lindqvist",
+          "category": "guides",
+          "tags": "guide, add redirect, how-to",
+          "publishedAt": "2026-03-24T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "How to add a redirect",
+          "seoDescription": "The short version: create a `redirect-rules` record with a source path. Here's the full walkthrough, including the part that trips people up."
+        }
+      },
+      {
+        "id": "article-guide-configure-vat-shipping",
+        "createdAt": "2026-03-08T07:00:00.000Z",
+        "modifiedAt": "2026-03-13T09:00:00.000Z",
+        "values": {
+          "title": "Set currency, VAT and shipping for a client, step by step",
+          "slug": "set-currency-vat-and-shipping-for-a-client-step-by-step",
+          "excerpt": "The short version: edit `shopConfig` in packages/ecommerce/src/config.ts — currency. Here's the full walkthrough, including the part that trips people up.",
+          "body": "Nothing here needs a framework upgrade or a new dependency — just the right file and the right order of operations.\n\nTo set currency, VAT and shipping for a client: edit `shopConfig` in packages/ecommerce/src/config.ts — currency, VAT rate, shipping bands and the order-number prefix all live in that one file. Budget a few minutes, plus a sanity-check order through checkout.\n\nThe gotcha: shopConfig is the one file most forks forget to touch before their first real order goes out at the template's default VAT rate.\n\nNone of this needs the CMS or the API running if you're just checking the shape of the change. More detail ships with /shop/ecommerce-package.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/set-currency-vat-and-shipping-for-a-client-step-by-step/1600/900\",\"fileName\":\"set-currency-vat-and-shipping-for-a-client-step-by-step-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A terminal and code editor open side by side, mid-edit\"}",
+          "author": "sarah-lindqvist",
+          "category": "guides",
+          "tags": "guide, configure vat shipping, how-to",
+          "publishedAt": "2026-03-12T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "",
+          "seoDescription": ""
+        }
+      },
+      {
+        "id": "article-fork-diversity",
+        "createdAt": "2026-03-01T07:00:00.000Z",
+        "modifiedAt": "2026-03-06T09:00:00.000Z",
+        "values": {
+          "title": "One template, à la carte: how three agencies forked Three Acts differently 🎉",
+          "slug": "one-template-a-la-carte",
+          "excerpt": "Ask three agencies to fork the same template and you'll get three very different sites. The interesting part isn't what they added — it's what they deleted.",
+          "body": "Ask three agencies to fork the same template and you'll get three very different sites — which is exactly the point. Over the past year, agency partners have shipped client builds ranging from a two-location retailer to a five-partner law firm to a four-practitioner clinic, and the interesting part isn't what they added. It's what they deleted.\n\nA retailer needed the full storefront module and a couple of registry fields the ecommerce package doesn't model out of the box. A law firm needed the shop and account modules gone entirely, replaced by nothing more than a new team-directory collection. A clinic needed a fourth form type layered onto the existing forms package rather than a shop at all.\n\nNone of the three touched the publish model, the SEO settings screens or the API's auth routes. That's the part of the template a fork almost never needs to change, and it's deliberately the part with the least surface area to get wrong.\n\nWe've written each one up properly — look for the individual case studies alongside this one for what specifically changed, what stayed default, and roughly how long each build took.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/one-template-a-la-carte/1600/900\",\"fileName\":\"one-template-a-la-carte-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Three different client site homepages shown side by side on a desk\"}",
+          "author": "maya-rosenberg",
+          "category": "case-studies",
+          "tags": "case studies, agencies, forking",
+          "publishedAt": "2026-03-05T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "",
+          "seoDescription": ""
+        }
+      },
+      {
+        "id": "article-wireframe-design-system",
+        "createdAt": "2026-01-30T07:00:00.000Z",
+        "modifiedAt": "2026-08-27T09:00:00.000Z",
+        "values": {
+          "title": "Building the wireframe design system",
+          "slug": "building-the-wireframe-design-system",
+          "excerpt": "A plain, accessible base you restyle through tokens, not a finished visual identity.",
+          "body": "The wireframe design system that ships with the template isn't meant to be any client's final look. It's a deliberately plain, accessible base — restyle it through tokens rather than rewriting components.\n\nComponents use dot notation — Section.Root, Button.Link, Card.Marketing — so composition stays explicit and each app can subpath-import only what a page needs.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/building-the-wireframe-design-system/1600/900\",\"fileName\":\"building-the-wireframe-design-system-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A grid of plain, unstyled UI components labelled with their token names\"}",
+          "author": "kabelo-sithole",
+          "category": "design-system",
+          "tags": "design system, tokens, components, accessibility",
+          "publishedAt": "2026-02-03T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": true,
+          "seoTitle": "Inside the Wireframe Design System",
+          "seoDescription": "The wireframe design system is a plain, accessible base you restyle through tokens, not a fixed visual identity."
+        }
+      },
+      {
+        "id": "article-design-button",
+        "createdAt": "2026-01-25T07:00:00.000Z",
+        "modifiedAt": "2026-01-30T09:00:00.000Z",
+        "values": {
+          "title": "Button in the wireframe design system",
+          "slug": "button-in-the-wireframe-design-system",
+          "excerpt": "How Button is composed, why it's built that way, and the one thing worth knowing before you customize it.",
+          "body": "Every template page eventually touches Button somewhere, so it's worth understanding how it's put together before you reach for a one-off override.\n\nThe API: `Button.Root` for actions and `Button.Link` for navigation, sharing one visual system.\n\nWhy it's built that way: they render different elements — a `<button>` or an `<a>` — so keyboard behaviour and screen readers get the right semantics automatically.\n\nThe tip that saves the most time: reach for `Button.Link` any time the destination is a URL, even if it looks identical to `Button.Root` — the difference matters for middle-click and screen readers. The full source, including every subcomponent, ships in /shop/wireframe-theme.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/button-in-the-wireframe-design-system/1600/900\",\"fileName\":\"button-in-the-wireframe-design-system-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"The Button component shown in several states on a design canvas\"}",
+          "author": "lena-fischer",
+          "category": "design-system",
+          "tags": "design system, button, components, tokens",
+          "publishedAt": "2026-01-29T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Button in the wireframe design system",
+          "seoDescription": "How Button is composed, why it's built that way, and the one thing worth knowing before you customize it."
+        }
+      },
+      {
+        "id": "article-islands-hydration",
+        "createdAt": "2026-01-20T07:00:00.000Z",
+        "modifiedAt": "2026-08-31T09:00:00.000Z",
+        "values": {
+          "title": "How little JavaScript a page actually ships",
+          "slug": "islands-only-how-little-javascript-actually-ships",
+          "excerpt": "Static by default, islands only where a page needs interaction — here's what that means in practice.",
+          "body": "Most pages on the public site ship zero JavaScript. Only components explicitly hydrated as Astro islands — a contact form, an add-to-cart button — load any client-side code, and only on the page that uses them.\n\nCart, checkout, sign-in and account are the exception: they render a static shell first, then hydrate fully to talk to the API at runtime.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/islands-only-how-little-javascript-actually-ships/1600/900\",\"fileName\":\"islands-only-how-little-javascript-actually-ships-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A map of a website's pages with only a few highlighted as interactive islands\"}",
+          "author": "daniel-okoye",
+          "category": "architecture",
+          "tags": "architecture, astro, islands, performance",
+          "publishedAt": "2026-01-24T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "How Astro Islands Keep Three Acts Pages Fast",
+          "seoDescription": "Why most Three Acts pages ship zero JavaScript, and which routes hydrate fully."
+        }
+      },
+      {
+        "id": "article-design-card",
+        "createdAt": "2026-01-01T07:00:00.000Z",
+        "modifiedAt": "2026-08-30T09:00:00.000Z",
+        "values": {
+          "title": "Getting the most out of Card",
+          "slug": "getting-the-most-out-of-card",
+          "excerpt": "A short version of this guide, while we finish the long one.",
+          "body": "Card looks simple from the outside. The API underneath is deliberately narrow, and that's on purpose.\n\nThe API: `Card.Root`, `Card.Marketing` and a handful of slot components for media, title and body.\n\nWhy it's built that way: it's deliberately unopinionated about layout — `Card.Marketing` is a preset, not the only way to compose one.\n\nThe tip that saves the most time: before adding a one-off card variant, check whether `Card.Root` plus existing slots already gets you there. The full source, including every subcomponent, ships in /shop/wireframe-theme.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/getting-the-most-out-of-card/1600/900\",\"fileName\":\"getting-the-most-out-of-card-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"The Card component shown in several states on a design canvas\"}",
+          "author": "lena-fischer",
+          "category": "design-system",
+          "tags": "design system, card, components, tokens",
+          "publishedAt": "2026-01-05T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Getting the most out of Card",
+          "seoDescription": "How Card is composed, why it's built that way, and the one thing worth knowing before you customize it."
+        }
+      },
+      {
+        "id": "article-seo-settings",
+        "createdAt": "2025-12-21T07:00:00.000Z",
+        "modifiedAt": "2025-12-26T09:00:00.000Z",
+        "values": {
+          "title": "SEO you don't have to think about",
+          "slug": "seo-you-dont-have-to-think-about",
+          "excerpt": "A cascading fallback from page settings to site defaults means most pages need zero manual SEO work.",
+          "body": "The registry has two collections most forks barely touch after setup: `site-settings`, a singleton with sitewide defaults, and `page-settings`, one record per static route. Between them, most pages need no manual SEO work at all.\n\nEvery meta field cascades. A blog post's SEO title falls back to its title, its SEO description to its excerpt. A static page's meta title falls back to its page name, its open graph image to the site's default open graph image, its meta description to the site's default meta description. Fill in the singleton once and every page already has something reasonable.\n\nOnly override a page's fields when it genuinely needs something different — a landing page with its own social preview image, a legal page you'd rather exclude from search snippets. Empty is not a mistake; it's the fallback working as intended.\n\n`src/page-meta.ts` centralizes these defaults, and `src/layouts/base-layout.astro` renders them into each page's head. `sitemap.xml` and `llms.txt` list published, indexable local canonical URLs. `robots.txt` points crawlers to the sitemap when the build generates one.\n\nProduct and article JSON-LD ride the same fallback chain automatically — there's nothing extra to configure for structured data once /shop/content-package and /shop/ecommerce-package are wired up.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/seo-you-dont-have-to-think-about/1600/900\",\"fileName\":\"seo-you-dont-have-to-think-about-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A settings screen showing meta title and description fields with placeholder fallback text\"}",
+          "author": "maya-rosenberg",
+          "category": "guides",
+          "tags": "guides, seo, site settings, page settings",
+          "publishedAt": "2025-12-25T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "SEO Defaults: Site and Page Settings",
+          "seoDescription": "How Three Acts' cascading SEO fallback — page, then site defaults — means most pages need zero manual SEO work."
+        }
+      },
+      {
+        "id": "article-design-typography",
+        "createdAt": "2025-12-19T07:00:00.000Z",
+        "modifiedAt": "2025-12-24T09:00:00.000Z",
+        "values": {
+          "title": "Typography: the component, explained",
+          "slug": "typography-the-component-explained",
+          "excerpt": "How Typography is composed, why it's built that way, and the one thing worth knowing before you customize it.",
+          "body": "Every template page eventually touches Typography somewhere, so it's worth understanding how it's put together before you reach for a one-off override.\n\nThe API: `Typography.Eyebrow`, `Typography.Heading`, `Typography.Body` and friends, one component per role rather than one component with a `variant` prop.\n\nWhy it's built that way: each one maps to a single semantic HTML element, so swapping the visual style never changes the document outline.\n\nThe tip that saves the most time: resist the urge to reach for a raw `<p>` or `<h2>` inside a template page — the moment you do, theming stops working for that text. The full source, including every subcomponent, ships in /shop/wireframe-theme.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/typography-the-component-explained/1600/900\",\"fileName\":\"typography-the-component-explained-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"The Typography component shown in several states on a design canvas\"}",
+          "author": "kabelo-sithole",
+          "category": "design-system",
+          "tags": "design system, typography, components, tokens",
+          "publishedAt": "2025-12-23T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Typography",
+          "seoDescription": "How Typography is composed, why it's built that way, and the one thing worth knowing before you customize it."
+        }
+      },
+      {
+        "id": "article-design-field",
+        "createdAt": "2025-11-25T07:00:00.000Z",
+        "modifiedAt": "2025-11-30T09:00:00.000Z",
+        "values": {
+          "title": "Getting the most out of Field",
+          "slug": "getting-the-most-out-of-field",
+          "excerpt": "How Field is composed, why it's built that way, and the one thing worth knowing before you customize it.",
+          "body": "Field looks simple from the outside. The API underneath is deliberately narrow, and that's on purpose.\n\nThe API: `Field.Root`, `Field.Label`, `Field.Input`, `Field.Error`, composed rather than configured through props.\n\nWhy it's built that way: every input in the storefront and account flows — sign-up, checkout, the contact form — shares this one component, so an accessibility fix in one place fixes it everywhere.\n\nThe tip that saves the most time: always pair `Field.Label` with `Field.Input` through the built-in `htmlFor` wiring rather than a manual `aria-label`. The full source, including every subcomponent, ships in /shop/wireframe-theme.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/getting-the-most-out-of-field/1600/900\",\"fileName\":\"getting-the-most-out-of-field-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"The Field component shown in several states on a design canvas\"}",
+          "author": "kabelo-sithole",
+          "category": "design-system",
+          "tags": "design system, field, components, tokens",
+          "publishedAt": "2025-11-29T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "",
+          "seoDescription": ""
+        }
+      },
+      {
+        "id": "article-design-section",
+        "createdAt": "2025-11-15T07:00:00.000Z",
+        "modifiedAt": "2025-11-20T09:00:00.000Z",
+        "values": {
+          "title": "Section: the component, explained",
+          "slug": "section-the-component-explained",
+          "excerpt": "How Section is composed, why it's built that way, and the one thing worth knowing before you customize it.",
+          "body": "Every template page eventually touches Section somewhere, so it's worth understanding how it's put together before you reach for a one-off override.\n\nThe API: `Section.Root` and `Section.Container`, the two primitives almost every page composes from.\n\nWhy it's built that way: `Section.Root` owns vertical rhythm between page blocks; `Section.Container` owns the horizontal max-width and gutters — mixing them up is the most common layout bug we see in forks.\n\nThe tip that saves the most time: if a page section looks too wide or too narrow, check whether it's missing its `Section.Container`, not whether the design tokens are wrong. The full source, including every subcomponent, ships in /shop/wireframe-theme.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/section-the-component-explained/1600/900\",\"fileName\":\"section-the-component-explained-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"The Section component shown in several states on a design canvas\"}",
+          "author": "kabelo-sithole",
+          "category": "design-system",
+          "tags": "design system, section, components, tokens",
+          "publishedAt": "2025-11-19T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Section",
+          "seoDescription": "How Section is composed, why it's built that way, and the one thing worth knowing before you customize it."
+        }
+      },
+      {
+        "id": "article-api-bridge",
+        "createdAt": "2025-11-11T07:00:00.000Z",
+        "modifiedAt": "2025-11-16T09:00:00.000Z",
+        "values": {
+          "title": "The API is the only door: auth, checkout and forms all go through one bridge",
+          "slug": "the-api-is-the-only-door-auth-checkout-and-forms",
+          "excerpt": "Neither the public site nor the CMS ever holds a database credential or a payment key. Every browser write goes through apps/api — no exceptions.",
+          "body": "Neither the public site nor the CMS ever holds a database credential, a payment provider key or an identity store connection. Every browser write, and every auth call, goes through apps/api — that's not a convention, it's the one architectural rule the rest of the template is built to make hard to violate.\n\nSign-up and sign-in post to `/api/auth/*`, the API prices the cart and starts hosted checkout sessions through `HostedPaymentProvider`, and the contact, newsletter and inquiry forms all land on `/api/forms/submit`. Each of those routes uses the System Write Path — `createSystemRecord`/`updateSystemRecord` — to write orders, customers and form submissions regardless of the collection's usual editor-facing rules.\n\nThat's also why orders and customers are Record Source \"site\": an editor can view, edit the fields that are theirs, and delete, but New and Import are hidden, because only Checkout should ever invent an order. Read-only fields like an order's total or a customer's email follow the same logic — an editor sees the value, never an input, and only the system write path can change it.\n\nSame-origin by default keeps this simple: apps/web and apps/cms call `/api/*`, and a dev-server proxy or a Vercel rewrite bridges it to the deployed apps/api project, so there's no CORS configuration for normal traffic. Direct cross-origin calls are opt-in through `API_ALLOWED_ORIGINS`, not the default.\n\nIf you're building on top of /shop/api-app, this is the boundary to respect: add a new privileged operation as a new route in apps/api, never as a client-side call from /shop/web-app or /shop/cms-app.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/the-api-is-the-only-door-auth-checkout-and-forms/1600/900\",\"fileName\":\"the-api-is-the-only-door-auth-checkout-and-forms-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A diagram showing the public site and CMS both pointing to a single API layer\"}",
+          "author": "sarah-lindqvist",
+          "category": "architecture",
+          "tags": "architecture, api, auth, checkout, forms",
+          "publishedAt": "2025-11-15T09:00:00.000Z",
+          "readingTime": 2,
+          "featured": true,
+          "seoTitle": "Why Every Write Goes Through apps/api",
+          "seoDescription": "The API app is the only place that holds provider credentials, a payment provider or an identity store — every browser write and every auth call goes through it."
+        }
+      },
+      {
+        "id": "article-architecture-no-orm",
+        "createdAt": "2025-10-23T07:00:00.000Z",
+        "modifiedAt": "2025-10-28T09:00:00.000Z",
+        "values": {
+          "title": "Not adding an ORM: a retrospective",
+          "slug": "not-adding-an-orm-a-retrospective",
+          "excerpt": "A candid look at not adding an ORM — what it costs, what it buys, and whether we'd choose it again.",
+          "body": "We keep a running decision log for calls like this, and not adding an ORM comes up often enough to write down properly.\n\nThe context: apps/api talks to whichever Data Store is configured through a small, explicit interface, and the file-backed store, an in-process memory store and Supabase all implement it directly against SQL or JSON.\n\nThe trade-off: we write a little more boilerplate per Data Store implementation, but a fork can add plain Postgres or another provider by implementing one interface, with no ORM dialect to fight.\n\nThe verdict, revisited: we'd make the same call again — the registry is already the single source of truth for shape; an ORM's schema-from-models would just be a second one.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/not-adding-an-orm-a-retrospective/1600/900\",\"fileName\":\"not-adding-an-orm-a-retrospective-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A whiteboard covered in boxes and arrows sketching out a system boundary\"}",
+          "author": "sarah-lindqvist",
+          "category": "architecture",
+          "tags": "architecture, decisions, trade-offs",
+          "publishedAt": "2025-10-27T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Not adding an ORM",
+          "seoDescription": "A candid look at not adding an ORM — what it costs, what it buys, and whether we'd choose it again."
+        }
+      },
+      {
+        "id": "article-seo-aeo-free",
+        "createdAt": "2025-10-12T07:00:00.000Z",
+        "modifiedAt": "2025-10-17T09:00:00.000Z",
+        "values": {
+          "title": "SEO and AEO for free: sitemap, robots and llms.txt",
+          "slug": "seo-and-aeo-for-free-sitemap-robots-and-llms-txt",
+          "excerpt": "sitemap.xml, robots.txt and llms.txt all generate from the same page-settings flags, so they can't quietly disagree with each other.",
+          "body": "Three small files decide a lot about how a site gets found: `sitemap.xml` for search engines, `robots.txt` for crawlers in general, and `llms.txt` — the newer convention for pointing AI systems at a site's actual content instead of its navigation chrome. All three generate from the same source in Three Acts, so they can't quietly disagree with each other.\n\nEach static page and each entry from an editorial collection carries an `includeInSitemap` flag. Set it once in page settings or leave a collection's default, and `src/pages/sitemap.xml.ts` writes the URL with the right `lastmod`, `changefreq` and `priority` — no page forgotten, because the endpoint builds itself from the same routes `getStaticPaths` expands.\n\nWhen `allowIndexing` is off, pages emit `noindex` and remain crawlable so search engines can read the directive. `robots.txt` advertises a sitemap only when the build has indexable canonical URLs. `llms.txt` uses the same URL list to summarize the site's published content.\n\nNone of this needs a plugin or a third-party SEO package — it's plain Astro endpoints reading the same `page-meta.ts` config every page's `<head>` already uses. Wire up /shop/content-package once and the three files stay accurate as content changes, without a second SEO tool to keep in sync.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/seo-and-aeo-for-free-sitemap-robots-and-llms-txt/1600/900\",\"fileName\":\"seo-and-aeo-for-free-sitemap-robots-and-llms-txt-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A robots.txt file open in an editor next to a sitemap diagram\"}",
+          "author": "daniel-okoye",
+          "category": "guides",
+          "tags": "guides, seo, aeo, llms.txt, sitemap",
+          "publishedAt": "2025-10-16T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Sitemap, Robots.txt and llms.txt, Generated",
+          "seoDescription": "How sitemap.xml, robots.txt and llms.txt are generated from the same page-settings flags, with nothing to maintain by hand."
+        }
+      },
+      {
+        "id": "article-architecture-no-relation-field",
+        "createdAt": "2025-10-07T07:00:00.000Z",
+        "modifiedAt": "2025-10-12T09:00:00.000Z",
+        "values": {
+          "title": "Shipping without a relation field type: a retrospective",
+          "slug": "shipping-without-a-relation-field-type-a-retrospective",
+          "excerpt": "A candid look at shipping without a relation field type — what it costs, what it buys, and whether we'd choose it again.",
+          "body": "We keep a running decision log for calls like this, and shipping without a relation field type comes up often enough to write down properly.\n\nThe context: an article's `author` field is a plain text slug with helpText pointing at `authors.slug`, not a foreign key the editor resolves for you.\n\nThe trade-off: editors can, in theory, type a slug that doesn't exist; in exchange, the field model stays simple enough that adding a new collection never means touching a relation-resolution layer.\n\nThe verdict, revisited: seed and integration tests catch the broken-reference case today; a real relation field type is the most-requested addition we haven't shipped yet.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/shipping-without-a-relation-field-type-a-retrospective/1600/900\",\"fileName\":\"shipping-without-a-relation-field-type-a-retrospective-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A whiteboard covered in boxes and arrows sketching out a system boundary\"}",
+          "author": "sarah-lindqvist",
+          "category": "architecture",
+          "tags": "architecture, decisions, trade-offs",
+          "publishedAt": "2025-10-11T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Shipping without a relation field type",
+          "seoDescription": "A candid look at shipping without a relation field type — what it costs, what it buys, and whether we'd choose it again."
+        }
+      },
+      {
+        "id": "article-swap-datastore",
+        "createdAt": "2025-09-22T07:00:00.000Z",
+        "modifiedAt": "2025-09-27T09:00:00.000Z",
+        "values": {
+          "title": "Swapping the file store for Supabase or Neon",
+          "slug": "swapping-the-file-store-for-supabase-or-neon",
+          "excerpt": "The zero-config File Data Store isn't production persistence. Here's how a fork swaps it for a real Postgres provider without touching the CMS.",
+          "body": "The File Data Store — one JSON file per collection under `CMS_DATA_DIR` — is the zero-configuration default for local development. It's not production persistence, and on Vercel its directory isn't durable, so every fork eventually swaps it for something real.\n\nSupabase ships today: implement nothing, just set `CMS_DATA_BACKEND=supabase`, `CMS_STORAGE_BACKEND=supabase`, and provide `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in apps/api's environment. The service-role client talks directly to Postgres and Supabase Storage behind the REST bridge.\n\nPlain Postgres — Neon, RDS, whatever a client already runs — means implementing the Data Store interface once: list, read, create, save, delete and the publish transition, against `pg` or Drizzle, and registering it next to the existing `file`/`memory`/`supabase` options. Nothing in apps/cms changes, because it only ever talks to the REST bridge, never a database directly.\n\nRun `npm run schema:sql -w @three-acts/api` against the new database first — it's generated straight from the registry, so a fresh Neon branch gets the exact same tables, constraints and indexes the file store's shape implies, with none of it typed twice. Reach for /shop/supabase-data-store if you're staying on Supabase, covered by either a /shop/single-site-license or an /shop/agency-license depending on how many client projects you're running it on.\n\nThe Blob Store interface is a separate, smaller swap — asset uploads only — and most forks change both at once, but you don't have to: a Postgres data store with file-backed uploads during a migration is a perfectly reasonable intermediate state.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/swapping-the-file-store-for-supabase-or-neon/1600/900\",\"fileName\":\"swapping-the-file-store-for-supabase-or-neon-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A database connection diagram with two provider logos and an arrow between them\"}",
+          "author": "sarah-lindqvist",
+          "category": "guides",
+          "tags": "guides, data store, supabase, neon, postgres",
+          "publishedAt": "2025-09-26T09:00:00.000Z",
+          "readingTime": 2,
+          "featured": false,
+          "seoTitle": "Swap the File Data Store for Supabase or Neon",
+          "seoDescription": "How to move a fork off the zero-config File Data Store onto a real Postgres provider without touching the CMS or the registry."
+        }
+      },
+      {
+        "id": "article-architecture-static-first",
+        "createdAt": "2025-09-15T07:00:00.000Z",
+        "modifiedAt": "2025-09-20T09:00:00.000Z",
+        "values": {
+          "title": "The trade-off behind keeping apps/web static-first instead of full SSR",
+          "slug": "the-trade-off-behind-keeping-apps-web-static-first-instead-of-full-ssr",
+          "excerpt": "A candid look at keeping apps/web static-first instead of full SSR — what it costs, what it buys, and whether we'd choose it again.",
+          "body": "We keep a running decision log for calls like this, and keeping apps/web static-first instead of full SSR comes up often enough to write down properly.\n\nThe context: every public page prerenders to HTML at build time, and only isolated islands hydrate — cart, checkout, sign-in and account are the only client routes.\n\nThe trade-off: content changes need a rebuild rather than being instant, but almost every page ships zero JavaScript, and the ones that do ship only exactly what that page's islands need.\n\nThe verdict, revisited: the publish flow's two-step CMS-then-deploy model exists specifically to keep this trade-off honest — a client always knows a build is what makes a change live.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/the-trade-off-behind-keeping-apps-web-static-first-instead-of-full-ssr/1600/900\",\"fileName\":\"the-trade-off-behind-keeping-apps-web-static-first-instead-of-full-ssr-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A whiteboard covered in boxes and arrows sketching out a system boundary\"}",
+          "author": "nico-de-wet",
+          "category": "architecture",
+          "tags": "architecture, decisions, trade-offs",
+          "publishedAt": "2025-09-19T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "The trade-off behind keeping apps/web static-first instead o",
+          "seoDescription": "A candid look at keeping apps/web static-first instead of full SSR — what it costs, what it buys, and whether we'd choose it again."
+        }
+      },
+      {
+        "id": "article-architecture-no-transactions",
+        "createdAt": "2025-08-29T07:00:00.000Z",
+        "modifiedAt": "2025-09-03T09:00:00.000Z",
+        "values": {
+          "title": "Not modeling checkout as a database transaction: a retrospective",
+          "slug": "not-modeling-checkout-as-a-database-transaction-a-retrospective",
+          "excerpt": "A candid look at not modeling checkout as a database transaction — what it costs, what it buys, and whether we'd choose it again.",
+          "body": "We keep a running decision log for calls like this, and not modeling checkout as a database transaction comes up often enough to write down properly.\n\nThe context: Checkout prices the cart, charges through the configured payment provider, then writes the order and upserts the customer — three steps, not one atomic write.\n\nThe trade-off: a crash between the charge and the order write is a real, if rare, failure mode we have to reason about explicitly, in exchange for keeping the Data Store interface provider-agnostic — some backends the template targets don't support cross-table transactions at all.\n\nThe verdict, revisited: we log and can manually reconcile a stuck charge today; idempotency keys on the payment call are the next hardening step, not yet shipped.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/not-modeling-checkout-as-a-database-transaction-a-retrospective/1600/900\",\"fileName\":\"not-modeling-checkout-as-a-database-transaction-a-retrospective-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A whiteboard covered in boxes and arrows sketching out a system boundary\"}",
+          "author": "nico-de-wet",
+          "category": "architecture",
+          "tags": "architecture, decisions, trade-offs",
+          "publishedAt": "2025-09-02T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "",
+          "seoDescription": ""
+        }
+      },
+      {
+        "id": "article-release-storefront-module",
+        "createdAt": "2025-08-08T07:00:00.000Z",
+        "modifiedAt": "2025-08-13T09:00:00.000Z",
+        "values": {
+          "title": "Storefront module 1.0",
+          "slug": "storefront-module-1-0",
+          "excerpt": "The storefront module — product listing, product detail, cart and checkout pages, all built on the ecommerce domain package — is now stable and out of preview.",
+          "body": "The storefront module — product listing, product detail, cart and checkout pages, all built on the ecommerce domain package — is now stable and out of preview.\n\nNothing about the underlying `@three-acts/ecommerce` package changed; this release is the page-level template on top of it: gallery, price, availability, add-to-cart island, reviews and related products, wired to shopConfig.\n\nIf you forked an earlier preview build, the only breaking change is the review-form island's prop name for the product slug, from `slug` to `productSlug`.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/storefront-module-1-0/1600/900\",\"fileName\":\"storefront-module-1-0-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A changelog entry for Storefront module 1.0 open in the docs\"}",
+          "author": "sarah-lindqvist",
+          "category": "release-notes",
+          "tags": "release notes, storefront, ecommerce",
+          "publishedAt": "2025-08-12T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Storefront module 1.0",
+          "seoDescription": "The storefront module — product listing, product detail, cart and checkout pages, all built on the ecommerce domain package — is now stable and out of prev"
+        }
+      },
+      {
+        "id": "article-publish-model",
+        "createdAt": "2025-07-24T07:00:00.000Z",
+        "modifiedAt": "2026-08-30T09:00:00.000Z",
+        "values": {
+          "title": "How publishing works",
+          "slug": "draft-queued-live-how-publishing-works",
+          "excerpt": "Editing a record doesn't publish it. Here's what publish status actually controls.",
+          "body": "Every editorial record has a status — published, draft, queued to publish or not published — and the site only ever renders its live snapshot, not its current values.\n\nEditing a published record moves it to draft. Nothing changes on the site until you queue it and click Publish, which copies the values into the live snapshot and rebuilds the site.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/draft-queued-live-how-publishing-works/1600/900\",\"fileName\":\"draft-queued-live-how-publishing-works-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A record editor showing a status badge next to a Publish button\"}",
+          "author": "thandi-mokoena",
+          "category": "cms",
+          "tags": "cms, publish model, editorial workflow",
+          "publishedAt": "2025-07-28T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": true,
+          "seoTitle": "The CMS Publish Model, Snapshot by Snapshot",
+          "seoDescription": "What each CMS publish status controls, and what actually happens when you click Publish."
+        }
+      },
+      {
+        "id": "article-release-auth-package",
+        "createdAt": "2025-07-19T07:00:00.000Z",
+        "modifiedAt": "2025-07-24T09:00:00.000Z",
+        "values": {
+          "title": "Auth package 1.0",
+          "slug": "auth-package-1-0",
+          "excerpt": "`@three-acts/auth` is now 1.0: session and user models, a storage-agnostic session store, a sign-up/sign-in/sign-out client, and server-only token signing and password hashing behind a `./server` subpath.",
+          "body": "`@three-acts/auth` is now 1.0: session and user models, a storage-agnostic session store, a sign-up/sign-in/sign-out client, and server-only token signing and password hashing behind a `./server` subpath.\n\nThe package is shared unchanged by apps/api and apps/cms — a session scoped to \"shop\" and one scoped to \"cms\" use exactly the same token format, just a different `scope` claim.\n\nNew in 1.0: configurable token TTL via `AUTH_TOKEN_TTL_SECONDS`, and an `open` auth mode for local development so a fork can sign in as any editor before wiring up `CMS_EDITORS`.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/auth-package-1-0/1600/900\",\"fileName\":\"auth-package-1-0-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A changelog entry for Auth package 1.0 open in the docs\"}",
+          "author": "thandi-mokoena",
+          "category": "release-notes",
+          "tags": "release notes, auth, packages",
+          "publishedAt": "2025-07-23T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Auth package 1.0",
+          "seoDescription": "`@three-acts/auth` is now 1.0: session and user models, a storage-agnostic session store, a sign-up/sign-in/sign-out client, and server-only token signing "
+        }
+      },
+      {
+        "id": "article-release-forms-module",
+        "createdAt": "2025-06-29T07:00:00.000Z",
+        "modifiedAt": "2025-07-04T09:00:00.000Z",
+        "values": {
+          "title": "Forms module 1.1",
+          "slug": "forms-module-1-1",
+          "excerpt": "The contact, newsletter and inquiry form islands now share one submission hook from `@three-acts/forms`, replacing three separate implementations that had quietly drifted apart.",
+          "body": "The contact, newsletter and inquiry form islands now share one submission hook from `@three-acts/forms`, replacing three separate implementations that had quietly drifted apart.\n\n1.1 adds lead scoring to every submission and a honeypot field the API silently discards, both from the forms domain package — no template page changed its markup.\n\n`POST /api/contact` is now fully retired in favour of `POST /api/forms/submit`; the old route has been returning 410 since 1.0 and is removed in this release.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/forms-module-1-1/1600/900\",\"fileName\":\"forms-module-1-1-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A changelog entry for Forms module 1.1 open in the docs\"}",
+          "author": "thandi-mokoena",
+          "category": "release-notes",
+          "tags": "release notes, forms",
+          "publishedAt": "2025-07-03T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Forms module 1.1",
+          "seoDescription": "The contact, newsletter and inquiry form islands now share one submission hook from `@three-acts/forms`, replacing three separate implementations that had "
+        }
+      },
+      {
+        "id": "article-registry-source-of-truth",
+        "createdAt": "2025-05-30T07:00:00.000Z",
+        "modifiedAt": "2025-06-04T09:00:00.000Z",
+        "values": {
+          "title": "The collection registry is the only source of truth",
+          "slug": "the-collection-registry-is-the-only-source-of-truth",
+          "excerpt": "One TypeScript file drives the CMS editor, the REST bridge's validation and the generated Postgres schema. Nothing about a field is defined twice.",
+          "body": "Ask where a CMS field \"lives\" in most stacks and you'll get three different answers: a database column, an ORM model, and a hand-written form component, usually drifting slowly apart. Three Acts collapses that into one file: packages/cms-schema/src/registry.ts.\n\nEvery collection — articles, products, orders, FAQs, site settings — is an entry in `collectionRegistry`: an id, a table name, a mode, and a `fields` array typed against the same `CmsCollection` shape the Editorial App renders and the REST bridge validates against. Add a field there, and the record editor grows the matching input; nothing in apps/cms guesses a field's type from data.\n\nThe database follows the registry, not the other way round. `npm run schema:sql` prints an idempotent `CREATE TABLE` for every collection, with CHECK constraints for select options and partial unique indexes for slug fields; `schema:diff` compares the registry against a committed snapshot and prints the migration. You review the SQL — the tooling never applies it silently.\n\nThis is also why the Public Content Route and the CMS's REST bridge never disagree about a field's shape: both validate against the same registry import, /shop/content-package on the read side and /shop/cms-app on the write side.\n\nThe trade-off is explicit: there's no live database introspection, so a column that isn't in the registry simply doesn't exist as far as the CMS or the API are concerned. We think that's a feature — a fork's entire content model is readable in one file, in order, instead of scattered across migrations.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/the-collection-registry-is-the-only-source-of-truth/1600/900\",\"fileName\":\"the-collection-registry-is-the-only-source-of-truth-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A single TypeScript file with arrows pointing out to a database, an API and an editor UI\"}",
+          "author": "nico-de-wet",
+          "category": "architecture",
+          "tags": "architecture, cms, registry, schema",
+          "publishedAt": "2025-06-03T09:00:00.000Z",
+          "readingTime": 2,
+          "featured": true,
+          "seoTitle": "The Collection Registry: One Source of Truth",
+          "seoDescription": "How packages/cms-schema's collection registry drives the CMS editor, the REST bridge's validation and the generated Postgres schema — all from one file."
+        }
+      },
+      {
+        "id": "article-afternoon-launch",
+        "createdAt": "2025-05-05T07:00:00.000Z",
+        "modifiedAt": "2025-05-10T09:00:00.000Z",
+        "values": {
+          "title": "Ship a client site in an afternoon",
+          "slug": "ship-a-client-site-in-an-afternoon",
+          "excerpt": "The lightweight path needs no CMS, API, database or provider: clone the repo, swap in content, and you have a static site by lunchtime.",
+          "body": "Most client sites don't need a database on day one. The lightweight path runs apps/web alone — Astro output: static, React only where a component is explicitly hydrated as an island — against the package's built-in mock content. Clone the template, run `npm install` and `npm run dev:web`, and you already have a working site with no environment variables at all.\n\nSwap the example content first. Nothing about the lightweight path is a placeholder you build around — it's the same field keys, the same routes, and the same SEO metadata the application-backed path uses once you outgrow it. Edit the seed, the site config in apps/web/src/site.ts, and the theme tokens in theme.css, and the static output already looks like the client's site, not a demo.\n\nAdd interactivity only where the page needs it. A contact form, a filter, an accordion — each becomes a self-contained React island with a `client:visible` or `client:load` directive, and only the pages that use one pay for Astro's small hydration runtime. Everything else ships as plain HTML and CSS.\n\nWhen the brief grows past static pages — a blog an editor updates without a pull request, a shop, an account area — the path is incremental, not a rewrite: add /shop/cms-app and /shop/api-app without touching how the public pages render. Until then, /shop/wireframe-theme and /shop/web-app alone are a complete, deployable site.\n\nWe've watched agency partners turn around a five-page marketing site between a morning call and an afternoon deadline this way. The trick isn't speed for its own sake — it's not building CMS, auth and database plumbing a client doesn't need yet.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/ship-a-client-site-in-an-afternoon/1600/900\",\"fileName\":\"ship-a-client-site-in-an-afternoon-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A laptop showing a freshly deployed static site on a plain desk\"}",
+          "author": "daniel-okoye",
+          "category": "guides",
+          "tags": "guides, quickstart, astro, lightweight path",
+          "publishedAt": "2025-05-09T09:00:00.000Z",
+          "readingTime": 2,
+          "featured": true,
+          "seoTitle": "Ship a Client Site in an Afternoon",
+          "seoDescription": "How the lightweight path lets you build and ship a static client site with Three Acts in a single afternoon — no CMS or API required."
+        }
+      },
+      {
+        "id": "article-case-clinic",
+        "createdAt": "2025-04-15T07:00:00.000Z",
+        "modifiedAt": "2025-04-20T09:00:00.000Z",
+        "values": {
+          "title": "Case study: a small dental clinic with four practitioners",
+          "slug": "case-study-a-small-dental-clinic-with-four-practitioners",
+          "excerpt": "What the agency changed, what they kept as the template default, and what it taught us about extending the forms package.",
+          "body": "An agency partner brought us this build after launch, and it's a good example of how little of the template most client sites actually replace.\n\nWhat changed: the forms module grew a fourth form type, `booking`, alongside contact/newsletter/inquiry, with its own lead-scoring rule in the forms package.\n\nWhat stayed default: everything else — the agency reused none of the storefront module's cart/account plumbing, since the clinic doesn't sell anything, and just deleted the shop routes.\n\nThe lesson: the forms package's shared validation and scoring meant the new booking form only needed a new schema, not new server code. If you're planning something similar, start with /shop/forms-package.",
+          "coverImage": "{\"src\":\"https://picsum.photos/seed/case-study-a-small-dental-clinic-with-four-practitioners/1600/900\",\"fileName\":\"case-study-a-small-dental-clinic-with-four-practitioners-cover.jpg\",\"width\":1600,\"height\":900,\"alt\":\"A laptop showing a client site homepage next to the Three Acts docs\"}",
+          "author": "maya-rosenberg",
+          "category": "case-studies",
+          "tags": "case study, agencies, clinic",
+          "publishedAt": "2025-04-19T09:00:00.000Z",
+          "readingTime": 1,
+          "featured": false,
+          "seoTitle": "Case study",
+          "seoDescription": "What the agency changed, what they kept as the template default, and what it taught us about extending the forms package."
+        }
+      }
+    ],
+    "authors": [
+      {
+        "id": "author-maya-rosenberg",
+        "createdAt": "2025-04-19T09:00:00.000Z",
+        "modifiedAt": "2026-08-17T09:00:00.000Z",
+        "values": {
+          "name": "Maya Rosenberg",
+          "slug": "maya-rosenberg",
+          "role": "DX & Docs Writer",
+          "bio": "Maya writes and maintains CONTEXT.md, the ADRs and the fork-time checklist that keeps new agencies from guessing at the architecture. She joined from a developer-relations role at an API company and treats every support ticket as a missing sentence in the docs.",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/maya-rosenberg/400/400\",\"fileName\":\"maya-rosenberg.jpg\",\"width\":400,\"height\":400,\"alt\":\"Portrait of Maya Rosenberg\"}",
+          "email": "maya@threeacts.dev",
+          "websiteUrl": "https://mayarosenberg.dev",
+          "xHandle": "@mayarosenberg",
+          "instagramHandle": "",
+          "linkedinUrl": ""
+        }
+      },
+      {
+        "id": "author-sarah-lindqvist",
+        "createdAt": "2025-02-18T09:00:00.000Z",
+        "modifiedAt": "2026-08-12T09:00:00.000Z",
+        "values": {
+          "name": "Sarah Lindqvist",
+          "slug": "sarah-lindqvist",
+          "role": "API & Platform Engineer",
+          "bio": "Sarah owns apps/api: the REST bridge, the Data Store and Blob Store interfaces, and the storefront/auth bridge every browser write goes through. She previously built payment infrastructure at a Stockholm fintech, and she's the reason Three Acts treats Supabase as one implementation among several rather than a dependency.",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/sarah-lindqvist/400/400\",\"fileName\":\"sarah-lindqvist.jpg\",\"width\":400,\"height\":400,\"alt\":\"Portrait of Sarah Lindqvist\"}",
+          "email": "sarah@threeacts.dev",
+          "websiteUrl": "",
+          "xHandle": "@sarahlindqvist",
+          "instagramHandle": "",
+          "linkedinUrl": "https://www.linkedin.com/in/sarah-lindqvist-platform"
+        }
+      },
+      {
+        "id": "author-daniel-okoye",
+        "createdAt": "2025-05-19T09:00:00.000Z",
+        "modifiedAt": "2026-08-07T09:00:00.000Z",
+        "values": {
+          "name": "Daniel Okoye",
+          "slug": "daniel-okoye",
+          "role": "Front-End Engineer",
+          "bio": "Daniel owns apps/web's rendering model: static-first Astro pages, islands hydration, and the image pipeline that ships AVIF by default. He is mildly evangelical about shipping zero JavaScript until a page actually needs it, and he profiles every new island before it merges.",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/daniel-okoye/400/400\",\"fileName\":\"daniel-okoye.jpg\",\"width\":400,\"height\":400,\"alt\":\"Portrait of Daniel Okoye\"}",
+          "email": "daniel@threeacts.dev",
+          "websiteUrl": "",
+          "xHandle": "@danielokoye",
+          "instagramHandle": "",
+          "linkedinUrl": "https://www.linkedin.com/in/daniel-okoye-frontend"
+        }
+      },
+      {
+        "id": "author-nico-de-wet",
+        "createdAt": "2024-12-30T09:00:00.000Z",
+        "modifiedAt": "2026-07-23T09:00:00.000Z",
+        "values": {
+          "name": "Nico de Wet",
+          "slug": "nico-de-wet",
+          "role": "Founder & Architect",
+          "bio": "Nico built the first version of Three Acts after forking the same Astro-plus-CMS starter for a fourth client in a row and getting tired of it. He owns the boundary between the public site, the CMS and the API, and still reviews every registry change himself. Based in Cape Town, he is happiest when a system diagram fits on one whiteboard.",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/nico-de-wet/400/400\",\"fileName\":\"nico-de-wet.jpg\",\"width\":400,\"height\":400,\"alt\":\"Portrait of Nico de Wet\"}",
+          "email": "nico@threeacts.dev",
+          "websiteUrl": "https://nicodewet.dev",
+          "xHandle": "@nicodewet",
+          "instagramHandle": "",
+          "linkedinUrl": "https://www.linkedin.com/in/nico-de-wet"
+        }
+      },
+      {
+        "id": "author-kabelo-sithole",
+        "createdAt": "2025-03-10T09:00:00.000Z",
+        "modifiedAt": "2026-07-13T09:00:00.000Z",
+        "values": {
+          "name": "Kabelo Sithole",
+          "slug": "kabelo-sithole",
+          "role": "Design System Lead",
+          "bio": "Kabelo designed the wireframe design system that ships with the template — tokens, primitives and the dot-notation component API. He trained as a product designer, taught himself enough React to stop waiting on engineers, and now reviews every new component for one-class-per-element discipline.",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/kabelo-sithole/400/400\",\"fileName\":\"kabelo-sithole.jpg\",\"width\":400,\"height\":400,\"alt\":\"Portrait of Kabelo Sithole\"}",
+          "email": "kabelo@threeacts.dev",
+          "websiteUrl": "",
+          "xHandle": "",
+          "instagramHandle": "@kabelo.designs",
+          "linkedinUrl": "https://www.linkedin.com/in/kabelo-sithole-design"
+        }
+      },
+      {
+        "id": "author-lena-fischer",
+        "createdAt": "2025-07-08T09:00:00.000Z",
+        "modifiedAt": "2026-07-03T09:00:00.000Z",
+        "values": {
+          "name": "Lena Fischer",
+          "slug": "lena-fischer",
+          "role": "QA & Accessibility",
+          "bio": "Lena tests every template release against a screen reader, a keyboard-only pass and a slow-network throttle before it ships. She came from an accessibility consultancy in Berlin and maintains the checklist that gates every new UI primitive in the design system.",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/lena-fischer/400/400\",\"fileName\":\"lena-fischer.jpg\",\"width\":400,\"height\":400,\"alt\":\"Portrait of Lena Fischer\"}",
+          "email": "lena@threeacts.dev",
+          "websiteUrl": "",
+          "xHandle": "",
+          "instagramHandle": "",
+          "linkedinUrl": "https://www.linkedin.com/in/lena-fischer-a11y"
+        }
+      },
+      {
+        "id": "author-thandi-mokoena",
+        "createdAt": "2025-01-29T09:00:00.000Z",
+        "modifiedAt": "2026-06-03T09:00:00.000Z",
+        "values": {
+          "name": "Thandi Mokoena",
+          "slug": "thandi-mokoena",
+          "role": "CMS Engineer",
+          "bio": "Thandi owns the Editorial App end to end — the record editor, the publish model, and the pluggable mock/REST backend split. She spent four years building internal admin tools before joining Three Acts and has strong, well-tested opinions about optimistic UI updates.",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/thandi-mokoena/400/400\",\"fileName\":\"thandi-mokoena.jpg\",\"width\":400,\"height\":400,\"alt\":\"Portrait of Thandi Mokoena\"}",
+          "email": "thandi@threeacts.dev",
+          "websiteUrl": "",
+          "xHandle": "@thandimokoena",
+          "instagramHandle": "",
+          "linkedinUrl": "https://www.linkedin.com/in/thandi-mokoena-cms"
+        }
+      }
+    ],
+    "article-categories": [
+      {
+        "id": "article-category-case-studies",
+        "createdAt": "2025-01-09T09:00:00.000Z",
+        "modifiedAt": "2026-08-28T09:00:00.000Z",
+        "values": {
+          "name": "Case studies",
+          "slug": "case-studies",
+          "description": "Case studies of agencies building client sites on Three Acts.",
+          "sortOrder": 60
+        }
+      },
+      {
+        "id": "article-category-release-notes",
+        "createdAt": "2025-01-13T09:00:00.000Z",
+        "modifiedAt": "2026-01-24T09:00:00.000Z",
+        "values": {
+          "name": "Release notes",
+          "slug": "release-notes",
+          "description": "What shipped in each release of the template's apps and domain packages, and what changes for a fork already in production.",
+          "sortOrder": 50
+        }
+      },
+      {
+        "id": "article-category-cms",
+        "createdAt": "2025-01-12T09:00:00.000Z",
+        "modifiedAt": "2026-01-04T09:00:00.000Z",
+        "values": {
+          "name": "CMS",
+          "slug": "cms",
+          "description": "Notes on the Editorial Workspace: the collection registry, the publish model, field types and the pluggable CMS backend.",
+          "sortOrder": 40
+        }
+      },
+      {
+        "id": "article-category-design-system",
+        "createdAt": "2025-01-11T09:00:00.000Z",
+        "modifiedAt": "2025-12-15T09:00:00.000Z",
+        "values": {
+          "name": "Design system",
+          "slug": "design-system",
+          "description": "The wireframe design system that ships with the template — tokens, primitives, the dot-notation component API, and how to make it your own.",
+          "sortOrder": 30
+        }
+      },
+      {
+        "id": "article-category-architecture",
+        "createdAt": "2025-01-10T09:00:00.000Z",
+        "modifiedAt": "2025-11-25T09:00:00.000Z",
+        "values": {
+          "name": "Architecture",
+          "slug": "architecture",
+          "description": "How the pieces fit together: the boundary between the public site, the CMS and the API, the domain packages underneath them, and the trade-offs behind each decision.",
+          "sortOrder": 20
+        }
+      },
+      {
+        "id": "article-category-guides",
+        "createdAt": "2025-01-09T09:00:00.000Z",
+        "modifiedAt": "2025-11-05T09:00:00.000Z",
+        "values": {
+          "name": "Guides",
+          "slug": "guides",
+          "description": "Practical, step-by-step walkthroughs for building and forking a client site on Three Acts — from a first afternoon build to swapping in a real data store.",
+          "sortOrder": 10
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "id": "faq-white-label",
+        "createdAt": "2025-06-24T09:00:00.000Z",
+        "modifiedAt": "2026-08-27T09:00:00.000Z",
+        "values": {
+          "question": "Do you offer white-label reseller licensing?",
+          "answer": "Not yet — reseller licensing isn't available today.",
+          "topic": "products",
+          "sortOrder": 4
+        }
+      },
+      {
+        "id": "faq-transfer-licence",
+        "createdAt": "2025-07-15T09:00:00.000Z",
+        "modifiedAt": "2026-05-29T09:00:00.000Z",
+        "values": {
+          "question": "Can I transfer a single-site licence to a different client?",
+          "answer": "Yes, once — email us the old and new client details and we'll reissue the licence. After the first transfer, further changes need an agency licence.",
+          "topic": "account",
+          "sortOrder": 3
+        }
+      },
+      {
+        "id": "faq-licence-keys",
+        "createdAt": "2025-07-08T09:00:00.000Z",
+        "modifiedAt": "2026-05-24T09:00:00.000Z",
+        "values": {
+          "question": "Where do I find my licence invitation?",
+          "answer": "Check your email for a GitHub invitation after payment clears. Order history shows items and status. If the invitation is missing, check spam, then send your order number through the Contact page.",
+          "topic": "account",
+          "sortOrder": 2
+        }
+      },
+      {
+        "id": "faq-sign-in",
+        "createdAt": "2025-07-01T09:00:00.000Z",
+        "modifiedAt": "2026-05-19T09:00:00.000Z",
+        "values": {
+          "question": "How do I sign in?",
+          "answer": "Use the email you purchased with at /sign-in. If you don't have a password yet — for example your licence was set up for you — request a reset link and set one on first sign-in.",
+          "topic": "account",
+          "sortOrder": 1
+        }
+      },
+      {
+        "id": "faq-support",
+        "createdAt": "2025-06-17T09:00:00.000Z",
+        "modifiedAt": "2026-05-09T09:00:00.000Z",
+        "values": {
+          "question": "Do you offer support if something breaks?",
+          "answer": "Yes — every licence includes email support for setup issues and bugs in the piece itself. Agency licences get priority response times; custom client work is available through the Setup Service.",
+          "topic": "products",
+          "sortOrder": 3
+        }
+      },
+      {
+        "id": "faq-whats-included",
+        "createdAt": "2025-06-10T09:00:00.000Z",
+        "modifiedAt": "2026-05-04T09:00:00.000Z",
+        "values": {
+          "question": "What does each product page actually include?",
+          "answer": "Every product page lists exactly what ships: source files, the relevant domain package(s), setup docs and, where relevant, a preview link. Apps and modules include their tests.",
+          "topic": "products",
+          "sortOrder": 2
+        }
+      },
+      {
+        "id": "faq-licence-difference",
+        "createdAt": "2025-06-03T09:00:00.000Z",
+        "modifiedAt": "2026-04-29T09:00:00.000Z",
+        "values": {
+          "question": "What's the difference between a single-site licence and an agency licence?",
+          "answer": "A single-site licence covers one client deployment. An agency licence covers unlimited client deployments under your agency, plus priority support — see /licenses for the full comparison.",
+          "topic": "products",
+          "sortOrder": 1
+        }
+      },
+      {
+        "id": "faq-broken-download",
+        "createdAt": "2025-05-27T09:00:00.000Z",
+        "modifiedAt": "2026-04-24T09:00:00.000Z",
+        "values": {
+          "question": "My download link doesn't work. What now?",
+          "answer": "Email us your order number and we'll resend it. If the piece itself has a bug, tell us what broke and we'll fix it or refund you, whichever you'd rather have.",
+          "topic": "returns",
+          "sortOrder": 3
+        }
+      },
+      {
+        "id": "faq-already-forked",
+        "createdAt": "2025-05-20T09:00:00.000Z",
+        "modifiedAt": "2026-04-19T09:00:00.000Z",
+        "values": {
+          "question": "What if I already forked the repo and started building?",
+          "answer": "See the refund policy on /refunds for what applies after repository access, including defects.",
+          "topic": "returns",
+          "sortOrder": 2
+        }
+      },
+      {
+        "id": "faq-refund-policy",
+        "createdAt": "2025-05-13T09:00:00.000Z",
+        "modifiedAt": "2026-04-14T09:00:00.000Z",
+        "values": {
+          "question": "Can I get a refund?",
+          "answer": "See the refund policy on /refunds for eligibility and exceptions. Send your order number through the Contact page if you have questions.",
+          "topic": "returns",
+          "sortOrder": 1
+        }
+      },
+      {
+        "id": "faq-confirm-purchase",
+        "createdAt": "2025-05-06T09:00:00.000Z",
+        "modifiedAt": "2026-04-09T09:00:00.000Z",
+        "values": {
+          "question": "How do I know my purchase went through?",
+          "answer": "Check the order status on your confirmation page. If payment is still pending, avoid ordering again. Use the Contact page if you need help and include your order number if you have one.",
+          "topic": "shipping",
+          "sortOrder": 4
+        }
+      },
+      {
+        "id": "faq-available-everywhere",
+        "createdAt": "2025-04-29T09:00:00.000Z",
+        "modifiedAt": "2026-04-04T09:00:00.000Z",
+        "values": {
+          "question": "Which billing countries do you accept?",
+          "answer": "Delivery is digital. We accept billing addresses in Australia, Botswana, Brazil, Canada, Eswatini, France, Germany, India, Ireland, Japan, Kenya, Lesotho, Mozambique, Namibia, the Netherlands, New Zealand, Portugal, Singapore, South Africa, Sweden, the United Kingdom, the United States and Zimbabwe. See the Contact page for support hours.",
+          "topic": "shipping",
+          "sortOrder": 3
+        }
+      },
+      {
+        "id": "faq-updates-included",
+        "createdAt": "2025-04-22T09:00:00.000Z",
+        "modifiedAt": "2026-03-30T09:00:00.000Z",
+        "values": {
+          "question": "Do purchases include future updates?",
+          "answer": "Single-Site, Agency and Unlimited licences include updates to the version you bought for 12 months from purchase. Keep using your sites afterwards. Renew only if you want new updates. Unlimited also includes a year of priority support.",
+          "topic": "shipping",
+          "sortOrder": 2
+        }
+      },
+      {
+        "id": "faq-instant-access",
+        "createdAt": "2025-04-15T09:00:00.000Z",
+        "modifiedAt": "2026-03-25T09:00:00.000Z",
+        "values": {
+          "question": "How do I get access after buying?",
+          "answer": "For licensed repositories, look for a GitHub invitation by email after payment clears. If it’s missing, check spam, then send your order number through the Contact page.",
+          "topic": "shipping",
+          "sortOrder": 1
+        }
+      },
+      {
+        "id": "faq-invoice",
+        "createdAt": "2025-04-08T09:00:00.000Z",
+        "modifiedAt": "2026-03-20T09:00:00.000Z",
+        "values": {
+          "question": "Can I get an invoice for my company?",
+          "answer": "To request an invoice, send your order number and company details through the Contact page.",
+          "topic": "orders",
+          "sortOrder": 4
+        }
+      },
+      {
+        "id": "faq-currency",
+        "createdAt": "2025-04-01T09:00:00.000Z",
+        "modifiedAt": "2026-03-15T09:00:00.000Z",
+        "values": {
+          "question": "Which currency will I pay in?",
+          "answer": "The shop prices orders in US dollars.",
+          "topic": "orders",
+          "sortOrder": 3
+        }
+      },
+      {
+        "id": "faq-change-order",
+        "createdAt": "2025-03-25T09:00:00.000Z",
+        "modifiedAt": "2026-03-10T09:00:00.000Z",
+        "values": {
+          "question": "Can I change or cancel an order after buying?",
+          "answer": "Send your order number and the change you need through the Contact page. See our refund policy on /refunds for cancellations.",
+          "topic": "orders",
+          "sortOrder": 2
+        }
+      },
+      {
+        "id": "faq-payment-methods",
+        "createdAt": "2025-03-18T09:00:00.000Z",
+        "modifiedAt": "2026-03-05T09:00:00.000Z",
+        "values": {
+          "question": "Which payment methods do you accept?",
+          "answer": "Checkout shows the payment methods available for your order before you pay.",
+          "topic": "orders",
+          "sortOrder": 1
+        }
+      },
+      {
+        "id": "faq-try-before-buying",
+        "createdAt": "2025-03-11T09:00:00.000Z",
+        "modifiedAt": "2026-02-28T09:00:00.000Z",
+        "values": {
+          "question": "Is there a way to try Three Acts before buying?",
+          "answer": "Yes — clone the public repository and run the lightweight path locally with zero configuration. A licence unlocks the private CMS, the API app and the domain packages for a real client build.",
+          "topic": "general",
+          "sortOrder": 4
+        }
+      },
+      {
+        "id": "faq-need-the-cms",
+        "createdAt": "2025-03-04T09:00:00.000Z",
+        "modifiedAt": "2026-02-23T09:00:00.000Z",
+        "values": {
+          "question": "Do I need the CMS to use the template?",
+          "answer": "No. The lightweight path runs apps/web alone with mock or file-backed content — no CMS, API, database or third-party provider required. Add the Editorial App and the API only when a client needs editable content or server-side behaviour.",
+          "topic": "general",
+          "sortOrder": 3
+        }
+      },
+      {
+        "id": "faq-who-is-it-for",
+        "createdAt": "2025-02-25T09:00:00.000Z",
+        "modifiedAt": "2026-02-18T09:00:00.000Z",
+        "values": {
+          "question": "Who is Three Acts for?",
+          "answer": "Agencies and freelancers who rebuild the same client-site plumbing on every project: a marketing site, a blog, a small shop, a contact form and a sign-in flow. Fork it once, then swap in each client's content and configuration.",
+          "topic": "general",
+          "sortOrder": 2
+        }
+      },
+      {
+        "id": "faq-what-is-three-acts",
+        "createdAt": "2025-02-18T09:00:00.000Z",
+        "modifiedAt": "2026-02-13T09:00:00.000Z",
+        "values": {
+          "question": "What is Three Acts?",
+          "answer": "Three Acts is a reusable foundation for client websites: a static Astro public site that can optionally add a private CMS, a Vercel API, persistent data, auth and payments — without changing how the public pages render.",
+          "topic": "general",
+          "sortOrder": 1
+        }
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "testimonial-10",
+        "createdAt": "2026-07-18T09:00:00.000Z",
+        "modifiedAt": "2026-07-25T09:00:00.000Z",
+        "values": {
+          "customerName": "Grace Oduya",
+          "quote": "Our client asked for a blog. The CMS delivered on day one.",
+          "customerTitle": "Studio director, Oduya Creative (Nairobi)",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-10/400/400\",\"fileName\":\"testimonial-10.jpg\",\"width\":400,\"height\":400,\"alt\":\"Grace Oduya\"}",
+          "rating": "5",
+          "product": "cms-app",
+          "featured": false,
+          "sortOrder": 100
+        }
+      },
+      {
+        "id": "testimonial-09",
+        "createdAt": "2026-07-03T09:00:00.000Z",
+        "modifiedAt": "2026-07-10T09:00:00.000Z",
+        "values": {
+          "customerName": "Ben Whitfield",
+          "quote": "Good documentation, honest pricing, no dark patterns in the checkout flow. Refreshing.",
+          "customerTitle": "Solo developer, Bristol",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-9/400/400\",\"fileName\":\"testimonial-9.jpg\",\"width\":400,\"height\":400,\"alt\":\"Ben Whitfield\"}",
+          "rating": "4",
+          "product": "",
+          "featured": false,
+          "sortOrder": 90
+        }
+      },
+      {
+        "id": "testimonial-08",
+        "createdAt": "2026-06-03T09:00:00.000Z",
+        "modifiedAt": "2026-06-10T09:00:00.000Z",
+        "values": {
+          "customerName": "Naledi Khumalo",
+          "quote": "We fork the API app for every client and never touch the auth or checkout routes again. It just works.",
+          "customerTitle": "Engineering lead, Mzansi Digital (Cape Town)",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-8/400/400\",\"fileName\":\"testimonial-8.jpg\",\"width\":400,\"height\":400,\"alt\":\"Naledi Khumalo\"}",
+          "rating": "4",
+          "product": "api-app",
+          "featured": true,
+          "sortOrder": 80
+        }
+      },
+      {
+        "id": "testimonial-07",
+        "createdAt": "2026-05-04T09:00:00.000Z",
+        "modifiedAt": "2026-05-11T09:00:00.000Z",
+        "values": {
+          "customerName": "Lucas Ferreira",
+          "quote": "The setup service saved our team a full sprint. They had Supabase and the Vercel deploy hook configured before our first standup.",
+          "customerTitle": "Founder, Ferreira Labs (São Paulo)",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-7/400/400\",\"fileName\":\"testimonial-7.jpg\",\"width\":400,\"height\":400,\"alt\":\"Lucas Ferreira\"}",
+          "rating": "5",
+          "product": "setup-service",
+          "featured": false,
+          "sortOrder": 70
+        }
+      },
+      {
+        "id": "testimonial-06",
+        "createdAt": "2026-03-25T09:00:00.000Z",
+        "modifiedAt": "2026-04-01T09:00:00.000Z",
+        "values": {
+          "customerName": "Aiko Tanaka",
+          "quote": "The wireframe theme is the best starting point for client presentations — unopinionated enough to reskin fast.",
+          "customerTitle": "Product designer, Loop Studio (Tokyo)",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-6/400/400\",\"fileName\":\"testimonial-6.jpg\",\"width\":400,\"height\":400,\"alt\":\"Aiko Tanaka\"}",
+          "rating": "4",
+          "product": "wireframe-theme",
+          "featured": false,
+          "sortOrder": 60
+        }
+      },
+      {
+        "id": "testimonial-05",
+        "createdAt": "2026-02-13T09:00:00.000Z",
+        "modifiedAt": "2026-02-20T09:00:00.000Z",
+        "values": {
+          "customerName": "Jonas Berg",
+          "quote": "Bought the agency license the week it launched. We've since recouped it many times over across client builds.",
+          "customerTitle": "CTO, Berg Interactive (Berlin)",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-5/400/400\",\"fileName\":\"testimonial-5.jpg\",\"width\":400,\"height\":400,\"alt\":\"Jonas Berg\"}",
+          "rating": "5",
+          "product": "agency-license",
+          "featured": false,
+          "sortOrder": 50
+        }
+      },
+      {
+        "id": "testimonial-04",
+        "createdAt": "2026-02-03T09:00:00.000Z",
+        "modifiedAt": "2026-02-10T09:00:00.000Z",
+        "values": {
+          "customerName": "Priya Raman",
+          "quote": "Worth the price just for the auth package. Session handling and password hashing done properly on day one.",
+          "customerTitle": "Freelance developer, Bangalore",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-4/400/400\",\"fileName\":\"testimonial-4.jpg\",\"width\":400,\"height\":400,\"alt\":\"Priya Raman\"}",
+          "rating": "5",
+          "product": "auth-package",
+          "featured": false,
+          "sortOrder": 40
+        }
+      },
+      {
+        "id": "testimonial-03",
+        "createdAt": "2025-12-25T09:00:00.000Z",
+        "modifiedAt": "2026-01-01T09:00:00.000Z",
+        "values": {
+          "customerName": "Tariq Osei",
+          "quote": "The domain packages are the real win — swap the payment provider, keep everything else. We've used the same ecommerce package on four client shops now.",
+          "customerTitle": "Agency owner, Osei Digital (London)",
+          "company": "Osei Digital",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-3/400/400\",\"fileName\":\"testimonial-3.jpg\",\"width\":400,\"height\":400,\"alt\":\"Tariq Osei\"}",
+          "rating": "5",
+          "product": "ecommerce-package",
+          "featured": true,
+          "sortOrder": 30
+        }
+      },
+      {
+        "id": "testimonial-02",
+        "createdAt": "2025-11-25T09:00:00.000Z",
+        "modifiedAt": "2025-12-02T09:00:00.000Z",
+        "values": {
+          "customerName": "Freya Lindqvist",
+          "quote": "The CMS app is the first admin panel I haven't wanted to rebuild. Editors picked it up in a day.",
+          "customerTitle": "Lead developer, Nordvik Studio (Stockholm)",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-2/400/400\",\"fileName\":\"testimonial-2.jpg\",\"width\":400,\"height\":400,\"alt\":\"Freya Lindqvist\"}",
+          "rating": "5",
+          "product": "cms-app",
+          "featured": true,
+          "sortOrder": 20
+        }
+      },
+      {
+        "id": "testimonial-01",
+        "createdAt": "2025-11-05T09:00:00.000Z",
+        "modifiedAt": "2025-11-12T09:00:00.000Z",
+        "values": {
+          "customerName": "Marcus Chen",
+          "quote": "We used to spin up every client site from scratch. Now we fork Three Acts and ship the storefront in the first week instead of the fourth.",
+          "customerTitle": "Founder, Chen & Co. (Seattle)",
+          "company": "",
+          "avatar": "{\"src\":\"https://picsum.photos/seed/testimonial-1/400/400\",\"fileName\":\"testimonial-1.jpg\",\"width\":400,\"height\":400,\"alt\":\"Marcus Chen\"}",
+          "rating": "5",
+          "product": "complete-template-bundle",
+          "featured": true,
+          "sortOrder": 10
+        }
+      }
+    ],
+    "products": [
+      {
+        "id": "product-cloudflare-r2-integration",
+        "createdAt": "2025-12-15T09:00:00.000Z",
+        "modifiedAt": "2026-08-30T09:00:00.000Z",
+        "values": {
+          "title": "Cloudflare R2 Blob Store Integration",
+          "slug": "cloudflare-r2-integration",
+          "sku": "TA-INT-R2",
+          "category": "integrations",
+          "price": 45,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A Blob Store implementation for Cloudflare R2 — S3-compatible object storage, billed with no egress fees.",
+          "description": "The Blob Store implementation for Cloudflare R2 — S3-compatible object storage for CMS asset uploads.\n\nRequires an R2 bucket and its access keys in `apps/api/.env`.\n\nWhat you get: a private GitHub repo invite scoped to the R2 adapter, the setup docs, and updates for the version line you're on. Current version: 1.0.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/cloudflare-r2-integration-1/1200/1200\",\"fileName\":\"cloudflare-r2-integration-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Cloudflare R2 Blob Store Integration\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "cloudflare,r2,blob-store",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-studio-theme",
+        "createdAt": "2025-09-16T09:00:00.000Z",
+        "modifiedAt": "2026-08-29T09:00:00.000Z",
+        "values": {
+          "title": "Studio Theme",
+          "slug": "studio-theme",
+          "sku": "TA-THM-STUDIO",
+          "category": "themes",
+          "price": 69,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A quiet, portfolio-leaning theme with generous whitespace and a monochrome-plus-one-accent palette.",
+          "description": "Designed for agencies showing off client work: large image grids, a monochrome base with a single configurable accent, and case-study-friendly long-form layouts.\n\nWhat you get: the theme's token/CSS files, a private GitHub repo invite, and updates for the version line you're on. Current version: 2.1.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/studio-theme-1/1200/1200\",\"fileName\":\"studio-theme-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Studio Theme\"},{\"src\":\"https://picsum.photos/seed/studio-theme-2/1200/1200\",\"fileName\":\"studio-theme-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Studio Theme — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "theme,studio,portfolio",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-single-site-license",
+        "createdAt": "2025-04-19T09:00:00.000Z",
+        "modifiedAt": "2026-08-27T09:00:00.000Z",
+        "values": {
+          "title": "Single-Site License",
+          "slug": "single-site-license",
+          "sku": "TA-LIC-SINGLE",
+          "category": "licenses",
+          "price": 249,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "One production site. Includes updates for 12 months from purchase.",
+          "description": "Use the template on one production site, yours or a client’s, with no recurring fee.\n\nUpdates to the version you bought are included for 12 months from purchase. Keep using your sites afterwards and renew only if you want new updates.\n\nCheck your email for a GitHub invitation after payment clears. For missing access, send your order number through the Contact page.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/single-site-license-1/1200/1200\",\"fileName\":\"single-site-license-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Single-Site License\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "license,single-site",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-agency-license",
+        "createdAt": "2025-04-19T09:00:00.000Z",
+        "modifiedAt": "2026-08-27T09:00:00.000Z",
+        "values": {
+          "title": "Agency License",
+          "slug": "agency-license",
+          "sku": "TA-LIC-AGENCY",
+          "category": "licenses",
+          "price": 799,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Unlimited client sites for one agency. Includes updates for 12 months from purchase.",
+          "description": "Use the template on unlimited client sites for one agency, with no per-site fee.\n\nUpdates to the version you bought are included for 12 months from purchase. Keep using your sites afterwards and renew only if you want new updates.\n\nCheck your email for a GitHub invitation after payment clears. For missing access, send your order number through the Contact page.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/agency-license-1/1200/1200\",\"fileName\":\"agency-license-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Agency License\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "license,agency",
+          "featured": true
+        }
+      },
+      {
+        "id": "product-agency-bundle",
+        "createdAt": "2025-09-16T09:00:00.000Z",
+        "modifiedAt": "2026-08-25T09:00:00.000Z",
+        "values": {
+          "title": "Agency Bundle",
+          "slug": "agency-bundle",
+          "sku": "TA-BUN-AGENCY",
+          "category": "bundles",
+          "price": 1499,
+          "compareAtPrice": 1799,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Everything in the Complete Template Bundle, plus the Agency License and the Setup Service — the whole stack, ready for client work.",
+          "description": "Every piece in the Complete Template Bundle, upgraded to an Agency License, plus a Setup Service session to get the first client project off the ground fast.\n\nWhat you get: repo access to every piece listed above, plus the included license and a calendar invite for the setup session.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/agency-bundle-1/1200/1200\",\"fileName\":\"agency-bundle-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Agency Bundle\"},{\"src\":\"https://picsum.photos/seed/agency-bundle-2/1200/1200\",\"fileName\":\"agency-bundle-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Agency Bundle — screen 2\"},{\"src\":\"https://picsum.photos/seed/agency-bundle-3/1200/1200\",\"fileName\":\"agency-bundle-3.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Agency Bundle — screen 3\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "bundle,agency",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-setup-service",
+        "createdAt": "2025-05-09T09:00:00.000Z",
+        "modifiedAt": "2026-08-24T09:00:00.000Z",
+        "values": {
+          "title": "Setup Service",
+          "slug": "setup-service",
+          "sku": "TA-SVC-SETUP",
+          "category": "services",
+          "price": 1200,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 4,
+          "availability": "low_stock",
+          "shortDescription": "A 1:1 kickoff session: Supabase/Vercel/CMS configuration and your first deploy, done alongside you. Limited onboarding slots each month.",
+          "description": "Two hours live with the team plus follow-up async support: Data Store and Blob Store provider setup, CMS backend configuration, environment variables reviewed together, and your first production deploy watched end to end.\n\nDelivered as scheduled time with the team, not a download — you'll get a calendar invite after checkout. We only take a handful of setup sessions a month, so this occasionally sells out.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/setup-service-1/1200/1200\",\"fileName\":\"setup-service-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Setup Service\"}]",
+          "productVideo": "",
+          "specSheet": "{\"src\":\"https://cdn.threeacts.dev/docs/setup-service-agreement.pdf\",\"fileName\":\"setup-service-agreement.pdf\",\"size\":284010,\"contentType\":\"application/pdf\"}",
+          "weightGrams": 0,
+          "tags": "service,setup,onboarding",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-ecommerce-package",
+        "createdAt": "2025-05-29T09:00:00.000Z",
+        "modifiedAt": "2026-08-22T09:00:00.000Z",
+        "values": {
+          "title": "Ecommerce Package",
+          "slug": "ecommerce-package",
+          "sku": "TA-PKG-ECOMMERCE",
+          "category": "packages",
+          "price": 79,
+          "compareAtPrice": 99,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Product/order/customer models, VAT/shipping/discount pricing, a storage-agnostic cart store, and the shop API contract.",
+          "description": "`@three-acts/ecommerce`: the models and pure pricing functions behind the storefront (this catalogue included). `shopConfig` is the one file a fork edits to retarget currency, tax, shipping and order numbering — nothing else hardcodes those values.\n\nThe cart store is storage-agnostic (persists to `localStorage` in the browser) so it survives navigation between static pages.\n\nWhat you get: a private GitHub repo invite scoped to `packages/ecommerce`, the docs, and updates for the version line you're on. Current version: 2.5.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/ecommerce-package-1/1200/1200\",\"fileName\":\"ecommerce-package-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Ecommerce Package\"},{\"src\":\"https://picsum.photos/seed/ecommerce-package-2/1200/1200\",\"fileName\":\"ecommerce-package-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Ecommerce Package — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "ecommerce,pricing,cart,typescript",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-training-workshop-service",
+        "createdAt": "2026-04-04T09:00:00.000Z",
+        "modifiedAt": "2026-08-22T09:00:00.000Z",
+        "values": {
+          "title": "Training Workshop",
+          "slug": "training-workshop-service",
+          "sku": "TA-SVC-TRAINING",
+          "category": "services",
+          "price": 650,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 0,
+          "availability": "out_of_stock",
+          "shortDescription": "A half-day live workshop for a client's dev team on the template's architecture and conventions. Sold out for the current cohort.",
+          "description": "A live, half-day session walking a team through the domain-package architecture, the CMS collection model, and the conventions that keep a fork upgrade-friendly — recorded for anyone who can't make it live.\n\nDelivered as scheduled time with the team, not a download. This cohort is sold out; the next date will be announced on the changelog.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/training-workshop-service-1/1200/1200\",\"fileName\":\"training-workshop-service-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Training Workshop\"}]",
+          "productVideo": "{\"src\":\"https://cdn.threeacts.dev/videos/training-workshop-trailer.mp4\",\"fileName\":\"training-workshop-trailer.mp4\",\"size\":9004112,\"contentType\":\"video/mp4\"}",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "service,training,workshop",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-cms-schema-package",
+        "createdAt": "2025-06-13T09:00:00.000Z",
+        "modifiedAt": "2026-08-20T09:00:00.000Z",
+        "values": {
+          "title": "CMS Schema Package",
+          "slug": "cms-schema-package",
+          "sku": "TA-PKG-SCHEMA",
+          "category": "packages",
+          "price": 69,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "The provider-neutral collection registry, field types, typed errors, REST wire contract and column-mapping helpers behind the CMS.",
+          "description": "`@three-acts/cms-schema`: the single source of truth for every table the CMS, API and schema tooling know about. Add, remove or retype a collection here and the database schema/migrations, the editor UI and the REST bridge all follow.\n\nIncludes the schema-diff tooling that turns a registry change into reviewable `CREATE TABLE`/`ALTER TABLE` SQL against a committed snapshot.\n\nWhat you get: a private GitHub repo invite scoped to `packages/cms-schema`, the docs, and updates for the version line you're on. Current version: 3.0.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/cms-schema-package-1/1200/1200\",\"fileName\":\"cms-schema-package-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"CMS Schema Package\"},{\"src\":\"https://picsum.photos/seed/cms-schema-package-2/1200/1200\",\"fileName\":\"cms-schema-package-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"CMS Schema Package — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "cms,schema,typescript",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-complete-template-bundle",
+        "createdAt": "2025-04-19T09:00:00.000Z",
+        "modifiedAt": "2026-08-20T09:00:00.000Z",
+        "values": {
+          "title": "Complete Template Bundle",
+          "slug": "complete-template-bundle",
+          "sku": "TA-BUN-COMPLETE",
+          "category": "bundles",
+          "price": 499,
+          "compareAtPrice": 699,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Every app, every package, every module, the Wireframe theme and a single-site license — the whole template, one price.",
+          "description": "All three apps, all six packages, every module, the Wireframe theme, and a Single-Site License bundled together at a lower combined price than buying each piece separately. The starting point most solo developers and small studios actually buy.\n\nWhat you get: repo access to every piece listed above, plus the included license, delivered as separate GitHub repo invites.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/complete-template-bundle-1/1200/1200\",\"fileName\":\"complete-template-bundle-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Complete Template Bundle\"},{\"src\":\"https://picsum.photos/seed/complete-template-bundle-2/1200/1200\",\"fileName\":\"complete-template-bundle-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Complete Template Bundle — screen 2\"},{\"src\":\"https://picsum.photos/seed/complete-template-bundle-3/1200/1200\",\"fileName\":\"complete-template-bundle-3.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Complete Template Bundle — screen 3\"},{\"src\":\"https://picsum.photos/seed/complete-template-bundle-4/1200/1200\",\"fileName\":\"complete-template-bundle-4.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Complete Template Bundle — screen 4\"}]",
+          "productVideo": "{\"src\":\"https://cdn.threeacts.dev/videos/complete-template-bundle-overview.mp4\",\"fileName\":\"complete-template-bundle-overview.mp4\",\"size\":24501990,\"contentType\":\"video/mp4\"}",
+          "specSheet": "{\"src\":\"https://cdn.threeacts.dev/docs/complete-template-bundle-contents.pdf\",\"fileName\":\"complete-template-bundle-contents.pdf\",\"size\":198552,\"contentType\":\"application/pdf\"}",
+          "weightGrams": 0,
+          "tags": "bundle,complete,starter-kit",
+          "featured": true
+        }
+      },
+      {
+        "id": "product-web-app",
+        "createdAt": "2025-05-09T09:00:00.000Z",
+        "modifiedAt": "2026-08-17T09:00:00.000Z",
+        "values": {
+          "title": "Web App (Astro Static Site)",
+          "slug": "web-app",
+          "sku": "TA-APP-WEB",
+          "category": "apps",
+          "price": 149,
+          "compareAtPrice": 189,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "The public Astro site: static-first pages, React islands only where interaction is required, and the storefront/blog/account routes wired to the API.",
+          "description": "The core of the template — an Astro app that prerenders to zero-JS static HTML by default, with React islands hydrated individually where a page genuinely needs interactivity. Ships the full public route set: home, shop, blog, FAQ, contact, account, cart and checkout.\n\nRequires Node 20+ and the rest of the monorepo's workspace tooling (npm workspaces, TypeScript 5). Runs standalone against mock content with zero configuration, or against the API app's public content route for a live build.\n\nWhat you get: a private GitHub repo invite scoped to `apps/web`, the docs, and updates for the version line you're on. Current version: 4.2.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/web-app-1/1200/1200\",\"fileName\":\"web-app-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Web App (Astro Static Site)\"},{\"src\":\"https://picsum.photos/seed/web-app-2/1200/1200\",\"fileName\":\"web-app-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Web App (Astro Static Site) — screen 2\"},{\"src\":\"https://picsum.photos/seed/web-app-3/1200/1200\",\"fileName\":\"web-app-3.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Web App (Astro Static Site) — screen 3\"}]",
+          "productVideo": "{\"src\":\"https://cdn.threeacts.dev/videos/web-app-overview.mp4\",\"fileName\":\"web-app-overview.mp4\",\"size\":21204880,\"contentType\":\"video/mp4\"}",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "astro,islands,seo,static",
+          "featured": true
+        }
+      },
+      {
+        "id": "product-vercel-deploy-integration",
+        "createdAt": "2025-05-29T09:00:00.000Z",
+        "modifiedAt": "2026-08-17T09:00:00.000Z",
+        "values": {
+          "title": "Vercel Deploy Integration",
+          "slug": "vercel-deploy-integration",
+          "sku": "TA-INT-VERCEL",
+          "category": "integrations",
+          "price": 39,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "The deploy-hook and status-polling wiring behind the CMS's Publish button.",
+          "description": "Implements `POST /api/deploy` and `GET /api/deploy-status`: triggers a Vercel Deploy Hook and normalizes deployment state so the CMS can show queued → building → deployed progress.\n\nRequires `VERCEL_DEPLOY_HOOK_URL`, `VERCEL_TOKEN` and `VERCEL_PROJECT_ID` in `apps/api/.env`.\n\nWhat you get: a private GitHub repo invite scoped to the deploy routes, the setup docs, and updates for the version line you're on. Current version: 1.3.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/vercel-deploy-integration-1/1200/1200\",\"fileName\":\"vercel-deploy-integration-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Vercel Deploy Integration\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "vercel,deploy",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-api-app",
+        "createdAt": "2025-05-19T09:00:00.000Z",
+        "modifiedAt": "2026-08-14T09:00:00.000Z",
+        "values": {
+          "title": "API App (Vercel Functions)",
+          "slug": "api-app",
+          "sku": "TA-APP-API",
+          "category": "apps",
+          "price": 129,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Vercel serverless functions and a matching local dev server: auth, shop, forms, CMS routes and the public content route.",
+          "description": "The privileged bridge every browser write and every auth call goes through. Sign-up/sign-in/session/account, the shop (products, reviews, discounts, checkout, orders), form submissions, redirects, uploads and Vercel publish orchestration — all in one deployable app.\n\nShips with a File Data Store and an in-process Memory store for zero-config local development; Supabase is an included persistent Data Store/Blob Store implementation.\n\nWhat you get: a private GitHub repo invite scoped to `apps/api`, the route reference, and updates for the version line you're on. Current version: 3.9.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/api-app-1/1200/1200\",\"fileName\":\"api-app-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"API App (Vercel Functions)\"},{\"src\":\"https://picsum.photos/seed/api-app-2/1200/1200\",\"fileName\":\"api-app-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"API App (Vercel Functions) — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "{\"src\":\"https://cdn.threeacts.dev/docs/api-app-route-reference.pdf\",\"fileName\":\"api-app-route-reference.pdf\",\"size\":512004,\"contentType\":\"application/pdf\"}",
+          "weightGrams": 0,
+          "tags": "api,vercel,auth,checkout",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-cms-app",
+        "createdAt": "2025-05-19T09:00:00.000Z",
+        "modifiedAt": "2026-08-12T09:00:00.000Z",
+        "values": {
+          "title": "CMS App (Editorial Workspace)",
+          "slug": "cms-app",
+          "sku": "TA-APP-CMS",
+          "category": "apps",
+          "price": 129,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A private, desktop-first React/Vite editorial workspace with a pluggable backend, publish workflow and Webflow-style record editing.",
+          "description": "The editorial workspace editors actually use: a compact, desktop-first collection browser and split-pane record editor, built on the shared collection registry so every field matches what the API validates.\n\nBacked by a pluggable `CmsBackend` — `mock` runs entirely in the browser with no server, `rest` talks to the API app's REST bridge. Publish flips queued records live and triggers a Vercel deploy.\n\nWhat you get: a private GitHub repo invite scoped to `apps/cms`, the docs, and updates for the version line you're on. Current version: 3.6.1.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/cms-app-1/1200/1200\",\"fileName\":\"cms-app-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"CMS App (Editorial Workspace)\"},{\"src\":\"https://picsum.photos/seed/cms-app-2/1200/1200\",\"fileName\":\"cms-app-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"CMS App (Editorial Workspace) — screen 2\"},{\"src\":\"https://picsum.photos/seed/cms-app-3/1200/1200\",\"fileName\":\"cms-app-3.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"CMS App (Editorial Workspace) — screen 3\"}]",
+          "productVideo": "{\"src\":\"https://cdn.threeacts.dev/videos/cms-app-walkthrough.mp4\",\"fileName\":\"cms-app-walkthrough.mp4\",\"size\":18804112,\"contentType\":\"video/mp4\"}",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "cms,react,vite,editorial",
+          "featured": true
+        }
+      },
+      {
+        "id": "product-supabase-data-store",
+        "createdAt": "2025-05-19T09:00:00.000Z",
+        "modifiedAt": "2026-08-12T09:00:00.000Z",
+        "values": {
+          "title": "Supabase Integration",
+          "slug": "supabase-data-store",
+          "sku": "TA-INT-SUPABASE",
+          "category": "integrations",
+          "price": 49,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A Data Store and Blob Store implementation on Supabase Postgres and Storage — the most-used persistent backend.",
+          "description": "Implements the Data Store and Blob Store interfaces against a Supabase project: Postgres for CMS records, Storage for asset uploads. The default recommendation for a project that needs real persistence without running its own database.\n\nRequires a Supabase project, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `apps/api/.env`.\n\nWhat you get: a private GitHub repo invite scoped to the Supabase adapter, the setup docs, and updates for the version line you're on. Current version: 2.4.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/supabase-data-store-1/1200/1200\",\"fileName\":\"supabase-data-store-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Supabase Integration\"},{\"src\":\"https://picsum.photos/seed/supabase-data-store-2/1200/1200\",\"fileName\":\"supabase-data-store-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Supabase Integration — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "supabase,data-store,blob-store",
+          "featured": true
+        }
+      },
+      {
+        "id": "product-migration-service",
+        "createdAt": "2025-11-05T09:00:00.000Z",
+        "modifiedAt": "2026-08-12T09:00:00.000Z",
+        "values": {
+          "title": "Migration Service",
+          "slug": "migration-service",
+          "sku": "TA-SVC-MIGRATION",
+          "category": "services",
+          "price": 900,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 2,
+          "availability": "low_stock",
+          "shortDescription": "We migrate an existing site's content and catalogue into the template's CMS schema for you. A handful of slots per quarter.",
+          "description": "For a team moving off a legacy CMS or a hand-rolled site: we map your existing content model onto the Collection Registry, write the import scripts, and hand back a working CMS with your real data in it.\n\nDelivered as scheduled project work, not a download — timeline confirmed after a short discovery call.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/migration-service-1/1200/1200\",\"fileName\":\"migration-service-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Migration Service\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "service,migration",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-storefront-module",
+        "createdAt": "2025-06-18T09:00:00.000Z",
+        "modifiedAt": "2026-08-07T09:00:00.000Z",
+        "values": {
+          "title": "Storefront Module",
+          "slug": "storefront-module",
+          "sku": "TA-MOD-STOREFRONT",
+          "category": "modules",
+          "price": 79,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Shop, cart, checkout and account UI, pre-wired to the Ecommerce Package and the API app's shop routes.",
+          "description": "The page-level UI layer over `ecommerce-package`: product grid and detail pages, cart and checkout client routes, order history, and the add-to-cart/review-form islands.\n\nRequires `ecommerce-package` and `api-app` (or an equivalent shop backend implementing the same contract).\n\nWhat you get: a private GitHub repo invite scoped to the storefront views/components, the docs, and updates for the version line you're on. Current version: 2.2.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/storefront-module-1/1200/1200\",\"fileName\":\"storefront-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Storefront Module\"},{\"src\":\"https://picsum.photos/seed/storefront-module-2/1200/1200\",\"fileName\":\"storefront-module-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Storefront Module — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "storefront,cart,checkout,react",
+          "featured": true
+        }
+      },
+      {
+        "id": "product-stripe-payments-integration",
+        "createdAt": "2025-11-05T09:00:00.000Z",
+        "modifiedAt": "2026-08-07T09:00:00.000Z",
+        "values": {
+          "title": "Stripe Payments Integration",
+          "slug": "stripe-payments-integration",
+          "sku": "TA-INT-STRIPE",
+          "category": "integrations",
+          "price": 79,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "An example of a hosted payment integration using Stripe.",
+          "description": "The API includes a Stripe adapter for `HostedPaymentProvider` sessions. The site selects and configures its adapter separately. Checkout shows the methods available for each order.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/stripe-payments-integration-1/1200/1200\",\"fileName\":\"stripe-payments-integration-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Stripe Payments Integration\"},{\"src\":\"https://picsum.photos/seed/stripe-payments-integration-2/1200/1200\",\"fileName\":\"stripe-payments-integration-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Stripe Payments Integration — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "stripe,payments",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-wireframe-theme",
+        "createdAt": "2025-04-09T09:00:00.000Z",
+        "modifiedAt": "2026-08-02T09:00:00.000Z",
+        "values": {
+          "title": "Wireframe Theme",
+          "slug": "wireframe-theme",
+          "sku": "TA-THM-WIREFRAME",
+          "category": "themes",
+          "price": 59,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "The default, deliberately unopinionated skin — paper-and-ink, minimal decoration, and the easiest theme to restyle from.",
+          "description": "The theme every fork starts from: neutral type, restrained color, no baked-in personality to fight. Every token lives in `theme.css`, so restyling never means touching component markup.\n\nWhat you get: the theme's token/CSS files, a private GitHub repo invite, and updates for the version line you're on. Current version: 3.0.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/wireframe-theme-1/1200/1200\",\"fileName\":\"wireframe-theme-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Wireframe Theme\"},{\"src\":\"https://picsum.photos/seed/wireframe-theme-2/1200/1200\",\"fileName\":\"wireframe-theme-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Wireframe Theme — screen 2\"},{\"src\":\"https://picsum.photos/seed/wireframe-theme-3/1200/1200\",\"fileName\":\"wireframe-theme-3.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Wireframe Theme — screen 3\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "theme,wireframe,minimal",
+          "featured": true
+        }
+      },
+      {
+        "id": "product-neon-data-store",
+        "createdAt": "2026-02-13T09:00:00.000Z",
+        "modifiedAt": "2026-08-02T09:00:00.000Z",
+        "values": {
+          "title": "Neon Postgres Integration",
+          "slug": "neon-data-store",
+          "sku": "TA-INT-NEON",
+          "category": "integrations",
+          "price": 49,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A Data Store implementation on Neon's serverless Postgres — branch-per-preview friendly.",
+          "description": "Implements the Data Store interface against Neon: serverless Postgres with instant branching, useful for a project that wants a database branch per pull-request preview.\n\nRequires a Neon project and its connection string in `apps/api/.env`.\n\nWhat you get: a private GitHub repo invite scoped to the Neon adapter, the setup docs, and updates for the version line you're on. Current version: 1.2.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/neon-data-store-1/1200/1200\",\"fileName\":\"neon-data-store-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Neon Postgres Integration\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "neon,postgres,data-store",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-support-retainer-service",
+        "createdAt": "2025-12-15T09:00:00.000Z",
+        "modifiedAt": "2026-08-02T09:00:00.000Z",
+        "values": {
+          "title": "Support Retainer (Quarterly)",
+          "slug": "support-retainer-service",
+          "sku": "TA-SVC-RETAINER",
+          "category": "services",
+          "price": 349,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A quarter of priority support hours with the team — bug triage, upgrade help, and architecture questions answered fast.",
+          "description": "Priority access to the team for a quarter: faster response times on support questions, help with major-version upgrades, and a standing monthly office-hours call.\n\nDelivered as an ongoing arrangement, not a download — renews automatically unless cancelled before the quarter ends.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/support-retainer-service-1/1200/1200\",\"fileName\":\"support-retainer-service-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Support Retainer (Quarterly)\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "service,support,retainer",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-account-module",
+        "createdAt": "2025-07-03T09:00:00.000Z",
+        "modifiedAt": "2026-07-28T09:00:00.000Z",
+        "values": {
+          "title": "Account Module",
+          "slug": "account-module",
+          "sku": "TA-MOD-ACCOUNT",
+          "category": "modules",
+          "price": 49,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Sign-in, sign-up, profile edit and order-history UI for the client-rendered account routes.",
+          "description": "The client routes that need live data at runtime: `/sign-in`, `/sign-up`, `/account`, each server-rendering a static SEO shell before hydrating and calling the API.\n\nRequires `auth-package` and, for order history, `ecommerce-package`.\n\nWhat you get: a private GitHub repo invite scoped to the account views/components, the docs, and updates for the version line you're on. Current version: 1.9.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/account-module-1/1200/1200\",\"fileName\":\"account-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Account Module\"},{\"src\":\"https://picsum.photos/seed/account-module-2/1200/1200\",\"fileName\":\"account-module-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Account Module — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "account,auth,orders",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-starter-bundle",
+        "createdAt": "2025-07-28T09:00:00.000Z",
+        "modifiedAt": "2026-07-28T09:00:00.000Z",
+        "values": {
+          "title": "Starter Bundle",
+          "slug": "starter-bundle",
+          "sku": "TA-BUN-STARTER",
+          "category": "bundles",
+          "price": 199,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "The web app, the Wireframe theme, the Content Package and a single-site license — the smallest complete stack for a lightweight site.",
+          "description": "For a project that only needs the lightweight path: the web app, the Wireframe theme, the Content Package, and a Single-Site License. No CMS, no API, no shop — add those later if the project grows into them.\n\nWhat you get: repo access to every piece listed above, plus the included license, delivered as separate GitHub repo invites.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/starter-bundle-1/1200/1200\",\"fileName\":\"starter-bundle-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Starter Bundle\"},{\"src\":\"https://picsum.photos/seed/starter-bundle-2/1200/1200\",\"fileName\":\"starter-bundle-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Starter Bundle — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "bundle,starter",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-content-package",
+        "createdAt": "2025-05-29T09:00:00.000Z",
+        "modifiedAt": "2026-07-23T09:00:00.000Z",
+        "values": {
+          "title": "Content Package",
+          "slug": "content-package",
+          "sku": "TA-PKG-CONTENT",
+          "category": "packages",
+          "price": 59,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Typed read models and a fetch client for editorial collections, with a seed-backed fetch implementation for zero-config builds.",
+          "description": "`@three-acts/content`: typed models and a fetch client for articles, authors, categories, FAQs, testimonials and site/page settings, consumed through the API's public content route.\n\nShips a `createSeedContentFetch` implementation so a build runs the same client code against the shared seed with no server at all — useful for a lightweight fork with no CMS.\n\nWhat you get: a private GitHub repo invite scoped to `packages/content`, the docs, and updates for the version line you're on. Current version: 2.3.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/content-package-1/1200/1200\",\"fileName\":\"content-package-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Content Package\"},{\"src\":\"https://picsum.photos/seed/content-package-2/1200/1200\",\"fileName\":\"content-package-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Content Package — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "content,typescript,fetch-client",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-docs-module",
+        "createdAt": "2025-11-15T09:00:00.000Z",
+        "modifiedAt": "2026-07-23T09:00:00.000Z",
+        "values": {
+          "title": "Docs Module",
+          "slug": "docs-module",
+          "sku": "TA-MOD-DOCS",
+          "category": "modules",
+          "price": 49,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Versioned documentation pages with sidebar navigation, reading straight from Markdown in the repo.",
+          "description": "Renders `/docs` from Markdown files in the repo rather than the CMS, so documentation can live alongside the code it documents and ship through the same pull request.\n\nWhat you get: a private GitHub repo invite scoped to the docs module, the docs (yes, for the docs module), and updates for the version line you're on. Current version: 1.7.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/docs-module-1/1200/1200\",\"fileName\":\"docs-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Docs Module\"},{\"src\":\"https://picsum.photos/seed/docs-module-2/1200/1200\",\"fileName\":\"docs-module-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Docs Module — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "docs,versioned",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-postgres-integration",
+        "createdAt": "2026-07-03T09:00:00.000Z",
+        "modifiedAt": "2026-07-23T09:00:00.000Z",
+        "values": {
+          "title": "Plain Postgres Integration",
+          "slug": "postgres-integration",
+          "sku": "TA-INT-POSTGRES",
+          "category": "integrations",
+          "price": 39,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 0,
+          "availability": "preorder",
+          "shortDescription": "A packaged Data Store adapter for any plain Postgres instance. The interface is documented today; the packaged adapter is still being finalized.",
+          "description": "The Data Store interface already supports plain Postgres (via `pg` or Drizzle) by implementing it yourself, documented in the schema README. This product packages that implementation as a drop-in adapter instead of a from-scratch build.\n\nPre-order to get it the day it ships, at the pre-order price.\n\nWhat you get on release: a private GitHub repo invite scoped to the Postgres adapter and the setup docs.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/postgres-integration-1/1200/1200\",\"fileName\":\"postgres-integration-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Plain Postgres Integration\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "postgres,data-store,upcoming",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-journal-module",
+        "createdAt": "2025-06-23T09:00:00.000Z",
+        "modifiedAt": "2026-07-18T09:00:00.000Z",
+        "values": {
+          "title": "Journal Module",
+          "slug": "journal-module",
+          "sku": "TA-MOD-JOURNAL",
+          "category": "modules",
+          "price": 49,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Blog listing, detail, category and author pages, wired to the Content Package's typed read models.",
+          "description": "Everything the public site needs to run an editorial blog: `/blog`, `/blog/[slug]`, `/blog/category/[slug]`, `/authors/[slug]`, with byline, reading time, related-article and featured-article logic already built.\n\nRequires `content-package`.\n\nWhat you get: a private GitHub repo invite scoped to the journal views/components, the docs, and updates for the version line you're on. Current version: 2.0.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/journal-module-1/1200/1200\",\"fileName\":\"journal-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Journal Module\"},{\"src\":\"https://picsum.photos/seed/journal-module-2/1200/1200\",\"fileName\":\"journal-module-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Journal Module — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "blog,journal,react",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-resend-email-integration",
+        "createdAt": "2026-01-04T09:00:00.000Z",
+        "modifiedAt": "2026-07-18T09:00:00.000Z",
+        "values": {
+          "title": "Resend Email Integration",
+          "slug": "resend-email-integration",
+          "sku": "TA-INT-RESEND",
+          "category": "integrations",
+          "price": 39,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A transactional-email provider implementation for order confirmations, password resets and form notifications.",
+          "description": "Wires Resend into every place the API app sends transactional email: order confirmations, password reset links, and staff notifications for new form submissions.\n\nRequires a Resend account and its API key in `apps/api/.env`.\n\nWhat you get: a private GitHub repo invite scoped to the Resend adapter, the setup docs, and updates for the version line you're on. Current version: 1.0.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/resend-email-integration-1/1200/1200\",\"fileName\":\"resend-email-integration-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Resend Email Integration\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "resend,email",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-auth-package",
+        "createdAt": "2025-06-03T09:00:00.000Z",
+        "modifiedAt": "2026-07-13T09:00:00.000Z",
+        "values": {
+          "title": "Auth Package",
+          "slug": "auth-package",
+          "sku": "TA-PKG-AUTH",
+          "category": "packages",
+          "price": 59,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Session and user models, a storage-agnostic session store, a sign-up/sign-in client, and server-only token signing and password hashing.",
+          "description": "`@three-acts/auth`: everything the API and CMS share for authentication — session/user models on the client side, and (via `./server`) signed session tokens and password hashing on the server side.\n\nScopes a session to either the Storefront or the Editorial Workspace, never both, and never puts a password hash anywhere a `customers` CMS record could expose it.\n\nWhat you get: a private GitHub repo invite scoped to `packages/auth`, the docs, and updates for the version line you're on. Current version: 2.1.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/auth-package-1/1200/1200\",\"fileName\":\"auth-package-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Auth Package\"},{\"src\":\"https://picsum.photos/seed/auth-package-2/1200/1200\",\"fileName\":\"auth-package-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Auth Package — screen 2\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "auth,sessions,typescript",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-commerce-theme",
+        "createdAt": "2025-10-16T09:00:00.000Z",
+        "modifiedAt": "2026-07-13T09:00:00.000Z",
+        "values": {
+          "title": "Commerce Theme",
+          "slug": "commerce-theme",
+          "sku": "TA-THM-COMMERCE",
+          "category": "themes",
+          "price": 89,
+          "compareAtPrice": 109,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A shop-forward theme tuned for product grids, compare-at pricing and a fast, sticky checkout flow.",
+          "description": "Optimized for the Storefront Module: denser product grids, prominent price/compare-at treatment, and a checkout layout that keeps the order summary visible on scroll.\n\nWhat you get: the theme's token/CSS files, a private GitHub repo invite, and updates for the version line you're on. Current version: 1.6.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/commerce-theme-1/1200/1200\",\"fileName\":\"commerce-theme-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Commerce Theme\"},{\"src\":\"https://picsum.photos/seed/commerce-theme-2/1200/1200\",\"fileName\":\"commerce-theme-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Commerce Theme — screen 2\"},{\"src\":\"https://picsum.photos/seed/commerce-theme-3/1200/1200\",\"fileName\":\"commerce-theme-3.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Commerce Theme — screen 3\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "theme,commerce,shop",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-forms-module",
+        "createdAt": "2025-06-28T09:00:00.000Z",
+        "modifiedAt": "2026-07-08T09:00:00.000Z",
+        "values": {
+          "title": "Forms Module",
+          "slug": "forms-module",
+          "sku": "TA-MOD-FORMS",
+          "category": "modules",
+          "price": 39,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Contact, newsletter and inquiry form islands, pre-wired to the Forms Package and its submission endpoint.",
+          "description": "Drop-in Astro islands for every public form type, with client-side validation mirroring the Forms Package's server-side rules and a honeypot field baked in.\n\nRequires `forms-package`.\n\nWhat you get: a private GitHub repo invite scoped to the form islands, the docs, and updates for the version line you're on. Current version: 1.6.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/forms-module-1/1200/1200\",\"fileName\":\"forms-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Forms Module\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "forms,contact,newsletter",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-forms-package",
+        "createdAt": "2025-06-08T09:00:00.000Z",
+        "modifiedAt": "2026-07-03T09:00:00.000Z",
+        "values": {
+          "title": "Forms Package",
+          "slug": "forms-package",
+          "sku": "TA-PKG-FORMS",
+          "category": "packages",
+          "price": 39,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "The contact/newsletter/inquiry form contract, validation, lead scoring, and a submission hook.",
+          "description": "`@three-acts/forms`: a small, focused package covering the three public form types — contact, newsletter, inquiry — with shared validation and a lead-scoring function the API applies before writing a `form-submissions` record.\n\nWhat you get: a private GitHub repo invite scoped to `packages/forms`, the docs, and updates for the version line you're on. Current version: 1.8.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/forms-package-1/1200/1200\",\"fileName\":\"forms-package-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Forms Package\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "forms,validation,typescript",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-editorial-theme",
+        "createdAt": "2025-08-17T09:00:00.000Z",
+        "modifiedAt": "2026-07-03T09:00:00.000Z",
+        "values": {
+          "title": "Editorial Theme",
+          "slug": "editorial-theme",
+          "sku": "TA-THM-EDITORIAL",
+          "category": "themes",
+          "price": 79,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A type-led, magazine-style theme for content-heavy sites — generous line length, pull quotes, a serif display face.",
+          "description": "Built for sites where the Journal Module carries the homepage: a serif display face, wide measure, and article-card treatments that read like a magazine rather than a SaaS landing page.\n\nWhat you get: the theme's token/CSS files, a private GitHub repo invite, and updates for the version line you're on. Current version: 1.4.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/editorial-theme-1/1200/1200\",\"fileName\":\"editorial-theme-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Editorial Theme\"},{\"src\":\"https://picsum.photos/seed/editorial-theme-2/1200/1200\",\"fileName\":\"editorial-theme-2.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Editorial Theme — screen 2\"},{\"src\":\"https://picsum.photos/seed/editorial-theme-3/1200/1200\",\"fileName\":\"editorial-theme-3.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Editorial Theme — screen 3\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "theme,editorial,typography",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-unlimited-license",
+        "createdAt": "2025-12-25T09:00:00.000Z",
+        "modifiedAt": "2026-07-03T09:00:00.000Z",
+        "values": {
+          "title": "Unlimited License",
+          "slug": "unlimited-license",
+          "sku": "TA-LIC-UNLIMITED",
+          "category": "licenses",
+          "price": 1999,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Unlimited sites and seats. Includes updates for 12 months from purchase and a year of priority support.",
+          "description": "Use the template across brands with unlimited sites and team seats. A year of priority support is included.\n\nUpdates to the version you bought are included for 12 months from purchase. Keep using your sites afterwards and renew only if you want new updates.\n\nCheck your email for a GitHub invitation after payment clears. For missing access, send your order number through the Contact page.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/unlimited-license-1/1200/1200\",\"fileName\":\"unlimited-license-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Unlimited License\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "license,unlimited,support",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-auth-ui-module",
+        "createdAt": "2025-08-17T09:00:00.000Z",
+        "modifiedAt": "2026-06-28T09:00:00.000Z",
+        "values": {
+          "title": "Auth UI Module",
+          "slug": "auth-ui-module",
+          "sku": "TA-MOD-AUTHUI",
+          "category": "modules",
+          "price": 39,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "The sign-in/sign-up form shell and session-aware navigation state, pairing with the Auth Package.",
+          "description": "A thinner alternative to the full Account Module for a fork that only needs sign-in/sign-up, not order history — the form shell, error states and session-aware header/nav.\n\nRequires `auth-package`.\n\nWhat you get: a private GitHub repo invite scoped to the auth UI components, the docs, and updates for the version line you're on. Current version: 1.2.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/auth-ui-module-1/1200/1200\",\"fileName\":\"auth-ui-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Auth UI Module\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "auth,sign-in,sign-up",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-seo-module",
+        "createdAt": "2025-08-02T09:00:00.000Z",
+        "modifiedAt": "2026-06-23T09:00:00.000Z",
+        "values": {
+          "title": "SEO Module",
+          "slug": "seo-module",
+          "sku": "TA-MOD-SEO",
+          "category": "modules",
+          "price": 39,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Per-page SEO, sitemap, robots.txt and llms.txt metadata plumbing with sane fallbacks.",
+          "description": "Centralizes per-page SEO + AEO metadata (JSON-LD, sitemap entries, `robots.txt`, `llms.txt`) so a fork configures fallback chains once instead of duplicating meta tags across every page.\n\nWhat you get: a private GitHub repo invite scoped to the SEO metadata layer, the docs, and updates for the version line you're on. Current version: 1.5.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/seo-module-1/1200/1200\",\"fileName\":\"seo-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"SEO Module\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "seo,sitemap,aeo",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-changelog-module",
+        "createdAt": "2025-11-05T09:00:00.000Z",
+        "modifiedAt": "2026-06-13T09:00:00.000Z",
+        "values": {
+          "title": "Changelog Module",
+          "slug": "changelog-module",
+          "sku": "TA-MOD-CHANGELOG",
+          "category": "modules",
+          "price": 29,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A versioned /changelog page reading release notes straight from the CMS.",
+          "description": "Renders the public `/changelog` route from a simple release-notes collection — one record per version, grouped by month, with an RSS feed for anyone who wants to subscribe.\n\nWhat you get: a private GitHub repo invite scoped to the changelog view/component, the docs, and updates for the version line you're on. Current version: 1.1.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/changelog-module-1/1200/1200\",\"fileName\":\"changelog-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Changelog Module\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "changelog,versioning",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-faq-module",
+        "createdAt": "2025-07-28T09:00:00.000Z",
+        "modifiedAt": "2026-06-03T09:00:00.000Z",
+        "values": {
+          "title": "FAQ Module",
+          "slug": "faq-module",
+          "sku": "TA-MOD-FAQ",
+          "category": "modules",
+          "price": 29,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A topic-grouped FAQ page with FAQPage JSON-LD, reading straight from the FAQs collection.",
+          "description": "Renders `/faq` grouped by topic with the right structured data for search results, and can be embedded on individual product pages for product-specific questions.\n\nWhat you get: a private GitHub repo invite scoped to the FAQ view/component, the docs, and updates for the version line you're on. Current version: 1.3.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/faq-module-1/1200/1200\",\"fileName\":\"faq-module-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"FAQ Module\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "faq,seo,json-ld",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-payfast-integration",
+        "createdAt": "2025-11-25T09:00:00.000Z",
+        "modifiedAt": "2026-06-03T09:00:00.000Z",
+        "values": {
+          "title": "PayFast Integration Example",
+          "slug": "payfast-integration",
+          "sku": "TA-INT-PAYFAST",
+          "category": "integrations",
+          "price": 69,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "A PayFast concept for developers. Hosted checkout would require a new adapter and sandbox testing.",
+          "description": "This sample illustrates the local `PaymentProvider.charge` interface. Hosted checkout uses `HostedPaymentProvider` sessions, redirects and verified callbacks.\n\nPayFast still needs an implementation and sandbox acceptance. See `docs/payment-adapters.md` in the API. This listing does not enable PayFast at checkout.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/payfast-integration-1/1200/1200\",\"fileName\":\"payfast-integration-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"PayFast Integration Example\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "payfast,payments",
+          "featured": false
+        }
+      },
+      {
+        "id": "product-utils-package",
+        "createdAt": "2025-04-19T09:00:00.000Z",
+        "modifiedAt": "2026-05-24T09:00:00.000Z",
+        "values": {
+          "title": "Utils Package",
+          "slug": "utils-package",
+          "sku": "TA-PKG-UTILS",
+          "category": "packages",
+          "price": 29,
+          "compareAtPrice": 0,
+          "currency": "USD",
+          "inventory": 999,
+          "availability": "in_stock",
+          "shortDescription": "Shared, provider-neutral utility helpers — `cn`, `clsx`, `cv` and friends — used across every app.",
+          "description": "`@three-acts/utils`: the small, dependency-light helpers every app in the monorepo imports instead of re-inventing. No provider or framework assumptions baked in.\n\nWhat you get: a private GitHub repo invite scoped to `packages/utils`, the docs, and updates for the version line you're on. Current version: 1.4.0.",
+          "images": "[{\"src\":\"https://picsum.photos/seed/utils-package-1/1200/1200\",\"fileName\":\"utils-package-1.jpg\",\"width\":1200,\"height\":1200,\"alt\":\"Utils Package\"}]",
+          "productVideo": "",
+          "specSheet": "",
+          "weightGrams": 0,
+          "tags": "utils,typescript",
+          "featured": false
+        }
+      }
+    ],
+    "product-categories": [
+      {
+        "id": "category-bundles",
+        "createdAt": "2025-04-20T09:00:00.000Z",
+        "modifiedAt": "2026-07-01T09:00:00.000Z",
+        "values": {
+          "name": "Bundles",
+          "slug": "bundles",
+          "description": "Curated packs of apps, packages, modules, a theme and a licence at a lower combined price than buying each piece separately.",
+          "image": "{\"src\":\"https://picsum.photos/seed/category-bundles/1600/900\",\"fileName\":\"category-bundles.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Bundles — Three Acts\"}",
+          "sortOrder": 80
+        }
+      },
+      {
+        "id": "category-services",
+        "createdAt": "2025-04-17T09:00:00.000Z",
+        "modifiedAt": "2026-06-27T09:00:00.000Z",
+        "values": {
+          "name": "Services",
+          "slug": "services",
+          "description": "Hands-on help from the team that builds the template: setup, migration, ongoing support and training.",
+          "image": "{\"src\":\"https://picsum.photos/seed/category-services/1600/900\",\"fileName\":\"category-services.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Services — Three Acts\"}",
+          "sortOrder": 70
+        }
+      },
+      {
+        "id": "category-licenses",
+        "createdAt": "2025-04-14T09:00:00.000Z",
+        "modifiedAt": "2026-06-23T09:00:00.000Z",
+        "values": {
+          "name": "Licenses",
+          "slug": "licenses",
+          "description": "Usage rights for the template itself, from a single production site to unlimited agency use.",
+          "image": "{\"src\":\"https://picsum.photos/seed/category-licenses/1600/900\",\"fileName\":\"category-licenses.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Licenses — Three Acts\"}",
+          "sortOrder": 60
+        }
+      },
+      {
+        "id": "category-integrations",
+        "createdAt": "2025-04-11T09:00:00.000Z",
+        "modifiedAt": "2026-06-19T09:00:00.000Z",
+        "values": {
+          "name": "Integrations",
+          "slug": "integrations",
+          "description": "Example integrations for storage, deployments, payments and email. Availability depends on the adapters configured for each site.",
+          "image": "{\"src\":\"https://picsum.photos/seed/category-integrations/1600/900\",\"fileName\":\"category-integrations.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Integrations — Three Acts\"}",
+          "sortOrder": 50
+        }
+      },
+      {
+        "id": "category-themes",
+        "createdAt": "2025-04-08T09:00:00.000Z",
+        "modifiedAt": "2026-06-15T09:00:00.000Z",
+        "values": {
+          "name": "Themes",
+          "slug": "themes",
+          "description": "Complete visual skins for the public site — swap tokens, typography and component styling without touching the underlying markup or logic.",
+          "image": "{\"src\":\"https://picsum.photos/seed/category-themes/1600/900\",\"fileName\":\"category-themes.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Themes — Three Acts\"}",
+          "sortOrder": 40
+        }
+      },
+      {
+        "id": "category-modules",
+        "createdAt": "2025-04-05T09:00:00.000Z",
+        "modifiedAt": "2026-06-11T09:00:00.000Z",
+        "values": {
+          "name": "Modules",
+          "slug": "modules",
+          "description": "Page-level feature modules: storefront, journal, forms, account, FAQ, SEO and more, each wired to its matching package and ready to drop into a page.",
+          "image": "{\"src\":\"https://picsum.photos/seed/category-modules/1600/900\",\"fileName\":\"category-modules.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Modules — Three Acts\"}",
+          "sortOrder": 30
+        }
+      },
+      {
+        "id": "category-packages",
+        "createdAt": "2025-04-02T09:00:00.000Z",
+        "modifiedAt": "2026-06-07T09:00:00.000Z",
+        "values": {
+          "name": "Packages",
+          "slug": "packages",
+          "description": "The framework-agnostic domain packages — content, ecommerce, auth and forms — plus the shared schema and utility packages every app is built on.",
+          "image": "{\"src\":\"https://picsum.photos/seed/category-packages/1600/900\",\"fileName\":\"category-packages.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Packages — Three Acts\"}",
+          "sortOrder": 20
+        }
+      },
+      {
+        "id": "category-apps",
+        "createdAt": "2025-03-30T09:00:00.000Z",
+        "modifiedAt": "2026-06-03T09:00:00.000Z",
+        "values": {
+          "name": "Apps",
+          "slug": "apps",
+          "description": "The three deployable applications the template ships: the public Astro site, the private CMS workspace, and the API app that bridges them both.",
+          "image": "{\"src\":\"https://picsum.photos/seed/category-apps/1600/900\",\"fileName\":\"category-apps.jpg\",\"width\":1600,\"height\":900,\"alt\":\"Apps — Three Acts\"}",
+          "sortOrder": 10
+        }
+      }
+    ],
+    "site-settings": [
+      {
+        "id": "site-settings-main",
+        "createdAt": "2026-02-03T09:00:00.000Z",
+        "modifiedAt": "2026-08-30T06:00:00.000Z",
+        "values": {
+          "siteName": "Three Acts",
+          "titleTemplate": "%s · Three Acts",
+          "defaultMetaDescription": "A static-first Astro site with an optional private CMS and API bridge. Buy the pieces you need, or the complete bundle.",
+          "defaultOgImage": "{\"src\":\"https://picsum.photos/seed/og-launch-2026/1200/630\",\"fileName\":\"og-launch-2026.jpg\",\"size\":290866,\"width\":1200,\"height\":630,\"alt\":\"Three Acts launch banner\"}",
+          "favicon": "{\"src\":\"https://threeacts.dev/favicon.svg\",\"fileName\":\"favicon.svg\",\"size\":1184}",
+          "twitterHandle": "@threeacts",
+          "locale": "en_US",
+          "allowIndexing": true,
+          "schemaMarkup": "[\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Organization\",\n    \"@id\": \"https://threeacts.dev/#organization\",\n    \"name\": \"Three Acts\",\n    \"url\": \"https://threeacts.dev\",\n    \"logo\": \"https://threeacts.dev/brand/three-acts-logo.png\",\n    \"email\": \"hello@threeacts.dev\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Cape Town\",\n      \"addressRegion\": \"Western Cape\",\n      \"addressCountry\": \"ZA\"\n    },\n    \"sameAs\": [\n      \"https://github.com/three-acts\"\n    ]\n  },\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"WebSite\",\n    \"@id\": \"https://threeacts.dev/#website\",\n    \"name\": \"Three Acts\",\n    \"url\": \"https://threeacts.dev\",\n    \"inLanguage\": \"en-US\",\n    \"publisher\": {\n      \"@id\": \"https://threeacts.dev/#organization\"\n    },\n    \"potentialAction\": {\n      \"@type\": \"SearchAction\",\n      \"target\": \"https://threeacts.dev/shop?q={search_term_string}\",\n      \"query-input\": \"required name=search_term_string\"\n    }\n  }\n]",
+          "analyticsProvider": "ga4",
+          "analyticsId": "G-7Q2K4M1XPL",
+          "analyticsConsent": true
+        }
+      }
+    ],
+    "page-settings": [
+      {
+        "id": "page-settings-refunds",
+        "createdAt": "2026-02-22T00:00:00.000Z",
+        "modifiedAt": "2026-08-31T02:00:00.000Z",
+        "values": {
+          "pageName": "Refunds",
+          "pagePath": "/refunds",
+          "metaTitle": "Refunds",
+          "metaDescription": "Unopened licences can be refunded within 14 days of purchase if you haven't deployed the template.",
+          "canonicalUrl": "https://threeacts.dev/refunds",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": ""
+        }
+      },
+      {
+        "id": "page-settings-agencies",
+        "createdAt": "2026-02-19T03:00:00.000Z",
+        "modifiedAt": "2026-08-29T07:00:00.000Z",
+        "values": {
+          "pageName": "Agencies",
+          "pagePath": "/agencies",
+          "metaTitle": "For agencies",
+          "metaDescription": "Bring Three Acts to your studio. Get in touch for our agency licensing terms.",
+          "canonicalUrl": "https://threeacts.dev/agencies",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": ""
+        }
+      },
+      {
+        "id": "page-settings-privacy",
+        "createdAt": "2026-02-23T22:00:00.000Z",
+        "modifiedAt": "2026-08-04T22:00:00.000Z",
+        "values": {
+          "pageName": "Privacy",
+          "pagePath": "/privacy",
+          "metaTitle": "Privacy policy",
+          "metaDescription": "How Three Acts collects, uses and protects your personal information.",
+          "canonicalUrl": "https://threeacts.dev/privacy",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": ""
+        }
+      },
+      {
+        "id": "page-settings-terms",
+        "createdAt": "2026-02-22T23:00:00.000Z",
+        "modifiedAt": "2026-08-01T23:00:00.000Z",
+        "values": {
+          "pageName": "Terms",
+          "pagePath": "/terms",
+          "metaTitle": "Terms & conditions",
+          "metaDescription": "The terms that apply when you buy or use Three Acts, including licensing, orders and support.",
+          "canonicalUrl": "https://threeacts.dev/terms",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": ""
+        }
+      },
+      {
+        "id": "page-settings-licenses",
+        "createdAt": "2026-02-21T01:00:00.000Z",
+        "modifiedAt": "2026-07-27T01:00:00.000Z",
+        "values": {
+          "pageName": "Licences",
+          "pagePath": "/licenses",
+          "metaTitle": "Licences",
+          "metaDescription": "Compare Single-Site, Agency and Unlimited licences, updates and support.",
+          "canonicalUrl": "https://threeacts.dev/licenses",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": ""
+        }
+      },
+      {
+        "id": "page-settings-docs",
+        "createdAt": "2026-02-20T02:00:00.000Z",
+        "modifiedAt": "2026-07-24T02:00:00.000Z",
+        "values": {
+          "pageName": "Docs",
+          "pagePath": "/docs",
+          "metaTitle": "Documentation",
+          "metaDescription": "Architecture, the collection registry, the domain packages and the API bridge — everything you need to fork Three Acts with confidence.",
+          "canonicalUrl": "https://threeacts.dev/docs",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": ""
+        }
+      },
+      {
+        "id": "page-settings-faq",
+        "createdAt": "2026-02-18T04:00:00.000Z",
+        "modifiedAt": "2026-07-18T04:00:00.000Z",
+        "values": {
+          "pageName": "FAQ",
+          "pagePath": "/faq",
+          "metaTitle": "Frequently asked questions",
+          "metaDescription": "Licensing, the CMS, deployment and support — answered.",
+          "canonicalUrl": "https://threeacts.dev/faq",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What's included in the Three Acts template?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"A static-first Astro public site, a private React CMS, a typed API bridge and four domain packages (content, ecommerce, auth, forms) you configure instead of rewrite.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Do I need the CMS and API, or can I just use the static site?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Either. The Lightweight Path runs apps/web alone with mock or file-backed content — no database, auth or third-party provider required. Add the CMS and API when a project needs editorial content or server-side behaviour.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can I use Three Acts on client projects?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes. A single-site licence covers one production domain; an agency licence covers unlimited client builds under one studio. See /licenses for the full terms.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How do updates work after I've forked the template?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"All three licences include updates for 12 months from purchase. Keep using your sites afterwards and renew only if you want new updates.\"\n      }\n    }\n  ]\n}"
+        }
+      },
+      {
+        "id": "page-settings-contact",
+        "createdAt": "2026-02-17T05:00:00.000Z",
+        "modifiedAt": "2026-07-15T05:00:00.000Z",
+        "values": {
+          "pageName": "Contact",
+          "pagePath": "/contact",
+          "metaTitle": "Contact us",
+          "metaDescription": "Contact us about a licence, an order or the API.",
+          "canonicalUrl": "https://threeacts.dev/contact",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ContactPage\",\n  \"name\": \"Contact Three Acts\",\n  \"url\": \"https://threeacts.dev/contact\"\n}"
+        }
+      },
+      {
+        "id": "page-settings-blog",
+        "createdAt": "2026-02-16T06:00:00.000Z",
+        "modifiedAt": "2026-07-12T06:00:00.000Z",
+        "values": {
+          "pageName": "Journal",
+          "pagePath": "/blog",
+          "metaTitle": "The engineering journal",
+          "metaDescription": "Architecture notes, migration write-ups and release notes from building Three Acts — and the client sites built on it.",
+          "canonicalUrl": "https://threeacts.dev/blog",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "{\"src\":\"https://picsum.photos/seed/og-journal/1200/630\",\"fileName\":\"og-journal.jpg\",\"size\":259190,\"width\":1200,\"height\":630,\"alt\":\"A laptop showing a pull request diff next to a coffee cup\"}",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Blog\",\n  \"name\": \"The Three Acts engineering journal\",\n  \"url\": \"https://threeacts.dev/blog\",\n  \"publisher\": {\n    \"@id\": \"https://threeacts.dev/#organization\"\n  }\n}"
+        }
+      },
+      {
+        "id": "page-settings-shop",
+        "createdAt": "2026-02-15T07:00:00.000Z",
+        "modifiedAt": "2026-07-09T07:00:00.000Z",
+        "values": {
+          "pageName": "Shop",
+          "pagePath": "/shop",
+          "metaTitle": "Shop the template — apps, packages & licences",
+          "metaDescription": "Buy the pieces of Three Acts individually — apps, domain packages, page modules, themes, integrations — or the complete bundle with a single-site or agency licence.",
+          "canonicalUrl": "https://threeacts.dev/shop",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "{\"src\":\"https://picsum.photos/seed/og-shop/1200/630\",\"fileName\":\"og-shop.jpg\",\"size\":235433,\"width\":1200,\"height\":630,\"alt\":\"The Three Acts shop grid showing template pieces and bundles\"}",
+          "searchTitle": "Buy the Three Acts template, piece by piece",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"CollectionPage\",\n  \"name\": \"Shop the Three Acts template\",\n  \"url\": \"https://threeacts.dev/shop\",\n  \"isPartOf\": {\n    \"@id\": \"https://threeacts.dev/#website\"\n  },\n  \"mainEntity\": {\n    \"@type\": \"ItemList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"item\": {\n          \"@type\": \"Product\",\n          \"name\": \"Web App\",\n          \"url\": \"https://threeacts.dev/shop/web-app\",\n          \"offers\": {\n            \"@type\": \"Offer\",\n            \"url\": \"https://threeacts.dev/shop/web-app\",\n            \"priceCurrency\": \"USD\",\n            \"availability\": \"https://schema.org/InStock\"\n          }\n        }\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"item\": {\n          \"@type\": \"Product\",\n          \"name\": \"Cms App\",\n          \"url\": \"https://threeacts.dev/shop/cms-app\",\n          \"offers\": {\n            \"@type\": \"Offer\",\n            \"url\": \"https://threeacts.dev/shop/cms-app\",\n            \"priceCurrency\": \"USD\",\n            \"availability\": \"https://schema.org/InStock\"\n          }\n        }\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"item\": {\n          \"@type\": \"Product\",\n          \"name\": \"Api App\",\n          \"url\": \"https://threeacts.dev/shop/api-app\",\n          \"offers\": {\n            \"@type\": \"Offer\",\n            \"url\": \"https://threeacts.dev/shop/api-app\",\n            \"priceCurrency\": \"USD\",\n            \"availability\": \"https://schema.org/InStock\"\n          }\n        }\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 4,\n        \"item\": {\n          \"@type\": \"Product\",\n          \"name\": \"Content Package\",\n          \"url\": \"https://threeacts.dev/shop/content-package\",\n          \"offers\": {\n            \"@type\": \"Offer\",\n            \"url\": \"https://threeacts.dev/shop/content-package\",\n            \"priceCurrency\": \"USD\",\n            \"availability\": \"https://schema.org/InStock\"\n          }\n        }\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 5,\n        \"item\": {\n          \"@type\": \"Product\",\n          \"name\": \"Ecommerce Package\",\n          \"url\": \"https://threeacts.dev/shop/ecommerce-package\",\n          \"offers\": {\n            \"@type\": \"Offer\",\n            \"url\": \"https://threeacts.dev/shop/ecommerce-package\",\n            \"priceCurrency\": \"USD\",\n            \"availability\": \"https://schema.org/InStock\"\n          }\n        }\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 6,\n        \"item\": {\n          \"@type\": \"Product\",\n          \"name\": \"Auth Package\",\n          \"url\": \"https://threeacts.dev/shop/auth-package\",\n          \"offers\": {\n            \"@type\": \"Offer\",\n            \"url\": \"https://threeacts.dev/shop/auth-package\",\n            \"priceCurrency\": \"USD\",\n            \"availability\": \"https://schema.org/InStock\"\n          }\n        }\n      }\n    ]\n  }\n}"
+        }
+      },
+      {
+        "id": "page-settings-about",
+        "createdAt": "2026-02-14T08:00:00.000Z",
+        "modifiedAt": "2026-07-06T08:00:00.000Z",
+        "values": {
+          "pageName": "About",
+          "pagePath": "/about",
+          "metaTitle": "Why we built Three Acts",
+          "metaDescription": "Three Acts started as the codebase we kept rebuilding for every client. Now it's a template: static-first, CMS-optional, and typed end to end.",
+          "canonicalUrl": "https://threeacts.dev/about",
+          "ogTitle": "",
+          "ogDescription": "",
+          "ogImage": "{\"src\":\"https://picsum.photos/seed/og-about/1200/630\",\"fileName\":\"og-about-team.jpg\",\"size\":243352,\"width\":1200,\"height\":630,\"alt\":\"The Three Acts team on a video call, reviewing a client build\"}",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": ""
+        }
+      },
+      {
+        "id": "page-settings-home",
+        "createdAt": "2026-02-13T09:00:00.000Z",
+        "modifiedAt": "2026-07-03T09:00:00.000Z",
+        "values": {
+          "pageName": "Home",
+          "pagePath": "/",
+          "metaTitle": "The Astro + CMS template that sells itself",
+          "metaDescription": "A static-first Astro site, a private React CMS and a typed API bridge — the foundation we use to ship client sites, now yours to fork or buy piece by piece.",
+          "canonicalUrl": "https://threeacts.dev/",
+          "ogTitle": "Three Acts · The Astro + CMS template that sells itself",
+          "ogDescription": "",
+          "ogImage": "{\"src\":\"https://picsum.photos/seed/og-home/1200/630\",\"fileName\":\"og-home.jpg\",\"size\":235433,\"width\":1200,\"height\":630,\"alt\":\"The Three Acts homepage rendered in a browser window\"}",
+          "searchTitle": "",
+          "searchDescription": "",
+          "searchImage": "",
+          "schemaMarkup": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"@id\": \"https://threeacts.dev/#website\",\n  \"name\": \"Three Acts\",\n  \"url\": \"https://threeacts.dev\",\n  \"inLanguage\": \"en-US\",\n  \"publisher\": {\n    \"@id\": \"https://threeacts.dev/#organization\"\n  },\n  \"potentialAction\": {\n    \"@type\": \"SearchAction\",\n    \"target\": \"https://threeacts.dev/shop?q={search_term_string}\",\n    \"query-input\": \"required name=search_term_string\"\n  }\n}"
+        }
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "sourcePath": "l/three-acts-web-app",
+      "targetUrl": "/shop/web-app",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/three-acts-cms",
+      "targetUrl": "/shop/cms-app",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/three-acts-api-bridge",
+      "targetUrl": "/shop/api-app",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/content-domain-package",
+      "targetUrl": "/shop/content-package",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/ecommerce-domain-package",
+      "targetUrl": "/shop/ecommerce-package",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/auth-domain-package",
+      "targetUrl": "/shop/auth-package",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/forms-domain-package",
+      "targetUrl": "/shop/forms-package",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/storefront-page-module",
+      "targetUrl": "/shop/storefront-module",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/journal-page-module",
+      "targetUrl": "/shop/journal-module",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/forms-page-module",
+      "targetUrl": "/shop/forms-module",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/account-page-module",
+      "targetUrl": "/shop/account-module",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/wireframe-starter-theme",
+      "targetUrl": "/shop/wireframe-theme",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/supabase-integration",
+      "targetUrl": "/shop/supabase-data-store",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/vercel-deploy-integration",
+      "targetUrl": "/shop/vercel-deploy-integration",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/single-site-licence-key",
+      "targetUrl": "/shop/single-site-license",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/agency-licence-key",
+      "targetUrl": "/shop/agency-license",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/the-complete-bundle",
+      "targetUrl": "/shop/complete-template-bundle",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/done-for-you-setup",
+      "targetUrl": "/shop/setup-service",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "l/the-complete-bundle/",
+      "targetUrl": "/shop/complete-template-bundle",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "collections/apps",
+      "targetUrl": "/shop?category=apps",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "collections/packages",
+      "targetUrl": "/shop?category=packages",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "collections/modules",
+      "targetUrl": "/shop?category=modules",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "collections/themes",
+      "targetUrl": "/shop?category=themes",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "collections/integrations",
+      "targetUrl": "/shop?category=integrations",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "collections/licenses",
+      "targetUrl": "/shop?category=licenses",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "collections/services",
+      "targetUrl": "/shop?category=services",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "collections/bundles",
+      "targetUrl": "/shop?category=bundles",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "documentation",
+      "targetUrl": "/docs",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "documentation/getting-started",
+      "targetUrl": "/docs",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "partners",
+      "targetUrl": "/agencies",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "pricing",
+      "targetUrl": "/shop/category/licenses",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "blog/posts/static-first-astro-build",
+      "targetUrl": "/blog/ship-a-client-site-in-an-afternoon",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "blog/posts/typed-api-bridge-for-the-cms",
+      "targetUrl": "/blog/the-api-is-the-only-door-auth-checkout-and-forms",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "blog/posts/domain-packages-not-a-monolith",
+      "targetUrl": "/blog/the-collection-registry-is-the-only-source-of-truth",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "pages/contact-us",
+      "targetUrl": "/contact",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "pages/about-us",
+      "targetUrl": "/about",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "pages/faqs",
+      "targetUrl": "/faq",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "policies/terms-of-service",
+      "targetUrl": "/terms",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "policies/privacy-policy",
+      "targetUrl": "/privacy",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "pages/refund-policy",
+      "targetUrl": "/refunds",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "pages/careers",
+      "targetUrl": "/careers",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "account/sign-in",
+      "targetUrl": "/shop",
+      "statusCode": 302,
+      "permanent": false
+    },
+    {
+      "sourcePath": "?ls_webhook=lemonsqueezy_legacy",
+      "targetUrl": "/contact",
+      "statusCode": 302,
+      "permanent": false
+    },
+    {
+      "sourcePath": "product-category/software",
+      "targetUrl": "/shop?category=apps",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "shop/legacy-icon-pack",
+      "targetUrl": "/shop",
+      "statusCode": 301,
+      "permanent": true
+    },
+    {
+      "sourcePath": "black-friday",
+      "targetUrl": "/shop?campaign=black-friday-2026",
+      "statusCode": 302,
+      "permanent": false
+    },
+    {
+      "sourcePath": "quickstart-guide",
+      "targetUrl": "https://cdn.threeacts.dev/downloads/three-acts-quickstart-guide.pdf",
+      "statusCode": 302,
+      "permanent": false
+    },
+    {
+      "sourcePath": "agencies/apply",
+      "targetUrl": "/agency-application",
+      "statusCode": 302,
+      "permanent": false
+    },
+    {
+      "sourcePath": "agency-application",
+      "targetUrl": "/contact",
+      "statusCode": 302,
+      "permanent": false
+    },
+    {
+      "sourcePath": "old/pricing/legacy/2024/agency/very/deep/path",
+      "targetUrl": "https://threeacts.dev/shop/category/licenses?utm_source=legacy&utm_medium=redirect&utm_campaign=pricing-page-2024-reprint",
+      "statusCode": 308,
+      "permanent": true
+    }
+  ]
+}

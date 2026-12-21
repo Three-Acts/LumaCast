@@ -1,0 +1,34 @@
+---
+import type { SiteAnalytics } from "@three-acts/sdk/content";
+import { Button } from "../ui/button";
+
+type Props = { settings: SiteAnalytics };
+const { settings } = Astro.props;
+const providerName = settings.provider === "ga4" ? "Google Analytics" : "Plausible";
+---
+
+<li
+  data-site-analytics
+  data-provider={settings.provider}
+  data-analytics-id={settings.id}
+  data-open-preferences={settings.waitForConsent ? "true" : "false"}
+  hidden
+>
+  <details>
+    <summary class="focus-ring cursor-pointer hover:underline">Analytics preferences</summary>
+    <div class="mt-sm flex max-w-narrow flex-col gap-sm rounded-card border border-line-strong bg-surface p-md text-small">
+      <p>Allow {providerName} to measure visits and form submissions on this site.</p>
+      <p data-analytics-status aria-live="polite" class="text-small"></p>
+      <div class="grid gap-sm min-portrait:grid-cols-2">
+        <Button.Root type="button" size="sm" className="whitespace-normal" data-analytics-grant>Allow analytics</Button.Root>
+        <Button.Root type="button" size="sm" variant="secondary" className="whitespace-normal" data-analytics-deny>Keep off</Button.Root>
+      </div>
+    </div>
+  </details>
+</li>
+
+<script>
+  import { setupAnalytics } from "../../lib/site-analytics";
+  const settings = document.querySelector<HTMLElement>("[data-site-analytics]");
+  if (settings) setupAnalytics(settings);
+</script>

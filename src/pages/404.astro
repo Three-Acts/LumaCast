@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+import { notFoundMeta } from "../page-meta";
+import { NotFoundPage } from "../views/info/not-found-page";
+---
+
+<BaseLayout seo={notFoundMeta.seo}>
+  <NotFoundPage />
+</BaseLayout>

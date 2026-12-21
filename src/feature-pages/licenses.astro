@@ -1,0 +1,45 @@
+---
+import { loadProducts } from "../content/loaders";
+import LicenseTiers from "../components/info/license-tiers";
+import BaseLayout from "../layouts/base-layout.astro";
+import { infoPageMeta } from "../page-meta";
+import { InfoPage } from "../views/info/info-page";
+
+const LICENSE_SLUGS = ["single-site-license", "agency-license", "unlimited-license"] as const;
+
+const products = await loadProducts();
+const licenses = LICENSE_SLUGS.map((slug) => products.find((product) => product.slug === slug)).filter(
+  (product): product is NonNullable<typeof product> => Boolean(product)
+);
+
+const meta = await infoPageMeta("/licenses", {
+  title: "Licences",
+  description: "Single-site, agency and unlimited licences for the Three Acts template — what each allows, and how updates work."
+});
+
+const sections = [
+  {
+    heading: "What each licence allows",
+    body: "A Single-Site Licence covers one production deployment — your own project, or one client's — forever, with no recurring fee for that site.\n\nAn Agency Licence covers every client project your studio ships, with no per-site fee.\n\nAn Unlimited Licence adds unlimited sites under any number of brands, unlimited team seats, and a year of priority support at no extra cost."
+  },
+  {
+    heading: "Updates",
+    body: "Every licence includes updates to the version you bought for 12 months from purchase. Keep using your sites afterwards. Renew only if you want new updates."
+  },
+  {
+    heading: "Moving between licences",
+    body: "To move from Single-Site to Agency or Unlimited, or from Agency to Unlimited, [contact support](/contact) with your order number. Ask us to confirm the price difference before you buy."
+  }
+];
+---
+
+<BaseLayout seo={meta.seo}>
+  <InfoPage
+    eyebrow="Pricing"
+    title="Licences"
+    lede="One licence per way you use the template — pick the one that matches how many sites you're shipping."
+    sections={sections}
+  >
+    <LicenseTiers licenses={licenses} />
+  </InfoPage>
+</BaseLayout>

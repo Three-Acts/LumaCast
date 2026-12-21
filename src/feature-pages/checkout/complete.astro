@@ -1,0 +1,21 @@
+---
+import ShoppingPreview from "../../components/checkout/shopping-preview.astro";
+import CheckoutComplete from "../../components/islands/checkout-complete";
+import { Section } from "../../components/layout/section";
+import { Typography } from "../../components/ui/typography";
+import BaseLayout from "../../layouts/base-layout.astro";
+import { checkoutCompleteMeta } from "../../page-meta";
+---
+
+<BaseLayout seo={checkoutCompleteMeta.seo}>
+  <Section.Root>
+    <Section.Container>
+      {import.meta.env.SITE_READ_ONLY ? (
+        <div class="flex flex-col gap-xl">
+          <Typography.Title as="h1">Order confirmation</Typography.Title>
+          <ShoppingPreview />
+        </div>
+      ) : <CheckoutComplete client:load />}
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

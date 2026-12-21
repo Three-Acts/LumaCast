@@ -1,0 +1,117 @@
+---
+import { Grid } from "../components/layout/grid";
+import { Section } from "../components/layout/section";
+import { Typography } from "../components/ui/typography";
+import BaseLayout from "../layouts/base-layout.astro";
+import { agenciesMeta } from "../page-meta";
+
+import { site } from "../site";
+
+const InquiryForm = import.meta.env.SITE_FORMS
+  ? (await import("../components/forms/inquiry.astro")).default
+  : undefined;
+
+const meta = await agenciesMeta();
+
+const VALUE_CARDS = [
+  {
+    title: "White-label",
+    body: "Ship it under your own brand — every client-facing page, email and CMS login carries your name, not ours.",
+    bullets: [
+      "No Three Acts branding on any client-facing page",
+      "Your logo and domain on the CMS login",
+      "Client-ready docs you can reskin"
+    ]
+  },
+  {
+    title: "Agency licence",
+    body: "One licence covers unlimited client sites and includes updates for 12 months from purchase. Keep using your sites afterwards.",
+    bullets: ["Unlimited client sites under one licence", "No recurring per-project cost", "Upgrade to Unlimited any time for the price difference"]
+  },
+  {
+    title: "Partner support",
+    body: "A direct line to the people who build the template, for the questions a support ticket can't answer.",
+    bullets: [
+      "Priority email support",
+      "Architecture guidance for non-standard requirements",
+      "Early access to new releases"
+    ]
+  }
+];
+
+const STEPS = [
+  {
+    title: "Apply for an agency licence",
+    description: `${InquiryForm ? "Use the form below to tell us" : "Email us"} about your studio and the client work you do. ${site.replies.agency}`.trim()
+  },
+  {
+    title: "Get repo access",
+    description: "We add you to the private GitHub repo under the agency licence — clone it for every client project from there."
+  },
+  {
+    title: "Fork per client",
+    description: "Rename the brand, configure the registry, and ship — the same steps as the docs, once per client site."
+  },
+  {
+    title: "Lean on partner support",
+    description: `Email us when something’s non-standard for a client build. ${site.replies.contact}`.trim()
+  }
+];
+---
+
+<BaseLayout seo={meta.seo}>
+  <Section.Root>
+    <Section.Container>
+      <Section.Header
+        eyebrow="Agencies"
+        title="Build client sites on Three Acts"
+        lede="An agency licence covers unlimited client sites under your own brand, with a direct line to the people who build the template."
+      />
+      <Grid.Root cols={3}>
+        {
+          VALUE_CARDS.map((card) => (
+            <div class="flex flex-col gap-md rounded-card border border-line-strong bg-surface p-xl desktop:p-2xl">
+              <h3 class="text-h3 font-medium text-ink">{card.title}</h3>
+              <p class="text-body text-ink">{card.body}</p>
+              <ul class="flex flex-col gap-xs pl-lg text-body text-ink marker:text-ink list-[square]">
+                {card.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </Grid.Root>
+    </Section.Container>
+  </Section.Root>
+
+  <Section.Root className="pt-0">
+    <Section.Container>
+      <Typography.Title className="mb-3xl desktop:mb-4xl">How it works</Typography.Title>
+      <div class="flex flex-col">
+        {
+          STEPS.map((step, index) => (
+            <div class="grid gap-md border-t border-line py-2xl min-landscape:grid-cols-step min-landscape:gap-x-gap">
+              <span aria-hidden="true" class="text-h2 font-normal text-ink">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="text-h3 font-medium text-ink">{step.title}</h3>
+                <p class="text-body text-ink">{step.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </Section.Container>
+  </Section.Root>
+
+  <Section.Root className="pt-0">
+    <Section.Container className="max-w-article">
+      <Typography.Title className="mb-3xl desktop:mb-4xl">Tell us about the project</Typography.Title>
+      {InquiryForm
+        ? <InquiryForm />
+        : <a href={`mailto:${site.email}`} class="focus-ring text-body text-ink underline hover:no-underline">{site.email}</a>}
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

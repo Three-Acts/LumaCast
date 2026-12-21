@@ -1,0 +1,9 @@
+{
+  "extends": ["./tsconfig.base.json", "astro/tsconfigs/strict"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
+  },
+  "include": [".astro/types.d.ts", "src", "vercel.ts"],
+  "exclude": ["dist"]
+}
