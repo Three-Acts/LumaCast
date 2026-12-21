@@ -140,6 +140,10 @@ kbd {
   padding: var(--size-xl) 0 0;
   border-top: var(--size-hairline) solid var(--line);
 }
+.crumb,
+.docs h1 {
+  overflow-wrap: anywhere;
+}
 .crumb {
   display: flex;
   gap: var(--size-13);

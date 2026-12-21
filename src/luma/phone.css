@@ -147,7 +147,7 @@ footer nav {
   margin-top: var(--size-copy);
 }
 .docs h1 {
-  font-size: var(--size-42);
+  font-size: clamp(var(--size-2xl), 11.2vw, var(--size-42));
   line-height: var(--size-46);
 }
 .article h2 {
