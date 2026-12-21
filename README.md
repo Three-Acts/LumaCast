@@ -14,11 +14,13 @@ npm run bootstrap
 npm run dev
 ```
 
-The example settings are public identifiers. Use `CONTENT_SOURCE=mock` to develop with sample content offline. A production build reads published content from the shared API. Keep the website repository private because it includes the approved SDK package.
+The example settings are public identifiers. Use `CONTENT_SOURCE=mock` to develop with sample content offline. A production build reads published content from the shared API. This public repository includes the compiled SDK package under `vendor/`. Keep credentials out of the repository and only commit SDK releases approved for public distribution.
 
 ## Deploy
 
-Push to `main` or select **Web checks → Run workflow → main** to rebuild the site from published content. The checks run lint, type checking, tests and a production build. The deploy job exchanges its GitHub identity for short-lived access to the LumaCast Vercel project. It uses the repository variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. The Vercel policy checks the repository, branch and workflow path.
+[Vercel’s Git integration](https://vercel.com/craig-chihururu/lumacast/settings/git) deploys pushes to `main` to production. To rebuild the current commit with newly published content, open [Deployments](https://vercel.com/craig-chihururu/lumacast/deployments) and choose **Redeploy** on the current production deployment.
+
+GitHub Actions runs lint, type checking, tests and a production build independently. **Web checks → Run workflow** reruns those checks without deploying.
 
 A rebuild cannot publish a draft. The optional verified publishing workflow in Source requires additional configuration on the API. Keep the public values in `.env.example` and Vercel aligned when changing domains and update the API verification origin.
 
