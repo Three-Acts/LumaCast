@@ -22,7 +22,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Verify and stage the pinned platform SDK release
-        run: node scripts/install-platform.mjs --offline
+        run: THREE_ACTS_RELEASE_OFFLINE=1 node scripts/install-platform.mjs
       - run: npm ci --no-audit
       - run: npm run lint
       - run: npm run typecheck
@@ -48,9 +48,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
+      - name: Install the dependencies used by vercel.ts
+        run: THREE_ACTS_RELEASE_OFFLINE=1 npm run bootstrap
       - uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
         with:
           team: ${{ vars.VERCEL_ORG_ID }}
           audience: https://github.com/Three-Acts
       - name: Deploy the website to Vercel
+        env:
+          API_ORIGIN: https://api.threeacts.dev
         run: npx --yes vercel@69.6.1 deploy --prod --yes
