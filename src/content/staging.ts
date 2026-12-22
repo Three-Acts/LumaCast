@@ -8,6 +8,7 @@ import type { ContentEnvironment } from "./source";
 export type StagingSnapshot = {
   site: string;
   revision: string;
+  media?: Record<string, string>;
   collections: Record<string, CmsRecord[]>;
   redirects: RedirectRule[];
 };

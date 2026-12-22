@@ -1,6 +1,7 @@
 // @ts-check
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
+import { resolvePublishedImages } from "./src/content/published-images";
 import { buildProfile, startPublicationCheck } from "./src/content/publication";
 import { readStaging, stagingModule, writeStagingMarker } from "./src/content/staging";
 import { writePageRoutes } from "./src/content/page-routes";
@@ -61,6 +62,7 @@ export default defineConfig({
       hooks: {
         "astro:build:done": async ({ dir, pages }) => {
           await verifyArticleRedirects(dir, moves);
+          await resolvePublishedImages(dir, env, staging);
           await finishPublication?.(dir);
           if (staging) await writeStagingMarker(dir, staging);
           if (!staging) await writePageRoutes(dir, pages, env, site);
