@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { files, mediaUrl } from "../src/luma/media-url";
 
-const origin = "https://assets.threeacts.dev";
+const origin = "https://lumacast-assets.threeacts.dev";
 
 test("every LumaCast image has a paired theme variant in the site's Cloudflare library", () => {
   assert.equal(existsSync("public/media"), false);
@@ -13,8 +13,9 @@ test("every LumaCast image has a paired theme variant in the site's Cloudflare l
     assert.match(name, /^[a-z0-9-]+-(dark|light)\.(svg|webp)$/);
     const other = name.replace(/-(light|dark)\./, (_, theme) => theme === "light" ? "-dark." : "-light.");
     assert.ok(Object.hasOwn(files, other), other);
-    assert.match(path, /^three-acts\/sites\/lumacast\/cms-assets\/media_library\/file\/[a-f0-9-]{36}\/[a-z0-9.-]+$/);
-    assert.ok(path.endsWith("/" + name));
+    const [stem, ext] = name.split(".");
+    assert.match(path, /^media\/[a-z0-9-]+_[a-f0-9-]{36}\.(svg|webp)$/);
+    assert.ok(path.startsWith("media/" + stem + "_") && path.endsWith("." + ext));
     assert.equal(mediaUrl(name, origin), origin + "/" + path);
   }
   assert.throws(() => mediaUrl("missing.svg", origin), /Unknown LumaCast image/);

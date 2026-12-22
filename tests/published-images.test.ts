@@ -9,9 +9,9 @@ import { resolvePublishedImages } from "../src/content/published-images";
 const media = "https://client-images.example.org";
 const env = { PUBLIC_WORKSPACE: "client", PUBLIC_SITE: "website", PUBLIC_MEDIA_ORIGIN: media, API_ORIGIN: "https://api.example.com", CONTENT_SOURCE: "api" };
 const id = "2bbc5855-ff26-48ac-b2a1-e7d5de79c6d5";
-const original = "/cover_" + id + ".webp";
-const current = "/new_" + id + ".png";
-const stage = "/stage_" + id + ".svg";
+const original = "/media/cover_" + id + ".webp";
+const current = "/media/new_" + id + ".png";
+const stage = "/media/stage_" + id + ".svg";
 const legacy = "/client/sites/website/cms-assets/media_library/file/" + id + "/name.png";
 
 test("the same build input resolves separately for live and staging, including legacy, CSS, metadata and query strings", async t => {

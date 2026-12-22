@@ -46,7 +46,7 @@ export async function resolvePublishedImages(dir: URL, env: Env, staging?: Stagi
   const prefix = "/" + workspace + (site === "main" ? "" : "/sites/" + site) + "/cms-assets/media_library/file/";
   const name = /[a-z0-9.-]+/.source;
   const extension = /(?:\.[a-z0-9-]+)?/.source;
-  const key = "(?:/" + name + "_" + id + extension + "|" + escape(prefix) + id + "/" + name + ")";
+  const key = "(?:/(?:(?:media|cms-images)/)?" + name + "_" + id + extension + "|" + escape(prefix) + id + "/" + name + ")";
   const valid = new RegExp("^" + key + "$");
   const link = new RegExp("(?<![a-zA-Z0-9+./_-])" + escape(origin) + "(" + key + ")(?=$|[?#\\s\\x22'<>),&\\\\])", "g");
   const files = new Map<string, string>();
