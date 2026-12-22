@@ -7,7 +7,7 @@ import schema from "../../src/luma/schema.json" with { type: "json" };
 const config = {
   workspace: "three-acts",
   site: "lumacast",
-  mediaOrigin: "https://assets.threeacts.dev",
+  mediaOrigin: "https://lumacast-assets.threeacts.dev",
   siteUrl: "http://127.0.0.1:4328",
 };
 const types = {
