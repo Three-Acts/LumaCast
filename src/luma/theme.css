@@ -260,8 +260,8 @@
   --btn: #fff;
   --btn-end: #e1e1e4;
   --on-btn: #0c0c0d;
-  --sky: url("/media/sky-dark.webp");
-  --bank: url("/media/bank-dark.webp");
+  --sky: var(--sky-dark);
+  --bank: var(--bank-dark);
   --gutter: clamp(22px, 6vw, 120px);
 }
 [data-theme="light"] {
@@ -285,6 +285,6 @@
   --btn: #292a2e;
   --btn-end: #101013;
   --on-btn: #fff;
-  --sky: url("/media/sky-light.webp");
-  --bank: url("/media/bank-light.webp");
+  --sky: var(--sky-light);
+  --bank: var(--bank-light);
 }

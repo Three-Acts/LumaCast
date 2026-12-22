@@ -1,7 +1,7 @@
 [
   {
     "id": "custom-guides",
-    "label": "LumaCast guides",
+    "label": "Guides",
     "fields": [
       { "key": "section", "label": "Sidebar group", "type": "text", "required": true },
       { "key": "position", "label": "Reading order", "type": "number", "required": true },
@@ -11,7 +11,7 @@
   },
   {
     "id": "custom-pages",
-    "label": "LumaCast pages and sections",
+    "label": "Pages and sections",
     "fields": [
       { "key": "summary", "label": "Introduction", "type": "textarea" },
       { "key": "body", "label": "Page sections", "type": "textarea" }
@@ -33,7 +33,7 @@
   },
   {
     "id": "custom-links",
-    "label": "LumaCast navigation",
+    "label": "Navigation",
     "fields": [
       { "key": "path", "label": "Website path", "type": "text", "required": true },
       { "key": "header", "label": "Include in header", "type": "boolean" },
@@ -42,7 +42,7 @@
   },
   {
     "id": "custom-releases",
-    "label": "LumaCast release notes",
+    "label": "Release notes",
     "fields": [
       { "key": "version", "label": "Cast version", "type": "text", "required": true },
       { "key": "released", "label": "Release date (YYYY-MM-DD)", "type": "text", "required": true },
@@ -51,7 +51,7 @@
   },
   {
     "id": "custom-downloads",
-    "label": "LumaCast installers",
+    "label": "Installers",
     "fields": [
       { "key": "position", "label": "Platform order", "type": "number", "required": true },
       { "key": "requirements", "label": "Requirements", "type": "text", "required": true },

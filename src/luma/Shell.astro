@@ -2,6 +2,7 @@
 import "@fontsource-variable/geist";
 import "./theme.css";
 import Media from "./Media.astro";
+import { mediaUrl } from "./media-url";
 import { loadSite } from "./content";
 import { loadSiteSettings } from "../content/loaders";
 import { staticPageMeta } from "../page-meta";
@@ -14,6 +15,13 @@ interface Props {
   landingSlug?: string;
 }
 const { title, summary, kind, detail } = Astro.props;
+const origin = import.meta.env.PUBLIC_MEDIA_ORIGIN;
+const backgrounds = {
+  "--sky-light": `url("${mediaUrl("sky-light.webp", origin)}")`,
+  "--sky-dark": `url("${mediaUrl("sky-dark.webp", origin)}")`,
+  "--bank-light": `url("${mediaUrl("bank-light.webp", origin)}")`,
+  "--bank-dark": `url("${mediaUrl("bank-dark.webp", origin)}")`,
+};
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const docs = kind === "docs";
 const [{ links, page, usesLaunchCopy }, settings, { seo }] = await Promise.all([
@@ -36,7 +44,7 @@ const defaults =
 ---
 
 <!doctype html>
-<html lang={resolved.locale} data-site-locale={settings.locale} data-three-acts-content={usesLaunchCopy ? "launch" : "cms"}>
+<html style={backgrounds} lang={resolved.locale} data-site-locale={settings.locale} data-three-acts-content={usesLaunchCopy ? "launch" : "cms"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" data-page-defaults={defaults} />
@@ -44,7 +52,7 @@ const defaults =
     <meta name="description" content={resolved.description} />
     <meta name="robots" content={resolved.robots} />
     <link rel="canonical" href={resolved.canonical} />
-    <link rel="icon" href={resolved.favicon || "/media/logo-light.svg"} />
+    <link rel="icon" href={resolved.favicon || mediaUrl("logo-light.svg", origin)} />
     <meta property="og:title" content={resolved.ogTitle} />
     <meta property="og:description" content={resolved.ogDescription} />
     <meta property="og:type" content={resolved.type} />
@@ -53,7 +61,7 @@ const defaults =
     <meta property="og:locale" content={openGraphLocale(resolved.locale)} />
     <meta
       property="og:image"
-      content={resolved.image || new URL("/media/studio-dark.webp", Astro.site).href}
+      content={resolved.image || mediaUrl("studio-dark.webp", origin)}
     />
     <script is:inline type="application/ld+json" set:html={resolved.jsonLd} />
     <script is:inline>
