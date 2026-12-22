@@ -20,7 +20,7 @@ Keep both public identifiers from `.env.example`. The public build reads Source 
 
 Use the LumaCast media library in Three Acts Source for the SVG icons and WebP images. The website keeps only a filename-to-object-key lookup in `src/luma/media-paths.json`. The homepage, documentation, backgrounds, favicon and social preview use this lookup at build time. Old `/media/` links redirect to Cloudflare.
 
-When replacing an image in Source, update the matching object key in the lookup and deploy. Preserve both theme variants. Keep the previous file available for older deployments and rollbacks. The media library cannot detect references in the website code.
+Use **Replace** on the relevant image in Source. Review the replacement and publish to staging or production. The build resolves the original key to the approved file automatically, including after multiple replacements. Each theme has its own image. Keep the original entry and file for older releases and shared links.
 
 ## Edit in Source
 
