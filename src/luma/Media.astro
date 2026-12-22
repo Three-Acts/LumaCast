@@ -1,4 +1,6 @@
 ---
+import { mediaUrl } from "./media-url";
+
 interface Props {
   name: string;
   alt?: string;
@@ -8,14 +10,14 @@ interface Props {
   height?: number;
 }
 const { name, alt = "", icon = false, eager = false, width, height } = Astro.props;
-const path = "/media/" + name + "-";
+const origin = import.meta.env.PUBLIC_MEDIA_ORIGIN;
 const suffix = icon ? ".svg" : ".webp";
 ---
 
 <picture class:list={[icon ? "glyph" : "art"]}>
-  <source media="(prefers-color-scheme: light)" srcset={path + "light" + suffix} />
+  <source media="(prefers-color-scheme: light)" srcset={mediaUrl(name + "-light" + suffix, origin)} />
   <img
-    src={path + "dark" + suffix}
+    src={mediaUrl(name + "-dark" + suffix, origin)}
     alt={alt}
     width={width}
     height={height}

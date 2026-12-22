@@ -14,7 +14,13 @@ npm run bootstrap
 npm run dev
 ```
 
-Keep both public identifiers from `.env.example`. The public build reads Source through the pinned SDK. Local Figma exports in `public/media` include the light and dark variants. [Geist](public/geist-license.txt) loads from the build. No Figma session or temporary image URL is needed.
+Keep both public identifiers from `.env.example`. The public build reads Source through the pinned SDK. LumaCast serves its light and dark images from Cloudflare R2 through `PUBLIC_MEDIA_ORIGIN`. [Geist](public/geist-license.txt) loads from the build. No Figma session or temporary image URL is needed.
+
+## Website images
+
+Use the LumaCast media library in Three Acts Source for the SVG icons and WebP images. The website keeps only a filename-to-object-key lookup in `src/luma/media-paths.json`. The homepage, documentation, backgrounds, favicon and social preview use this lookup at build time. Old `/media/` links redirect to Cloudflare.
+
+When replacing an image in Source, update the matching object key in the lookup and deploy. Preserve both theme variants. Keep the previous file available for older deployments and rollbacks. The media library cannot detect references in the website code.
 
 ## Edit in Source
 
@@ -22,12 +28,12 @@ Open the [LumaCast project](https://source.threeacts.dev/workspaces/three-acts/l
 
 | Collection | Editing guidance |
 | --- | --- |
-| LumaCast guides | A unique slug makes a page under `/docs`. Set the sidebar group and reading order. Keep each group together. Search, contents and previous/next links rebuild automatically. The docs landing page opens Canvas. |
-| LumaCast pages and sections | Keep existing slugs. Edit the homepage, reusable calls to action, page introductions and policy information. |
+| Guides | A unique slug makes a page under `/docs`. Set the sidebar group and reading order. Keep each group together. Search, contents and previous/next links rebuild automatically. The docs landing page opens Canvas. |
+| Pages and sections | Keep existing slugs. Edit the homepage, reusable calls to action, page introductions and policy information. |
 | Product tour | Keep `show`, `stream` and `automations`. Enter four captions per workspace in screenshot order, one per line. The first sentence is bold. |
-| LumaCast navigation | Use a site path without a trailing slash. Set display order and toggle header visibility. The download link has a dedicated header button. |
-| LumaCast release notes | Use a Cast version such as `0.3.3`, a date in `YYYY-MM-DD` and one change per line. The newest release determines the installer tag. |
-| LumaCast installers | Enter exact [release filenames](https://github.com/IT-PSAPE/LumaCast/releases), sizes in MB and requirements. Update installers and release notes together. Check the signing notice and install guide with each release. |
+| Navigation | Use a site path without a trailing slash. Set display order and toggle header visibility. The download link has a dedicated header button. |
+| Release notes | Use a Cast version such as `0.3.3`, a date in `YYYY-MM-DD` and one change per line. The newest release determines the installer tag. |
+| Installers | Enter exact [release filenames](https://github.com/IT-PSAPE/LumaCast/releases), sizes in MB and requirements. Update installers and release notes together. Check the signing notice and install guide with each release. |
 
 In guides and information pages, start each paragraph on a new line. Use `## Heading` for a linked section, `> Note` for an aside, backticks for keys and `[Download](/download)` for links. Links can point to a site path or a path under the product GitHub repository. Place `!canvas|Image description` on its own line to add a figure. Images include `canvas`, `tools`, `layers`, `zoom` and each tour slug followed by 1 through 4.
 
