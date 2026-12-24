@@ -9,3 +9,10 @@ dist/
 coverage/
 .playwright-cli/
 .platform/
+
+# Generated Playwright sessions, screenshots, traces and reports.
+.playwright-mcp/
+test-results/
+playwright-report/
+blob-report/
+output/playwright/
