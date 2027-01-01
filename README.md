@@ -32,8 +32,8 @@ Open the [LumaCast project](https://source.threeacts.dev/workspaces/three-acts/l
 | Pages and sections | Keep existing slugs. Edit the homepage, reusable calls to action, page introductions and policy information. |
 | Product tour | Keep `show`, `stream` and `automations`. Enter four captions per workspace in screenshot order, one per line. The first sentence is bold. |
 | Navigation | Use a site path without a trailing slash. Set display order and toggle header visibility. The download link has a dedicated header button. |
-| Release notes | Use a Cast version such as `0.6.6`, a date in `YYYY-MM-DD` and one change per line. The newest release determines the installer tag. |
-| Installers | Enter exact [release filenames](https://github.com/IT-PSAPE/LumaCast/releases), requirements and, if known, sizes in MB. Every installer must be from the newest release. Update installers and release notes together. Check the signing notice and install guide with each release. |
+| Release notes | Use a Cast version such as `0.6.6`, a date in `YYYY-MM-DD` and one change per line. Installers can only come from a listed release. |
+| Installers | Enter exact [release filenames](https://github.com/IT-PSAPE/LumaCast/releases), requirements and, if known, sizes in MB. The version in the filename sets the download link. Use the newest release that has an installer for that platform: releases can leave one out, and their notes say so. At least one installer must be from the newest release, and the page shows the version of an older one. Update installers and release notes together. Check the signing notice and install guide with each release. |
 
 In guides and information pages, start each paragraph on a new line. Use `## Heading` for a linked section, `> Note` for an aside, backticks for keys and `[Download](/download)` for links. Links can point to a site path or a path under the product GitHub repository. Place `!canvas|Image description` on its own line to add a figure. Images include `canvas`, `tools`, `layers`, `zoom` and each tour slug followed by 1 through 4.
 

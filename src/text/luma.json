@@ -48,6 +48,7 @@
     "button": "Download LumaCast",
     "buttonFor": "Download LumaCast for {platform}",
     "size": "{size} MB",
+    "version": "Version {version}",
     "notes": "Release notes →",
     "read": "Read before installing",
     "goodToKnow": "Good to know",

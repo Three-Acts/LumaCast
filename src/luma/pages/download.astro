@@ -8,7 +8,7 @@ import { loadSite } from "../content";
 import { day, installPath, repository } from "../model";
 const { page, downloads, latest } = await loadSite();
 const { title, summary, body } = page("download");
-const base = repository + "/releases/download/cast-v" + latest.version + "/";
+const link = (version: string, file: string) => `${repository}/releases/download/cast-v${version}/${file}`;
 const ext = (file: string) =>
   file
     .split(".")
@@ -31,13 +31,14 @@ const label = (file: string, size?: number) =>
             {d.title}
           </h2>
           <p>{d.requirements}</p>
-          <a class="btn primary" aria-label={text.download.buttonFor.replace("{platform}", d.title)} href={base + d.file}>
+          <a class="btn primary" aria-label={text.download.buttonFor.replace("{platform}", d.title)} href={link(d.version, d.file)}>
             <Media icon name="install" />
             {text.download.button}
           </a>
           <div>
+            {d.version !== latest.version && text.download.version.replace("{version}", d.version) + " · "}
             {label(d.file, d.size)}{" "}
-            {d.alternate && <a href={base + d.alternate}>{label(d.alternate, d.otherSize)}</a>}
+            {d.alternate && <a href={link(d.version, d.alternate)}>{label(d.alternate, d.otherSize)}</a>}
           </div>
         </div>
       ))}
