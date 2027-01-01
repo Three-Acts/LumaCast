@@ -123,7 +123,8 @@ export function prepare(input: Input, revision?: string) {
   const latest = releases[0]!;
   const downloads = content.downloads.map((installer) => {
     if (!["mac", "windows", "linux"].includes(installer.slug)) throw new Error("Unknown platform");
-    if ([installer.size, installer.otherSize].some((size) => size != null && size <= 0))
+    // Source sends an empty number as 0. The page then leaves the size out.
+    if ([installer.size, installer.otherSize].some((size) => size != null && size < 0))
       throw new Error("Check download sizes for " + installer.slug);
     const version = installerVersion(installer.file);
     if (

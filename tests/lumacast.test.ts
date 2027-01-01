@@ -42,6 +42,12 @@ test("an unsafe link, a duplicate guide or mismatched release must stop the buil
   assert.throws(() => prepare({ ...initial, downloads: [launch.downloads[0]!] }), /latest release/);
 });
 
+test("fields left empty in Source count as left out", () => {
+  const downloads = launch.downloads.map((item) => ({ alternate: "", size: 0, otherSize: 0, translations: "", ...item }));
+  assert.equal(prepare({ ...initial, downloads }).downloads.length, 3);
+  assert.throws(() => prepare({ ...initial, downloads: [{ ...downloads[0]!, size: -1 }] }), /download sizes/);
+});
+
 test("a platform that the newest release leaves out keeps its last installer", () => {
   const { downloads, latest } = prepare(initial);
   const versions = Object.fromEntries(downloads.map((item) => [item.slug, item.version]));
