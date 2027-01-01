@@ -10,6 +10,8 @@ import { loadFaqs, loadProductCategories, loadProducts, relatedProducts } from "
 import { isProductOption } from "../../content/product-options";
 import { productMeta } from "../../page-meta";
 import { ProductPage } from "../../views/shop/product-page";
+import { pagePath } from "../../content/routable";
+import text from "../../text/shop.json";
 
 export async function getStaticPaths() {
   const products = await loadProducts();
@@ -29,8 +31,8 @@ const related = relatedProducts(product, allProducts, 3);
 const meta = productMeta(product);
 
 const breadcrumbItems = [
-  { label: "Shop", href: "/shop" },
-  ...(category ? [{ label: category.name, href: `/shop/category/${category.slug}` }] : []),
+  { label: text.breadcrumb, href: "/shop" },
+  ...(category ? [{ label: category.name, href: pagePath("/shop/category", category.slug) }] : []),
   { label: product.title }
 ];
 

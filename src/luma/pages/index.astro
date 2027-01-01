@@ -1,4 +1,5 @@
 ---
+import text from "../../text/luma.json";
 import Shell from "../Shell.astro";
 import Media from "../Media.astro";
 import Actions from "../Actions.astro";
@@ -25,7 +26,7 @@ const hero = page("home"),
         <Media name={name} icon />
       ))}
       <span />
-      macOS, Windows and Linux
+      {text.home.platforms}
     </div>
     <div class="window">
       <Media
@@ -33,14 +34,14 @@ const hero = page("home"),
         width={1080}
         height={675}
         eager
-        alt="LumaCast Stream workspace with a live camera, countdown preview, audio mixer and scene thumbnails"
+        alt={text.home.studioAlt}
       />
     </div>
     <div class="meta">
-      LumaCast {latest.version}
+      {text.brand} {latest.version}
       <span />
       <a href="/whats-new">
-        What’s new <Media icon name="arrow" />
+        {text.home.whatsNew} <Media icon name="arrow" />
       </a>
     </div>
   </section>
@@ -60,15 +61,15 @@ const hero = page("home"),
             <h3>{mode.title}</h3>
             <p>{mode.summary}</p>
           </div>
-          <Media name={mode.slug} width={379} height={315} alt={mode.title + " workspace"} />
+          <Media name={mode.slug} width={379} height={315} alt={text.home.workspaceAlt.replace("{name}", mode.title)} />
         </a>
       ))}
     </div>
   </section>
-  <section class="tour wrap" aria-label="Product tour">
+  <section class="tour wrap" aria-label={text.home.tour}>
     <h2 class="shine">{tour.title}</h2>
     <p>{tour.summary}</p>
-    <div class="tabs" role="group" aria-label="Workspaces">
+    <div class="tabs" role="group" aria-label={text.home.workspaces}>
       {modes.map((mode, i) => (
         <button id={mode.slug} aria-pressed={i === 0}>
           {mode.title}
@@ -83,7 +84,7 @@ const hero = page("home"),
               <Media name={mode.slug + (j + 1)} width={1200} height={508} alt={line} />
             </div>
           ))}
-          <button class="autoplay" aria-label="Pause tour">
+          <button class="autoplay" aria-label={text.home.pause} data-pause={text.home.pause} data-play={text.home.play}>
             Ⅱ
           </button>
         </div>
@@ -104,10 +105,10 @@ const hero = page("home"),
       </div>
     ))}
     <div class="meta">
-      Want the details?
+      {text.home.details}
       <span />
       <a href="/docs">
-        Explore all features in the docs <Media icon name="arrow" />
+        {text.home.explore} <Media icon name="arrow" />
       </a>
     </div>
   </section>
@@ -130,7 +131,7 @@ const hero = page("home"),
       tabs[i]!.setAttribute("aria-pressed", String(active));
       if (!active) return;
       const play = panel.querySelector("button")!;
-      play.setAttribute("aria-label", paused ? "Play tour" : "Pause tour");
+      play.setAttribute("aria-label", (paused ? play.dataset.play : play.dataset.pause)!);
       play.textContent = paused ? "▶" : "Ⅱ";
       panel
         .querySelectorAll(".stage>div")

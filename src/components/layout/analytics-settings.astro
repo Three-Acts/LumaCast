@@ -1,27 +1,24 @@
 ---
 import type { SiteAnalytics } from "@three-acts/sdk/content";
 import { Button } from "../ui/button";
+import { fill } from "../../lib/text";
+import text from "../../text/analytics.json";
 
 type Props = { settings: SiteAnalytics };
 const { settings } = Astro.props;
-const providerName = settings.provider === "ga4" ? "Google Analytics" : "Plausible";
+const service = { ga4: "Google Analytics", gtm: "Google Tag Manager", plausible: "Plausible", fathom: "Fathom" }[settings.provider];
 ---
 
-<li
-  data-site-analytics
-  data-provider={settings.provider}
-  data-analytics-id={settings.id}
-  data-open-preferences={settings.waitForConsent ? "true" : "false"}
-  hidden
->
-  <details>
-    <summary class="focus-ring cursor-pointer hover:underline">Analytics preferences</summary>
-    <div class="mt-sm flex max-w-narrow flex-col gap-sm rounded-card border border-line-strong bg-surface p-md text-small">
-      <p>Allow {providerName} to measure visits and form submissions on this site.</p>
-      <p data-analytics-status aria-live="polite" class="text-small"></p>
+<li data-site-analytics data-provider={settings.provider} data-analytics-id={settings.id} data-consent={settings.consent} class="group" hidden>
+  {/* Someone who has not been asked yet sees the same panel at the bottom of the screen. */}
+  <details class="group-data-asking:fixed group-data-asking:inset-x-0 group-data-asking:bottom-0 group-data-asking:z-overlay group-data-asking:px-gutter group-data-asking:pb-md">
+    <summary class="link-plain cursor-pointer group-data-asking:hidden">{text.title}</summary>
+    <div role="group" aria-label={text.title} class="mt-sm flex max-w-narrow flex-col gap-sm rounded-card border border-line-strong bg-surface p-md text-small text-ink">
+      <p>{fill(text.question, { service })}</p>
+      <p data-analytics-status aria-live="polite" class="group-data-asking:sr-only"></p>
       <div class="grid gap-sm min-portrait:grid-cols-2">
-        <Button.Root type="button" size="sm" className="whitespace-normal" data-analytics-grant>Allow analytics</Button.Root>
-        <Button.Root type="button" size="sm" variant="secondary" className="whitespace-normal" data-analytics-deny>Keep off</Button.Root>
+        <Button.Root type="button" size="sm" variant="secondary" className="whitespace-normal" data-analytics-deny>{text.deny}</Button.Root>
+        <Button.Root type="button" size="sm" variant="secondary" className="whitespace-normal" data-analytics-grant>{text.allow}</Button.Root>
       </div>
     </div>
   </details>

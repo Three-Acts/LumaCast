@@ -5,6 +5,8 @@ import { Grid } from "../layout/grid";
 import { Card } from "../ui/card";
 import { EmptyState } from "../ui/empty-state";
 import { AvailabilityBadge } from "./availability-badge";
+import { pagePath } from "../../content/routable";
+import text from "../../text/shop.json";
 
 /** Featured products first (in their existing relative order), then the rest alphabetically by title. */
 export function sortProductsForGrid(products: readonly Product[]): Product[] {
@@ -26,12 +28,12 @@ type ProductGridProps = {
  * carrying an `AvailabilityBadge` and compare-at pricing. Renders an
  * `EmptyState` instead of an empty grid when `products` is empty.
  */
-export function ProductGrid({ products, className, emptyTitle = "No products here yet", emptyDescription, emptyAction }: ProductGridProps) {
+export function ProductGrid({ products, className, emptyTitle = text.emptyTitle, emptyDescription, emptyAction }: ProductGridProps) {
   if (products.length === 0) {
     return (
       <EmptyState.Root
         title={emptyTitle}
-        description={emptyDescription ?? "Check back soon — we're roasting more."}
+        description={emptyDescription ?? text.emptyDescription}
         action={emptyAction}
         className={className}
       />
@@ -44,7 +46,7 @@ export function ProductGrid({ products, className, emptyTitle = "No products her
         <Card.Product
           key={product.id}
           title={product.title}
-          href={`/shop/${product.slug}`}
+          href={pagePath("/shop", product.slug)}
           image={product.images[0]}
           price={product.price}
           compareAtPrice={product.compareAtPrice}

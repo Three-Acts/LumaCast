@@ -3,6 +3,9 @@ import { Grid } from "../layout/grid";
 import { Section } from "../layout/section";
 import { Tile } from "../ui/tile";
 import { Typography } from "../ui/typography";
+import { pagePath } from "../../content/routable";
+import { twoDigits } from "../../lib/format";
+import text from "../../text/home.json";
 
 type ShopByCategorySectionProps = {
   categories: ProductCategory[];
@@ -20,17 +23,17 @@ export function ShopByCategorySection({ categories }: ShopByCategorySectionProps
     <Section.Root>
       <Section.Container>
         <div className="mb-3xl flex flex-col gap-md">
-          <Typography.Eyebrow mark="01">Shop</Typography.Eyebrow>
-          <Typography.Title className="max-w-measure">What&apos;s in the box</Typography.Title>
+          <Typography.Eyebrow mark="01">{text.categories.eyebrow}</Typography.Eyebrow>
+          <Typography.Title className="max-w-measure">{text.categories.title}</Typography.Title>
         </div>
         <Grid.Root cols={4}>
           {shown.map((category, index) => (
             <Tile.Root
               key={category.slug}
-              mark={String(index + 1).padStart(2, "0")}
+              mark={twoDigits(index + 1)}
               title={category.name}
               description={category.description}
-              href={`/shop/category/${category.slug}`}
+              href={pagePath("/shop/category", category.slug)}
             />
           ))}
         </Grid.Root>

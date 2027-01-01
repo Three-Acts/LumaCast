@@ -11,7 +11,7 @@ export const config: VercelConfig = {
   installCommand: "node scripts/install-platform.mjs && npm ci",
   buildCommand: "npm run build",
   outputDirectory: "dist",
-  cleanUrls: true,
+  // The build emits clean URL aliases after explicit CMS redirects.
   // Preserve links shared before the Cloudflare migration, including cached
   // pages and social images. New HTML points directly to the media origin.
   redirects: mediaOrigin
@@ -23,7 +23,20 @@ export const config: VercelConfig = {
     : [],
   // Vercel evaluates rewrites separately from Astro's build. The shared API
   // enforces the live site capability and authorizes each forwarded request.
+  // Framing is left open on purpose so previews and embeds keep working.
+  headers: [{
+    source: "/(.*)",
+    headers: [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
+    ]
+  }],
   rewrites: apiOrigin && !readOnly
-    ? [routes.rewrite("/api/site/features", `${apiOrigin}/api/site/features`), routes.rewrite("/api/(auth|forms|shop)/(.*)", `${apiOrigin}/api/$1/$2`)]
+    ? [
+        routes.rewrite("/api/site/features", `${apiOrigin}/api/site/features`),
+        routes.rewrite("/api/site/live/:key", `${apiOrigin}/api/site/live/:key`),
+        routes.rewrite("/api/(auth|forms|shop)/(.*)", `${apiOrigin}/api/$1/$2`)
+      ]
     : []
 };

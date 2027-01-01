@@ -1,0 +1,10 @@
+{
+  "title": "Analytics preferences",
+  "question": "Allow {service} to measure visits, scrolling, clicks and form submissions on this site? What you type in a form is never included. This browser also remembers for 30 days which ad or website brought you and which pages you open, and we see that if you send us a form, booking or order.",
+  "deny": "Don’t allow",
+  "allow": "Allow",
+  "turnOff": "Turn off",
+  "allowed": "Analytics is allowed.",
+  "off": "Analytics is off.",
+  "thisPageOnly": "This choice applies only to this page. Reloading may restore your previous choice."
+}

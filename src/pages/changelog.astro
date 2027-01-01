@@ -1,17 +1,16 @@
 ---
 import { loadArticles } from "../content/loaders";
+import { pagePath } from "../content/routable";
 import { Notice } from "../components/ui/notice";
 import { formatDate } from "../lib/format";
 import BaseLayout from "../layouts/base-layout.astro";
-import { infoPageMeta, isPageLive } from "../page-meta";
+import { infoPageMeta } from "../page-meta";
+import text from "../text/changelog.json";
 import { InfoPage } from "../views/info/info-page";
 
-const meta = await infoPageMeta("/changelog", {
-  title: "Changelog",
-  description: "Recent releases and what changed in each one."
-});
+const meta = await infoPageMeta("/changelog");
 
-const [live, articles] = await Promise.all([isPageLive("/changelog"), loadArticles()]);
+const articles = await loadArticles();
 
 const releases = articles
   .filter((article) => article.categorySlug === "release-notes")
@@ -19,16 +18,16 @@ const releases = articles
   .slice(0, 6)
   .map((article) => ({
     heading: article.title,
-    body: `${formatDate(article.publishedAt)}\n\n${article.excerpt}\n\n/blog/${article.slug}`
+    body: `${formatDate(article.publishedAt)}\n\n${article.excerpt}\n\n${pagePath("/blog", article.slug)}`
   }));
 ---
 
 <BaseLayout seo={meta.seo}>
-  <InfoPage eyebrow="Changelog" title="Changelog" lede="What shipped, and when." sections={releases}>
+  <InfoPage eyebrow={text.eyebrow} title={text.title} lede={text.lede} sections={releases}>
     {
-      !live && (
-        <Notice.Root tone="info" title="Coming soon" className="mb-4xl desktop:mb-5xl">
-          The full changelog isn't live yet — here are the most recent releases from the journal in the meantime.
+      releases.length === 0 && (
+        <Notice.Root tone="info" title={text.emptyTitle} className="mb-4xl desktop:mb-5xl">
+          {text.emptyDescription}
         </Notice.Root>
       )
     }

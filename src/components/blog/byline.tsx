@@ -2,7 +2,10 @@ import type { HTMLAttributes } from "react";
 import type { Author } from "@three-acts/sdk/content";
 import { cn } from "../../lib/class-names";
 import { Avatar, type AvatarSize } from "../ui/avatar";
-import { formatDate } from "../../lib/format";
+import { formatCount, formatDate } from "../../lib/format";
+import { pagePath } from "../../content/routable";
+import { localPath } from "../../lib/locale";
+import text from "../../text/journal.json";
 
 type BylineProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
   className?: string;
@@ -16,7 +19,7 @@ type BylineProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
 
 /** Author avatar (square) + name (linked to `/authors/:slug`) + date/reading-time, all in one row. Used on the lead article, the article header, and anywhere else a byline appears. */
 export function Byline({ author, linkAuthor = true, publishedAt, readingTime, avatarSize = "sm", className, ...props }: BylineProps) {
-  const metaParts = [publishedAt ? formatDate(publishedAt) : null, typeof readingTime === "number" ? `${readingTime} min read` : null].filter(
+  const metaParts = [publishedAt ? formatDate(publishedAt) : null, typeof readingTime === "number" ? formatCount(text.readingTime, readingTime) : null].filter(
     (part): part is string => Boolean(part)
   );
 
@@ -30,7 +33,7 @@ export function Byline({ author, linkAuthor = true, publishedAt, readingTime, av
       <div className="flex flex-wrap items-center gap-x-xs gap-y-2xs text-small text-ink">
         {author &&
           (linkAuthor ? (
-            <a href={`/authors/${author.slug}`} className="focus-ring font-medium text-ink hover:underline">
+            <a href={localPath(pagePath("/authors", author.slug))} className="link-plain font-medium text-ink">
               {author.name}
             </a>
           ) : (

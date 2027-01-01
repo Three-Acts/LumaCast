@@ -1,0 +1,68 @@
+{
+  "checking": "Checking your saved cart…",
+  "check": "Check your saved cart",
+  "checkingCart": "Checking your cart…",
+  "title": "Your saved cart",
+  "open": "Check saved cart",
+  "close": "Close",
+  "notice": {
+    "notSaved": "Your changes haven’t been saved to your account. Try again before leaving.",
+    "notCleared": "The cart on this device changed or couldn’t be cleared. Check it before continuing.",
+    "notChecked": "We couldn’t check your saved cart. Your items are still safe.",
+    "conflict": "Your cart changed on another device.",
+    "separate": {
+      "one": "Your {count} device item is separate. You’re using your saved cart.",
+      "other": "Your {count} device items are separate. You’re using your saved cart."
+    }
+  },
+  "save": {
+    "message": "This device has items you can save to your account.",
+    "resume": "Review your cart to continue",
+    "title": "Save this cart to your account?",
+    "introduction": "Save these items to continue shopping on any device.",
+    "alternative": "If you keep them on this device, your account cart will start empty. Sign out to use these items again.",
+    "accept": "Save to account",
+    "decline": "Keep on this device"
+  },
+  "merge": {
+    "message": "Review the items on this device before continuing.",
+    "resume": "Review your carts to continue",
+    "pending": "Combining your carts…",
+    "title": "Review your carts",
+    "introduction": "Combine the items on this device with your saved cart, or keep both carts separate.",
+    "alternative": "If you keep them separate, you’ll use your saved cart now. This device’s cart will be here when you sign out.",
+    "accept": "Combine these carts"
+  },
+  "items": {
+    "changed": "The items or available quantities changed. Check the new quantities before continuing.",
+    "quantity": "Qty {quantity}",
+    "combined": "{quantity} combined",
+    "sources": "{saved} saved + {device} on this device",
+    "alreadyCombined": "Already combined. We won’t add these again.",
+    "reduced": "Reduced from {wanted} to {quantity}, the most you can order.",
+    "unavailable": "Unavailable. This item won’t be included.",
+    "code": "We’ll check {code} again at checkout.",
+    "omittedCodes": "Codes left out of the combined cart — {codes}."
+  },
+  "compare": {
+    "title": "Compare carts",
+    "introduction": "This cart changed on another device. Choose which version to save.",
+    "mine": "With my changes",
+    "saved": "Saved cart",
+    "empty": "Empty cart",
+    "code": "Code {code}",
+    "tooManyItems": {
+      "one": "These changes exceed the limit of {count} different item.",
+      "other": "These changes exceed the limit of {count} different items."
+    },
+    "keepMine": "Keep my changes"
+  },
+  "oversized": {
+    "items": {
+      "one": "This device’s cart has {count} different item. A cart can hold up to {limit}. The {count} item is still on this device.",
+      "other": "This device’s cart has {count} different items. A cart can hold up to {limit}. All {count} items are still on this device."
+    },
+    "separate": "Keep the carts separate to use your saved cart now. To combine them later, sign out, remove items from this device’s cart and sign back in.",
+    "signOut": "Sign out to edit device cart"
+  }
+}

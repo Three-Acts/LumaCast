@@ -14,7 +14,7 @@ const initial = { ...launch, pages, guides };
 test("only the initial empty Source revision may use the LumaCast launch copy", () => {
   assert.equal(prepare(empty, launchRevision).usesLaunchCopy, true);
   assert.equal(prepare(initial, launchRevision).usesLaunchCopy, false);
-  assert.equal(prepare(empty, launchRevision).latest.version, "0.3.3");
+  assert.equal(prepare(empty, launchRevision).latest.version, "0.6.6");
   assert.throws(() => prepare(empty, "after-withdrawal"), /Missing LumaCast content/);
   assert.throws(() => prepare({ ...empty, guides }, launchRevision), /Missing LumaCast content/);
 });
@@ -24,7 +24,7 @@ test("withdrawing a guide is safe only after links to it are removed", () => {
   const partial = without("troubleshooting");
   assert.equal(partial.guides.length, guides.length - 1);
   assert.equal(partial.paths.includes("/docs/troubleshooting"), false);
-  for (const slug of ["cloud", "permissions", "install", "chord"]) {
+  for (const slug of ["cloud", "permissions", "install", "sync"]) {
     assert.throws(() => without(slug), new RegExp("Missing link target /docs/" + slug));
   }
 });

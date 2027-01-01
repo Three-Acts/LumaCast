@@ -22,7 +22,9 @@ jobs:
           node-version: 24
           cache: npm
       - name: Verify and stage the pinned platform SDK release
-        run: THREE_ACTS_RELEASE_OFFLINE=1 node scripts/install-platform.mjs
+        env:
+          THREE_ACTS_RELEASE_OFFLINE: "1"
+        run: node scripts/install-platform.mjs
       - run: npm ci --no-audit
       - run: npm run lint
       - run: npm run typecheck
@@ -30,3 +32,4 @@ jobs:
       - name: Check the published Source content and canonical URL
         run: cp .env.example .env && THREE_ACTS_RELEASE=1 THREE_ACTS_THUMBNAIL=1 npm run build
       - run: test -s dist/three-acts-thumbnail.jpg
+      - run: npm run check:layout

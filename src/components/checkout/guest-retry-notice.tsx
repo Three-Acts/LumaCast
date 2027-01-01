@@ -3,6 +3,7 @@ import type { Draft } from "./checkout-details";
 import { countryChoice } from "./countries";
 import { discardGuestRetry, guestRetryExpiry, takeGuestRetry } from "./guest-retry";
 import { Notice } from "../ui/notice";
+import text from "../../text/checkout.json";
 
 function retryState() {
   const expires = guestRetryExpiry();
@@ -39,22 +40,22 @@ export function GuestRetryNotice({ delivery, restore }: { delivery: boolean; res
   }
 
   if (!state) return null;
-  if (state === "restored") return <Notice.Root tone="success">Name, email and billing address restored.</Notice.Root>;
+  if (state === "restored") return <Notice.Root tone="success">{text.savedDetails.restored}</Notice.Root>;
   return (
-    <Notice.Root title={state === "expired" ? "Saved details expired" : "Try again with your saved details"}>
+    <Notice.Root title={state === "expired" ? text.savedDetails.expiredTitle : text.savedDetails.title}>
       {state === "expired" ? (
-        <p>For your privacy, details are kept for only 15 minutes. Please enter them again.</p>
+        <p>{text.savedDetails.expiredNote}</p>
       ) : (
-        <p>Reuse your name, email and billing address.{delivery && " Enter the delivery details again to confirm the recipient."}</p>
+        <p>{text.savedDetails.note}{delivery && ` ${text.savedDetails.deliveryNote}`}</p>
       )}
       <div className="mt-xs flex flex-wrap gap-md">
         {state !== "expired" && (
-          <button type="button" onClick={reuse} className="focus-ring font-medium underline underline-offset-sm">
-            Reuse my details for this retry
+          <button type="button" onClick={reuse} className="link-text font-medium">
+            {text.savedDetails.reuse}
           </button>
         )}
-        <button type="button" onClick={dismiss} className="focus-ring font-medium underline underline-offset-sm">
-          {state === "expired" ? "Enter details" : "Discard saved details"}
+        <button type="button" onClick={dismiss} className="link-text font-medium">
+          {state === "expired" ? text.savedDetails.enter : text.savedDetails.discard}
         </button>
       </div>
     </Notice.Root>

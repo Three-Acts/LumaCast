@@ -5,11 +5,16 @@ import { ProductGrid } from "../../components/shop/product-grid";
 import { AvailabilityBadge } from "../../components/shop/availability-badge";
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
+import { Disclosure } from "../../components/ui/disclosure";
 import { Price } from "../../components/ui/price";
 import { Prose } from "../../components/ui/prose";
 import { Typography } from "../../components/ui/typography";
 import { Section } from "../../components/layout/section";
 import { mediaUrl } from "../../lib/media";
+import { pagePath } from "../../content/routable";
+import { localPath } from "../../lib/locale";
+import { fill } from "../../lib/text";
+import text from "../../text/shop.json";
 
 /**
  * `/shop/[slug]`'s static content, split into small pieces rather than one
@@ -29,7 +34,7 @@ function Header({ product, category }: HeaderProps) {
   return (
     <div className="flex flex-col gap-sm">
       {category && (
-        <a href={`/shop/category/${category.slug}`} className="focus-ring w-fit text-small uppercase tracking-eyebrow text-ink hover:underline">
+        <a href={localPath(pagePath("/shop/category", category.slug))} className="link-plain w-fit text-small uppercase tracking-eyebrow text-ink">
           {category.name}
         </a>
       )}
@@ -43,10 +48,10 @@ function Pricing({ product }: { product: Product }) {
   return (
     <div className="flex flex-col gap-sm">
       <div className="flex flex-wrap items-center gap-sm">
-        <Price.Root amount={product.price} compareAtPrice={product.compareAtPrice} currency={product.currency} />
+        <Price.Root amount={product.price} compareAtPrice={product.compareAtPrice} currency={product.currency} className="text-h3" />
         <AvailabilityBadge product={product} />
       </div>
-      <p className="text-small uppercase tracking-eyebrow text-ink">SKU: {product.sku}</p>
+      <p className="text-small uppercase tracking-eyebrow text-ink">{fill(text.product.sku, { sku: product.sku })}</p>
       <p className="text-body text-ink">{product.shortDescription}</p>
     </div>
   );
@@ -61,7 +66,7 @@ function Details({ product }: { product: Product }) {
     <div className="flex flex-col gap-xl">
       {product.description.trim() && (
         <div className="flex flex-col gap-md rounded-card border border-line-strong bg-surface p-xl">
-          <h2 className="text-small font-medium uppercase tracking-eyebrow text-ink">What you get</h2>
+          <h2 className="text-small font-medium uppercase tracking-eyebrow text-ink">{text.product.descriptionTitle}</h2>
           <Prose.Root body={product.description} />
         </div>
       )}
@@ -71,9 +76,9 @@ function Details({ product }: { product: Product }) {
           href={specSheet}
           target="_blank"
           rel="noopener noreferrer"
-          className="focus-ring inline-flex w-fit items-center gap-xs text-body text-ink underline decoration-hairline underline-offset-sm hover:no-underline"
+          className="link-text inline-flex items-center gap-xs text-body text-ink"
         >
-          View spec sheet
+          {text.product.specSheet}
         </a>
       )}
 
@@ -106,26 +111,18 @@ function Questions({ faqs }: { faqs: Faq[] }) {
     <Section.Root>
       <Section.Container className="max-w-article">
         <Section.Header
-          title="Questions"
+          title={text.product.questionsTitle}
           action={
             <Button.Link href="/faq" variant="ghost" icon="arrow">
-              See all FAQs
+              {text.product.faqLink}
             </Button.Link>
           }
         />
-        <div className="flex flex-col border-t border-line-strong">
+        <div className="border-b border-line-strong">
           {items.map((faq) => (
-            <details key={faq.id} className="group border-b border-line-strong py-lg">
-              <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-md text-body font-medium text-ink [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <span aria-hidden="true" className="shrink-0 text-h3 leading-none text-ink">
-                  +
-                </span>
-              </summary>
-              <div className="mt-md">
-                <Prose.Root body={faq.answer} />
-              </div>
-            </details>
+            <Disclosure key={faq.id} title={faq.question}>
+              <Prose.Root body={faq.answer} />
+            </Disclosure>
           ))}
         </div>
       </Section.Container>
@@ -141,7 +138,7 @@ function Related({ products }: { products: Product[] }) {
   return (
     <Section.Root>
       <Section.Container>
-        <Section.Header title="Related pieces" />
+        <Section.Header title={text.product.relatedTitle} />
         <ProductGrid products={products} />
       </Section.Container>
     </Section.Root>

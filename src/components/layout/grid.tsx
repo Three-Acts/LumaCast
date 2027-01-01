@@ -7,7 +7,7 @@ type GridCols = 2 | 3 | 4;
 
 /**
  * Mobile-first responsive tracks: 1-up portrait, 2-up landscape, then step up
- * to the requested column count at tablet (`cols=3`) / desktop (`cols=4`).
+ * to three at tablet (`cols=3`) or four at desktop (`cols=4`, so a set of four never leaves one alone).
  * Gaps are always the system's Relume tokens: `gap-x-gap` (2rem) columns, `gap-y-gap-y` (3rem) rows.
  */
 const gridVariants = cv({
@@ -16,7 +16,7 @@ const gridVariants = cv({
     cols: {
       "2": ["grid-cols-1", "min-landscape:grid-cols-2"],
       "3": ["grid-cols-1", "min-landscape:grid-cols-2", "tablet:grid-cols-3"],
-      "4": ["grid-cols-1", "min-landscape:grid-cols-2", "tablet:grid-cols-3", "desktop:grid-cols-4"]
+      "4": ["grid-cols-1", "min-landscape:grid-cols-2", "desktop:grid-cols-4"]
     }
   },
   defaultVariants: { cols: "3" }

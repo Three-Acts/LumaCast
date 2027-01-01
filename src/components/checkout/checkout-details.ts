@@ -50,11 +50,15 @@ function trimAddress(value: Address): Address {
   };
 }
 
-export function checkoutContact(details: Details, delivery: boolean, preference?: boolean) {
+/** The pinned SDK release is older than `collection`, so its types don't have it yet. */
+export const isCollected = (order: object & { collection?: true }): boolean => order.collection === true;
+
+/** Without delivery, for a collected or digital order, the only address is the billing one. */
+export function checkoutContact(details: Details, delivery: boolean, preference?: boolean, collecting = false) {
   const { name, email, phone, shipping, billing } = details;
   return {
     customer: { name: name.trim(), email: email.trim(), ...(phone.trim() ? { phone: phone.trim() } : {}) },
-    shipping: { ...trimAddress(shipping), method: "domestic" as const },
+    shipping: { ...trimAddress(shipping), method: collecting ? "collection" as const : "domestic" as const },
     ...(delivery ? { billing: trimAddress(billing) } : {}),
     ...(preference !== undefined ? { marketingOptInChanged: true, marketingOptIn: preference } : {})
   };

@@ -56,7 +56,6 @@ test("a blank CMS leaves template sections empty without masking site or infrast
   assert.deepEqual(await content.listArticleCategories(), []);
   assert.deepEqual(await content.listTestimonials(), []);
   assert.deepEqual(await content.listFaqs(), []);
-  assert.deepEqual(await content.listRecords("faqs"), []);
   await assert.rejects(content.listRecords("custom-speakers"), { code });
   await assert.rejects(content.listPageSettings(), { code });
   await assert.rejects(content.getSiteSettings(), { code });
@@ -65,4 +64,15 @@ test("a blank CMS leaves template sections empty without masking site or infrast
   status = 503;
   code = "unavailable";
   await assert.rejects(make().listTestimonials(), { code });
+});
+
+test("every response carries safe default headers and can still be framed", async () => {
+  const { config } = await import("../vercel.ts");
+  const [rule] = config.headers ?? [];
+  assert.equal(rule?.source, "/(.*)");
+  const headers = new Map(rule?.headers.map(({ key, value }) => [key.toLowerCase(), value]));
+  assert.equal(headers.get("x-content-type-options"), "nosniff");
+  assert.equal(headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  assert.equal(headers.get("permissions-policy"), "camera=(), microphone=(), geolocation=()");
+  assert.ok(!headers.has("x-frame-options") && !headers.has("content-security-policy"));
 });

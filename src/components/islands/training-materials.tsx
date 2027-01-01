@@ -5,13 +5,14 @@ import { readTrainingResource, type TrainingResource } from "@three-acts/sdk/aut
 import { AuthProvider, useAuth } from "@three-acts/sdk/auth/react";
 import { apiFetch } from "../../lib/api-client";
 import { authClient } from "../../lib/session";
+import { fill } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/training.json";
 import { Button } from "../ui/button";
 import { Notice } from "../ui/notice";
 
-const materials = [
-  { id: "lesson", title: "Practice lesson", audience: "Members and mentors", action: "Read lesson", signIn: "Sign in to read" },
-  { id: "guide", title: "Exercise sheet", audience: "Mentors only · Text file", action: "Download sheet", signIn: "Sign in to download" }
-] as const;
+const resources = ["lesson", "guide"] as const;
+const sheetFile = "feedback-exercise.txt";
 
 type ReaderState = {
   lesson?: string;
@@ -22,19 +23,17 @@ type ReaderState = {
 
 function explain(error: unknown, resource: TrainingResource): string {
   if (error instanceof ApiRequestError) {
-    if (error.status === 403) return resource === "lesson"
-      ? "This account needs membership on this site. If you’ve just joined, try again."
-      : "This account needs mentor access on this site. If your access changed, try again.";
-    if (error.status === 404) return "Training is unavailable on this site.";
-    if (error.status === 503) return "Training is temporarily unavailable. Try again in a moment.";
+    if (error.status === 403) return text.materials[resource].restricted;
+    if (error.status === 404) return text.notOnSite;
+    if (error.status === 503) return text.unavailable;
   }
-  return "We couldn’t check your access. Check your connection and try again.";
+  return text.accessError;
 }
 
-function downloadSheet(text: string) {
+function downloadSheet(contents: string) {
   const link = document.createElement("a");
-  link.download = "feedback-exercise.txt";
-  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  link.download = sheetFile;
+  const url = URL.createObjectURL(new Blob([contents], { type: "text/plain;charset=utf-8" }));
   link.href = url;
   try {
     link.click();
@@ -56,13 +55,13 @@ function Reader({ token }: { token?: string }) {
     const current = () => !controller.signal.aborted && authClient.getAccessToken() === token;
     setState(({ lesson }) => ({ lesson, pending: resource }));
     try {
-      const text = await readTrainingResource(apiFetch, resource, { signal: controller.signal });
+      const contents = await readTrainingResource(apiFetch, resource, { signal: controller.signal });
       if (!current()) return;
       if (resource === "lesson") {
         history.replaceState(history.state, "", "#lesson");
-        setState({ lesson: text });
+        setState({ lesson: contents });
       } else {
-        downloadSheet(text);
+        downloadSheet(contents);
         setState(({ lesson }) => ({ lesson, downloaded: true }));
       }
     } catch (error) {
@@ -70,7 +69,8 @@ function Reader({ token }: { token?: string }) {
         const status = error instanceof ApiRequestError ? error.status : undefined;
         const issue = { resource, message: explain(error, resource), restricted: status === 403 };
         // Keep the member's place when the server confirms only the file is restricted.
-        const fileOnly = resource === "guide" && error instanceof ApiRequestError && error.code === "training_mentor_required";
+        const fileOnly = resource === "guide" && error instanceof ApiRequestError &&
+          (error.code === "training_mentor_required" || error.code === "training_guide_forbidden");
         const denied = status === 401 || status === 404 || (status === 403 && !fileOnly);
         setState(({ lesson }) => ({ lesson: denied ? undefined : lesson, issue }));
       }
@@ -116,9 +116,10 @@ function Reader({ token }: { token?: string }) {
   return (
     <div className="text-body text-ink">
       <p className="sr-only" role="status">
-        {state.pending === "guide" ? "Preparing the sheet…" : state.pending === "lesson" ? "Opening the lesson…" : ""}
+        {state.pending ? text.materials[state.pending].opening : ""}
       </p>
-      {materials.map(({ id, title, audience, action, signIn }) => {
+      {resources.map((id) => {
+        const { title, audience, open, signIn } = text.materials[id];
         const lesson = id === "lesson";
         const issue = state.issue?.resource === id ? state.issue : undefined;
         const variant = lesson ? "primary" : "secondary";
@@ -133,7 +134,7 @@ function Reader({ token }: { token?: string }) {
                 <Button.Root id={"training-" + id} variant={variant} onClick={() => activate(id)}
                   aria-expanded={lesson ? Boolean(state.lesson) : undefined} focusableWhenDisabled
                   disabled={leaving || Boolean(state.pending)} loading={state.pending === id}>
-                  {issue ? "Try again" : lesson && state.lesson ? "Close lesson" : action}
+                  {issue ? common.actions.tryAgain : lesson && state.lesson ? text.closeLesson : open}
                 </Button.Root>
               ) : (
                 <Button.Link variant={variant} href={`/sign-in?next=${encodeURIComponent("/training#" + id)}`}>{signIn}</Button.Link>
@@ -141,14 +142,14 @@ function Reader({ token }: { token?: string }) {
             </div>
             {issue && <Notice.Root tone={issue.restricted ? "info" : "error"}>{issue.message}</Notice.Root>}
             {lesson && state.lesson && <p className="max-w-measure wrap-anywhere whitespace-pre-wrap text-lede">{state.lesson}</p>}
-            {!lesson && state.downloaded && <p role="status">Download started. Look for feedback-exercise.txt in your downloads.</p>}
+            {!lesson && state.downloaded && <p role="status">{fill(text.downloaded, { file: sheetFile })}</p>}
           </section>
         );
       })}
       {token && user && (
         <div className="flex flex-wrap items-center justify-between gap-md border-t border-line pt-xl">
-          <p className="wrap-anywhere text-small">Signed in as {user.name}</p>
-          <Button.Root size="sm" variant="ghost" loading={leaving} onClick={leave}>Sign out</Button.Root>
+          <p className="wrap-anywhere text-small">{fill(text.signedInAs, { name: user.name })}</p>
+          <Button.Root size="sm" variant="ghost" loading={leaving} onClick={leave}>{common.actions.signOut}</Button.Root>
         </div>
       )}
     </div>

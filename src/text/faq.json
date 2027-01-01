@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "FAQ",
+    "description": "Answers to common questions about buying, licensing and using {siteName}."
+  },
+  "eyebrow": "FAQ",
+  "title": "Frequently asked questions",
+  "lede": "Answers to what people ask before and after they fork Three Acts — orders, delivery, refunds, licensing and account questions, grouped by topic. Can't find it here? Reach out.",
+  "empty": "There are no questions here yet.",
+  "topicNavigation": "FAQ topics",
+  "topics": {
+    "general": "General",
+    "orders": "Orders & payment",
+    "shipping": "Delivery & access",
+    "returns": "Refunds",
+    "products": "Products & licensing",
+    "account": "Account"
+  },
+  "contactTitle": "Still have a question?",
+  "contactLink": "Contact us"
+}

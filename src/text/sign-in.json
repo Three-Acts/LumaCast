@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "title": "Sign in",
+    "description": "Sign in to your account."
+  },
+  "title": "Sign in to your {siteName} account",
+  "forgotPassword": "Forgot password?",
+  "reset": "<link>Contact support</link> with your account email to request a reset.",
+  "resetInNewTab": "<link>Contact support (opens in a new tab)</link> with your account email to request a reset.",
+  "resetNote": "If your account uses a password here, support can email you a link that works once for one hour. If another service manages your sign-in, reset your password there.",
+  "newToSite": "New to {siteName}?",
+  "newHere": "New here?",
+  "noScript": "Signing in needs JavaScript. Turn it on, then reload this page."
+}

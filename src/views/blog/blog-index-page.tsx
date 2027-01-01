@@ -11,6 +11,9 @@ import { Image } from "../../components/ui/image";
 import { Typography } from "../../components/ui/typography";
 import { journalImageRecord } from "../../content/journal";
 import { mediaUrl, projectMediaUrl } from "../../lib/media";
+import { pagePath } from "../../content/routable";
+import { localPath } from "../../lib/locale";
+import text from "../../text/journal.json";
 
 type BlogIndexPageProps = {
   articles: Article[];
@@ -40,9 +43,9 @@ function LeadArticle({ article, author, categories, className }: LeadArticleProp
   const hasCover = Boolean(record ? projectMediaUrl(record, cover?.src) : mediaUrl(cover?.src));
 
   return (
-    <article className={cn("grid border border-line-strong rounded-card bg-surface", hasCover && "min-landscape:grid-cols-2", className)}>
+    <article className={cn("relative grid border border-line-strong rounded-card bg-surface hover:frame active:frame", hasCover && "min-landscape:grid-cols-2", className)}>
       {cover && hasCover && (
-        <a href={`/blog/${article.slug}`} className="focus-ring block aspect-card w-full overflow-hidden bg-block">
+        <span className="block aspect-card w-full overflow-hidden bg-block">
           <Image
             projectRecord={record}
             src={cover.src}
@@ -52,17 +55,16 @@ function LeadArticle({ article, author, categories, className }: LeadArticleProp
             loading="eager"
             className="size-full object-cover"
           />
-        </a>
+        </span>
       )}
       <div className="flex flex-col justify-center gap-md p-xl desktop:p-2xl">
         <span className="text-small text-ink">{articleMetaLine(article, categories)}</span>
-        <a href={`/blog/${article.slug}`} className="focus-ring">
-          <Typography.Title as="h2" className="hover:underline">
-            {article.title}
-          </Typography.Title>
-        </a>
+        <Typography.Title as="h2">
+          {/* The link reaches over the whole card, and the author's stays above it. */}
+          <a href={localPath(pagePath("/blog", article.slug))} className="focus-ring block after:absolute after:inset-0">{article.title}</a>
+        </Typography.Title>
         <p className="text-body text-ink">{article.excerpt}</p>
-        <Byline author={author} publishedAt={article.publishedAt} readingTime={article.readingTime} />
+        <Byline author={author} className="[&_a]:relative" />
       </div>
     </article>
   );
@@ -85,9 +87,10 @@ export function BlogIndexPage({ articles, categories, authors }: BlogIndexPagePr
     <Section.Root>
       <Section.Container>
         <Section.Header
-          eyebrow="Journal"
-          title="Notes from the team"
-          lede={import.meta.env?.JOURNAL_SOURCE_SITE ? undefined : "Guides, architecture notes, design-system posts and release notes from the people building Three Acts."}
+          eyebrow={text.eyebrow}
+          title={text.title}
+          titleAs="h1"
+          lede={import.meta.env?.JOURNAL_SOURCE_SITE ? undefined : text.lede}
         />
         <CategoryNav categories={categories} counts={counts} totalCount={articles.length} className="mb-4xl desktop:mb-5xl" />
 
@@ -106,14 +109,14 @@ export function BlogIndexPage({ articles, categories, authors }: BlogIndexPagePr
               <Card.Article
                 key={article.slug}
                 title={article.title}
-                href={`/blog/${article.slug}`}
+                href={pagePath("/blog", article.slug)}
                 image={article.coverImage}
                 meta={articleMetaLine(article, categories)}
               />
             ))}
           </Grid.Root>
         ) : (
-          !featured && <EmptyState.Root title="No articles yet" description="Check back soon — new articles are on the way." />
+          !featured && <EmptyState.Root title={text.emptyTitle} description={text.emptyDescription} />
         )}
       </Section.Container>
     </Section.Root>

@@ -1,7 +1,12 @@
 import type { HostedCheckoutResponse } from "@three-acts/sdk/commerce";
-import { formatMoney } from "../../lib/format";
+import { formatMoney, formatPrice } from "../../lib/format";
 import { Button } from "../ui/button";
+import { isCollected } from "./checkout-details";
 import { paymentStatusPath } from "./payment-attempt";
+import { localPath } from "../../lib/locale";
+import { fill } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/order.json";
 
 type Payment = HostedCheckoutResponse["payment"];
 type Row = { label: string; amount: number };
@@ -12,9 +17,9 @@ export function HostedReceipt({ payment }: { payment: Payment }) {
   if (payment.status !== "paid" || !orderNumber) return null;
   const retry = receipt === null ? (
     <p className="text-body text-ink">
-      We couldn’t load the itemised receipt.{" "}
-      <a className="focus-ring font-medium underline underline-offset-sm" href={paymentStatusPath(payment.attemptId)}>
-        Check receipt again
+      {text.receipt.loadFailed}{" "}
+      <a className="link-text font-medium" href={localPath(paymentStatusPath(payment.attemptId))}>
+        {text.receipt.checkAgain}
       </a>
     </p>
   ) : null;
@@ -27,19 +32,21 @@ export function HostedReceipt({ payment }: { payment: Payment }) {
   })) ?? [];
   const totals: Row[] = [];
   if (receipt) {
-    totals.push({ label: "Subtotal", amount: receipt.subtotal });
-    if (receipt.discountTotal) totals.push({ label: "Discount", amount: -receipt.discountTotal });
-    if (receipt.taxTotal) totals.push({ label: "Tax", amount: receipt.taxTotal });
-    if (receipt.shippingTotal) totals.push({ label: "Shipping", amount: receipt.shippingTotal });
+    totals.push({ label: common.totals.subtotal, amount: receipt.subtotal });
+    if (receipt.discountTotal) totals.push({ label: common.totals.discount, amount: -receipt.discountTotal });
+    if (receipt.taxTotal) totals.push({ label: common.totals.tax, amount: receipt.taxTotal });
+    if (receipt.shippingTotal) totals.push({ label: common.totals.shipping, amount: receipt.shippingTotal });
   }
   if (refund) {
-    totals.push({ label: "Original payment", amount: total }, { label: "Amount returned", amount: refund.refundedTotal });
+    totals.push({ label: text.receipt.originalPayment, amount: total }, { label: text.receipt.amountReturned, amount: refund.refundedTotal });
   }
-  const balance = { label: refund ? "Net paid" : "Total paid", amount: total - (refund?.refundedTotal ?? 0) };
-  const heading = refund ? (balance.amount === 0 ? "Refunded" : "Partially refunded") : "Receipt";
-  const text = [
-    `Order ${orderNumber}`, `${heading} (${currency})`, "",
-    ...[...lines, ...totals, balance].map(({ label, amount }) => `${label}  ${money(amount)}`)
+  const balance = { label: refund ? text.receipt.netPaid : text.receipt.totalPaid, amount: total - (refund?.refundedTotal ?? 0) };
+  const heading = refund ? (balance.amount === 0 ? common.status.refunded : common.status.partiallyRefunded) : text.receipt.title;
+  const file = [
+    fill(text.order, { number: orderNumber }), `${heading} (${currency})`, "",
+    ...lines.map(({ label, amount }) => `${label}  ${formatPrice(amount, currency)}`),
+    ...[...totals, balance].map(({ label, amount }) => `${label}  ${money(amount)}`),
+    ...(receipt && isCollected(receipt) ? ["", `${common.collection}. ${text.collectionNote}`] : [])
   ].join("\n");
 
   return (
@@ -53,7 +60,7 @@ export function HostedReceipt({ payment }: { payment: Payment }) {
           {lines.map(({ label, amount }, index) => (
             <li key={index} className="flex items-baseline justify-between gap-sm">
               <span className="min-w-0 wrap-anywhere">{label}</span>
-              <span className="shrink-0 tabular-nums">{money(amount)}</span>
+              <span className="shrink-0 tabular-nums">{formatPrice(amount, currency)}</span>
             </li>
           ))}
         </ul>
@@ -70,13 +77,14 @@ export function HostedReceipt({ payment }: { payment: Payment }) {
           <dd className="tabular-nums">{money(balance.amount)}</dd>
         </div>
       </dl>
+      {receipt && isCollected(receipt) && <p className="border-t border-line pt-md"><span className="font-medium">{common.collection}.</span> {text.collectionNote}</p>}
       {retry}
       {receipt && (
         <Button.Link
           className="self-start" size="sm" variant="secondary"
-          download={`receipt-${orderNumber}.txt`} href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`}
+          download={fill(text.receipt.fileName, { number: orderNumber })} href={`data:text/plain;charset=utf-8,${encodeURIComponent(file)}`}
         >
-          Save receipt
+          {text.receipt.save}
         </Button.Link>
       )}
     </section>

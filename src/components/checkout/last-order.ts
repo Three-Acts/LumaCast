@@ -1,10 +1,11 @@
 import type { Order, PriceBreakdown } from "@three-acts/sdk/commerce";
+import { isCollected } from "./checkout-details";
 import { siteStorageScope } from "../../lib/website-env";
 
 export type GuestReceipt = PriceBreakdown & Pick<
   Order,
   "orderNumber" | "status" | "paymentStatus" | "paymentMethod" | "items" | "discountCode"
->;
+> & { collection?: true };
 
 const GUEST_RECEIPT_KEY = `three-acts:guest-receipt:v1${siteStorageScope}`;
 
@@ -16,7 +17,8 @@ export function writeGuestReceipt(order: Order): void {
   } = order;
   const receipt: GuestReceipt = {
     orderNumber, status, paymentStatus, paymentMethod, items, discountCode,
-    currency, itemCount, merchandiseInclVat, subtotal, discountTotal, taxTotal, shippingTotal, total, freeShipping
+    currency, itemCount, merchandiseInclVat, subtotal, discountTotal, taxTotal, shippingTotal, total, freeShipping,
+    ...(isCollected(order) ? { collection: true } : {})
   };
   try {
     window.sessionStorage.setItem(GUEST_RECEIPT_KEY, JSON.stringify(receipt));

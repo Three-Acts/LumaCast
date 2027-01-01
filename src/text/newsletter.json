@@ -1,0 +1,13 @@
+{
+  "label": "Newsletter signup",
+  "title": "Newsletter",
+  "previewNote": "Signup is disabled in this read-only preview.",
+  "email": "Email address",
+  "emailPlaceholder": "you@example.com",
+  "submit": "Request signup",
+  "consent": "Also send me occasional product updates and release news (optional).",
+  "emailInvalid": "Enter a valid email address.",
+  "noScript": "Signing up needs JavaScript. Turn it on, then reload this page.",
+  "stalled": "This signup hasn’t loaded. Reload the page to try again.",
+  "sent": "We received your signup request."
+}

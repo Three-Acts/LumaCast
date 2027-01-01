@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "FAQ",
+    "description": "Les réponses aux questions fréquentes sur l’achat, les licences et l’utilisation de {siteName}."
+  },
+  "eyebrow": "FAQ",
+  "title": "Questions fréquentes",
+  "lede": "Commandes, livraison, remboursements, licences et comptes : les réponses, classées par thème. Vous ne trouvez pas la vôtre ? Écrivez-nous.",
+  "empty": "Il n’y a pas encore de questions.",
+  "topicNavigation": "Thèmes de la FAQ",
+  "topics": {
+    "general": "Général",
+    "orders": "Commandes et paiement",
+    "shipping": "Livraison et accès",
+    "returns": "Remboursements",
+    "products": "Produits et licences",
+    "account": "Compte"
+  },
+  "contactTitle": "Une autre question ?",
+  "contactLink": "Nous contacter"
+}

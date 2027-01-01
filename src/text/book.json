@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "title": "Book",
+    "description": "Choose what to book with {siteName}."
+  },
+  "eyebrow": "Book",
+  "title": "What would you like to book?",
+  "lede": "Choose a time that suits you. No account needed."
+}

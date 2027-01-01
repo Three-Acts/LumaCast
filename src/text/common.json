@@ -1,0 +1,107 @@
+{
+  "actions": {
+    "retry": "Retry",
+    "tryAgain": "Try again",
+    "dismiss": "Dismiss",
+    "contactSupport": "Contact support",
+    "continueShopping": "Continue shopping",
+    "reviewCart": "Review cart",
+    "reviewCarts": "Review carts",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "viewOrders": "View your orders",
+    "createAccount": "Create an account",
+    "checkAvailability": "Check availability"
+  },
+  "header": {
+    "cart": "Cart",
+    "account": "Account",
+    "accountFor": "Account ({name})"
+  },
+  "home": "Home",
+  "signedInAs": "Signed in as",
+  "error": "Error:",
+  "noImage": "No image",
+  "quantity": "Qty",
+  "quantityFor": "Quantity for {product}",
+  "orderDetails": "Order details",
+  "orderStatus": "Order status",
+  "orderSummary": "Order summary",
+  "free": "Free",
+  "collection": "Collection",
+  "deliveryAddress": "Delivery address",
+  "billingAddress": "Billing address",
+  "paymentReference": "Payment reference",
+  "totals": {
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "shipping": "Shipping",
+    "tax": "Tax",
+    "total": "Total",
+    "original": "Original total"
+  },
+  "missing": {
+    "fullName": "Enter your full name.",
+    "email": "Enter a valid email address.",
+    "password": "Enter your password.",
+    "newPassword": "Password must be at least 8 characters."
+  },
+  "fields": {
+    "name": "Name",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "optional": "Optional",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "recipientName": "Recipient name",
+    "billingName": "Billing name",
+    "address": "Address",
+    "city": "City",
+    "postalCode": "Postal code",
+    "country": "Country",
+    "deliveryCountry": "Delivery country",
+    "billingCountry": "Billing country"
+  },
+  "status": {
+    "pending": "Pending",
+    "paid": "Paid",
+    "fulfilled": "Fulfilled",
+    "shipped": "Shipped",
+    "refunded": "Refunded",
+    "partiallyRefunded": "Partially refunded",
+    "cancelled": "Cancelled",
+    "paymentFailed": "Payment failed"
+  },
+  "stock": {
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "preorder": "Available for pre-order",
+    "discontinued": "Discontinued",
+    "unavailable": "Unavailable",
+    "soldOut": "Sold out",
+    "lowStock": "Low stock"
+  },
+  "cart": {
+    "empty": "Your cart is empty",
+    "saving": "Saving your cart…",
+    "updating": "Updating your cart…",
+    "retryUpdate": "Retry cart update",
+    "keepSeparate": "Keep carts separate",
+    "useSaved": "Use saved cart",
+    "discountRemoved": "Discount removed.",
+    "retryTotal": "Retry total"
+  },
+  "previewShopping": "Shopping is disabled in preview.",
+  "demoPayment": "Demo order. Payment was simulated.",
+  "readOnly": {
+    "draft": "This draft preview is read-only.",
+    "staging": "This staging site is read-only."
+  },
+  "estimate": {
+    "country": "Estimated for {country}",
+    "needsCountry": "Choose a country to see your estimate."
+  },
+  "emailPreference": "Send me occasional emails about new releases and product updates."
+}

@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Contact",
+    "description": "Get in touch with {siteName}."
+  },
+  "eyebrow": "Contact",
+  "title": "Get in touch",
+  "lede": "Questions about the template, a licence or an order?",
+  "orderHelp": {
+    "title": "Lost your guest order number?",
+    "body": "Email us from your checkout address with the payment date, amount and currency. Check with us before paying again. Please leave out card and bank details."
+  },
+  "hoursTitle": "Support hours",
+  "socialTitle": "Elsewhere"
+}

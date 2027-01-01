@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { createApiClient } from "@three-acts/sdk";
 import type { ContentEnvironment } from "./source";
+import { patientFetch } from "./patient-fetch";
 
 type Publication = { site: string; revision: string; featureDigest: string; canonicalOrigin?: string; sharedContent?: { sourceSite: string; revision: string; journal?: true } };
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
@@ -31,7 +32,7 @@ export async function startPublicationCheck(env: ContentEnvironment, features: r
   const site = env.PUBLIC_SITE?.trim() || "main";
   const origin = (env.CONTENT_API_ORIGIN || env.API_ORIGIN)?.replace(/\/+$/, "");
   if (!workspace || !origin) throw new Error("Set the workspace and content API origin to verify publication.");
-  const { apiFetch } = createApiClient({ baseUrl: origin + "/api", workspace, site });
+  const { apiFetch } = createApiClient({ baseUrl: origin + "/api", workspace, site, fetch: patientFetch() });
   async function read() {
     const marker = await apiFetch<Publication>("/site/revision", { cache: "no-store" });
     if (marker?.site !== `${workspace}/${site}` || typeof marker.revision !== "string" || !uuid.test(marker.revision)) {

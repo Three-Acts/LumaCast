@@ -5,12 +5,34 @@ import {
 } from "@three-acts/sdk/content";
 import type { FooterNavGroup } from "../site";
 import { once } from "./loader-cache";
+import { pagePath } from "./routable";
 
 // The public models stay serializable. Never transfer URL authority via a slug or string.
 const originals = new WeakMap<ImageRef, CmsRecord>();
 
 export function journalImageRecord(image?: ImageRef) {
   return image && originals.get(image);
+}
+
+/**
+ * Keep the footer's category links to categories that exist. A slot whose
+ * category is gone takes another published one; a slot with none left goes.
+ */
+export function categoryFooter(
+  groups: FooterNavGroup[], lists: Record<string, readonly { name: string; slug: string }[]>
+): FooterNavGroup[] {
+  return Object.entries(lists).reduce((result, [prefix, categories]) => {
+    const published = new Map(categories.map((category) => [pagePath(prefix, category.slug), category.name]));
+    return result.map((group) => {
+      const spare = [...published].filter(([href]) => !group.links.some((link) => link.href === href));
+      const links = group.links.flatMap((link) => {
+        if (!link.href.startsWith(`${prefix}/`) || published.has(link.href)) return link;
+        const [href, label] = spare.shift() ?? [];
+        return href && label ? { label, href } : [];
+      });
+      return { ...group, links };
+    }).filter((group) => group.links.length);
+  }, groups);
 }
 
 /** Replace the template's category slots with published links from the chosen journal. */
@@ -20,7 +42,7 @@ export function journalFooter(groups: FooterNavGroup[], categories: ArticleCateg
     const links = group.links.flatMap((link) => {
       if (!link.href.startsWith("/blog/category/")) return link;
       const category = categories[next++];
-      return category ? { label: category.name, href: `/blog/category/${category.slug}` } : [];
+      return category ? { label: category.name, href: pagePath("/blog/category", category.slug) } : [];
     });
     return { ...group, links };
   }).filter((group) => group.links.length);

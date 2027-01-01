@@ -1,12 +1,35 @@
-import { createApiClient, siteApiPaths, type SiteFeaturesResponse } from "@three-acts/sdk";
+import { ApiRequestError, createApiClient, siteApiPaths, type SiteFeaturesResponse } from "@three-acts/sdk";
 import { configureSiteCapabilities, declaredSiteCapabilities, defaultDemoCapabilities } from "../site-capabilities";
 import type { ContentEnvironment } from "./source";
+import { patientFetch } from "./patient-fetch";
 
 type ProfileEnvironment = ContentEnvironment & {
   PUBLIC_API_URL?: string;
   SITE_FEATURES?: string;
   SITE_PRESET?: string;
 };
+
+/** What a developer needs from a failed request, without the advice written for visitors. */
+function reason(cause: unknown): string {
+  const causes: string[] = [];
+  for (let error = cause; error instanceof Error; error = error.cause) {
+    if (error instanceof ApiRequestError && error.kind === "api") causes.push(`HTTP ${error.status}: ${error.message}`);
+    else if (!(error instanceof ApiRequestError && error.cause)) causes.push(error.message || (error as NodeJS.ErrnoException).code || error.name);
+  }
+  return causes.join(": ");
+}
+
+/**
+ * The address and what went wrong with it, unless the address could hold a
+ * secret. No pattern can cut every password out of a malformed address, so
+ * one with any sign of a user, query or fragment is not repeated at all, and
+ * neither is an error that might quote it.
+ */
+function unreachable(baseUrl: string, cause: unknown): string {
+  return /[@?#\\\s]|%40/.test(baseUrl)
+    ? "the platform API. Use an address with no user name, password, query or #fragment"
+    : `the platform API at ${baseUrl} (${reason(cause)})`;
+}
 
 /** Resolves the profile once on the Astro server, leaving built HTML independent of the API. */
 export async function loadBuildSiteProfile(env: ProfileEnvironment, production = false): Promise<typeof defaultDemoCapabilities & { journalSource?: string }> {
@@ -25,12 +48,13 @@ export async function loadBuildSiteProfile(env: ProfileEnvironment, production =
 
   const site = env.PUBLIC_SITE?.trim() || undefined;
   const identity = workspace ? `${workspace}/${site ?? "main"}` : "the unscoped website";
-  const { apiFetch } = createApiClient({ baseUrl, workspace, site });
   let response: SiteFeaturesResponse;
   try {
+    const { apiFetch } = createApiClient({ baseUrl, workspace, site, fetch: patientFetch() });
     response = await apiFetch<SiteFeaturesResponse>(siteApiPaths.features());
   } catch (cause) {
-    throw new Error(`Could not load website capabilities for ${identity} from the platform API.`, { cause });
+    // The cause is written out rather than attached: a logged cause could repeat a secret from the address.
+    throw new Error(`Could not load website capabilities for ${identity} from ${unreachable(baseUrl, cause)}.`);
   }
 
   const actual = configureSiteCapabilities(response?.features, "The platform API response");

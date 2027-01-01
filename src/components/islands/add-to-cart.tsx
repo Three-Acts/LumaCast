@@ -2,12 +2,18 @@ import { useState, useSyncExternalStore } from "react";
 import { useCart, useCartStore } from "@three-acts/sdk/commerce/react";
 import { MAX_CART_LINES, type Cart, type CartMutationResult, type ProductAvailability } from "@three-acts/sdk/commerce";
 import { AppProviders } from "../../lib/providers";
-import { formatMoney } from "../../lib/format";
+import { formatPrice } from "../../lib/format";
+import { fill } from "../../lib/text";
 import { addRejectionMessage, unitLimit, fullCartMessage, lineLimitMessage } from "../checkout/cart-limits";
 import { CartSaveNotice } from "../checkout/cart-save-notice";
 import { getCatalogue, getStaticCatalogue, loadProducts, refreshProducts, subscribeCatalogue } from "../checkout/product-catalogue";
 import { QuantityStepper } from "../checkout/quantity-stepper";
 import { Button } from "../ui/button";
+import { localPath } from "../../lib/locale";
+import common from "../../text/common.json";
+import shop from "../../text/shop.json";
+
+const text = shop.addToCart;
 
 /** Serializable static estimate. Pilot options additionally bind an exact sellable ID and SKU. */
 export type AddToCartProduct = {
@@ -50,15 +56,16 @@ function AddToCartInner({ product, showSaveNotice = true }: AddToCartProps) {
   const checking = catalogue.status === "checking";
   const failed = catalogue.status === "error";
   const unavailable = missing || changed || wrongOption || current.availability === "discontinued";
-  const buttonLabel = failed ? "Check availability" : checking && !adding ? "Checking stock…"
-    : unavailable ? "Unavailable" : !max ? "Sold out" : !remaining ? "In your cart" : lineLimit ? "Cart limit reached" : "Add to cart";
-  const stockMessage = wrongOption ? "A different version of this item is in your cart. Remove it before adding this one."
-    : unavailable ? "This item is no longer available." : !max ? "This item is currently out of stock."
-    : held > max ? `Only ${max} available. Adjust your cart before checkout.`
+  const buttonLabel = failed ? common.actions.checkAvailability : checking && !adding ? text.checkingStock
+    : unavailable ? common.stock.unavailable : !max ? common.stock.soldOut : !remaining ? text.allInCart : lineLimit ? text.cartFull : text.add;
+  const inCart = fill(text.inCart, { count: held });
+  const stockMessage = wrongOption ? text.otherVersion
+    : unavailable ? text.unavailable : !max ? text.soldOut
+    : held > max ? fill(text.tooMany, { count: max })
     : !remaining ? fullCartMessage(current)
     : lineLimit ? lineLimitMessage
-    : held && remaining <= 5 ? `${held} in your cart. You can add ${remaining} more.`
-    : held ? `${held} in your cart.` : "";
+    : held && remaining <= 5 ? `${inCart} ${fill(text.canAddMore, { count: remaining })}`
+    : held ? inCart : "";
 
   async function handleAdd() {
     const principal = store.getPrincipal();
@@ -72,7 +79,7 @@ function AddToCartInner({ product, showSaveNotice = true }: AddToCartProps) {
       const target = products.find((candidate) => candidate.slug === product.slug);
       if (!target || (product.sku && product.sku !== target.sku) || (product.productId && target.id !== product.productId)) return;
       if (target.price !== current.price || target.currency !== current.currency) {
-        setMessage("The price changed. Review it before adding this item.");
+        setMessage(text.priceChanged);
         return;
       }
       const result = await store.mutate({
@@ -84,15 +91,15 @@ function AddToCartInner({ product, showSaveNotice = true }: AddToCartProps) {
         setAddedRevision(store.getLineRevision(product.slug));
         setRequested(1);
       } else if (result.reason === "stock") {
-        setMessage("Availability changed. Check the quantity and try again.");
+        setMessage(text.stockChanged);
       } else if (result.reason === "identity") {
-        setMessage("A different version of this item is in your cart. Remove it before adding this one.");
+        setMessage(text.otherVersion);
       } else {
         setRejected({ cart: store.getState(), reason: result.reason });
       }
     } catch {
       // Catalogue failures are shared with the static stock badges and offer a retry below.
-      if (getCatalogue().status !== "error") setMessage("We couldn’t update your cart. Please try again.");
+      if (getCatalogue().status !== "error") setMessage(text.failed);
     } finally {
       setAdding(false);
     }
@@ -101,7 +108,7 @@ function AddToCartInner({ product, showSaveNotice = true }: AddToCartProps) {
   return (
     <div className="flex flex-col gap-sm">
       {live && (live.price !== product.price || live.currency !== product.currency) && !changed && (
-        <p className="text-body font-medium text-ink">Current price {formatMoney(live.price, live.currency)}</p>
+        <p className="text-body font-medium text-ink">{fill(text.currentPrice, { price: formatPrice(live.price, live.currency) })}</p>
       )}
       <div className="flex flex-wrap items-center gap-sm">
         {remaining > 0 && !unavailable && !lineLimit && !failed && (
@@ -111,7 +118,7 @@ function AddToCartInner({ product, showSaveNotice = true }: AddToCartProps) {
             max={remaining}
             size="md"
             disabled={adding || checking}
-            label={`Quantity for ${product.title}`}
+            label={fill(common.quantityFor, { product: product.title })}
           />
         )}
         <Button.Root
@@ -120,20 +127,20 @@ function AddToCartInner({ product, showSaveNotice = true }: AddToCartProps) {
           focusableWhenDisabled
           loading={adding}
           onClick={failed ? refreshProducts : handleAdd}
-          className="flex-1 aria-disabled:hover:bg-ink aria-disabled:hover:text-surface min-landscape:flex-none"
+          className="flex-1 whitespace-normal wrap-normal min-portrait:whitespace-nowrap min-landscape:flex-none"
         >
           {buttonLabel}
         </Button.Root>
       </div>
       <div role="status" className="text-small text-ink">
-        {failed ? "We couldn’t check stock. Try again before adding this item."
-          : checking ? (adding ? "Checking availability…" : "Confirming availability…")
+        {failed ? text.checkFailed
+          : checking ? (adding ? text.checking : text.confirming)
           : <>
-              {added && remaining > 0 && "Added. "}
+              {added && remaining > 0 && `${text.added} `}
               {message && remaining > 0 && !unavailable && <span>{message} </span>}
               {rejection || stockMessage}{" "}
               {(held > 0 || lineLimit || rejection) && persistence === "saved" && (
-                <a href="/cart" className="focus-ring whitespace-nowrap font-medium underline decoration-hairline underline-offset-sm">View cart</a>
+                <a href={localPath("/cart")} className="link-text whitespace-nowrap font-medium">{text.viewCart}</a>
               )}
             </>}
       </div>
@@ -146,10 +153,10 @@ export function AddToCart(props: AddToCartProps) {
   if (import.meta.env?.SITE_READ_ONLY) {
     return (
       <div className="flex flex-col items-start gap-sm">
-        <Button.Root type="button" disabled className="disabled:hover:bg-ink disabled:hover:text-surface">
-          Add to cart
+        <Button.Root type="button" disabled>
+          {text.add}
         </Button.Root>
-        <p className="text-small text-ink">Shopping is disabled in preview.</p>
+        <p className="text-small text-ink">{common.previewShopping}</p>
       </div>
     );
   }

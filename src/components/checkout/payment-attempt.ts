@@ -1,6 +1,7 @@
 import { ApiRequestError } from "@three-acts/sdk";
 import { startCheckout, type CheckoutRequest, type CheckoutResult } from "@three-acts/sdk/commerce";
 import { siteStorageScope } from "../../lib/website-env";
+import { paymentErrors } from "../../text/order.json";
 import { isPurchaseSnapshot, snapshotPurchase, type CartCleanup, type PurchaseSnapshot } from "./purchased-lines";
 
 const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -8,8 +9,8 @@ const digestPattern = /^[0-9a-f]{64}$/;
 const MAX_RECENT_PAYMENTS = 5;
 const PAYMENT_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 const markerKey = `three-acts:payment-in-progress:v1${siteStorageScope}`;
-const markerLifetime = 45 * 60_000;
-const STORAGE_REQUIRED = "Enable session storage in this browser to continue to payment and verify your order on return.";
+// The API ends an unpaid checkout after this long.
+const markerLifetime = 35 * 60_000;
 
 export class PaymentBindingError extends Error {}
 
@@ -117,7 +118,7 @@ export async function preparePaymentAttempt(
       idempotencyKey: crypto.randomUUID(), requestDigest, cartUpdatedAt,
       startedAt: Date.now(), opened: Boolean(window.opener), snapshot
     };
-  if (!storeState(ownerId, { ...state, retry: attempt })) throw new Error(STORAGE_REQUIRED);
+  if (!storeState(ownerId, { ...state, retry: attempt })) throw new Error(paymentErrors.storageNeeded);
   return attempt;
 }
 
@@ -156,10 +157,10 @@ export async function startBoundCheckout(
       if (error.code === "payment_reconciliation_required" || error.code === "payment_credentials_changed") {
         const attemptId = (error.details as { attemptId?: unknown } | null)?.attemptId;
         if (isPaymentAttemptId(attemptId)) return { payment: { attemptId, status: "pending" } };
-        throw new Error("Please don’t pay again. Contact support to check whether your payment started.");
+        throw new Error(paymentErrors.uncertain);
       }
       if (error.code === "idempotency_conflict") {
-        throw new Error("Your details changed. Check your previous payment before trying again.");
+        throw new Error(paymentErrors.detailsChanged);
       }
     }
     if (error instanceof ApiRequestError && error.kind === "api" &&
@@ -176,7 +177,7 @@ export function bindPaymentAttempt(ownerId: string | undefined, attempt: Checkou
   const existing = state.payments.find((payment) => payment.attemptId === attemptId);
   if (!isPaymentAttemptId(attemptId) || (attempt.attemptId && attempt.attemptId !== attemptId) ||
       (existing && existing.idempotencyKey !== idempotencyKey)) {
-    throw new Error("The payment service returned an invalid payment reference.");
+    throw new Error(paymentErrors.reference);
   }
   const binding = existing ?? {
     idempotencyKey, cartUpdatedAt, attemptId, savedAt: Date.now(),
@@ -185,7 +186,7 @@ export function bindPaymentAttempt(ownerId: string | undefined, attempt: Checkou
   const payments = [binding, ...state.payments.filter((payment) => payment.attemptId !== attemptId)].slice(0, MAX_RECENT_PAYMENTS);
   const retry = state.retry?.idempotencyKey === idempotencyKey ? { ...attempt, attemptId } : state.retry;
   if (!storeState(ownerId, { retry, payments })) {
-    throw new PaymentBindingError(STORAGE_REQUIRED);
+    throw new PaymentBindingError(paymentErrors.storageNeeded);
   }
 }
 
@@ -232,7 +233,7 @@ export function paymentStatusPath(attemptId: string): string {
   return `/checkout/complete?${new URLSearchParams({ attempt: attemptId })}`;
 }
 
-/** The provider and its allowed host are selected in the API. The browser accepts only safe HTTPS URLs. */
+/** The address comes from this website’s payment provider, through the API. The browser accepts only safe HTTPS URLs. */
 export function safePaymentRedirect(value: unknown): string | undefined {
   if (typeof value !== "string" || !/^https:\/\//i.test(value) || /[\s\\]/.test(value)) return undefined;
   try {

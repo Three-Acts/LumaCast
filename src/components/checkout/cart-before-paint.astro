@@ -1,0 +1,21 @@
+---
+import { siteStorageScope } from "../../lib/website-env";
+
+const key = `three-acts:cart:v1${siteStorageScope}`;
+// A signed-in shopper's saved cart may hold items this browser doesn't.
+const member = import.meta.env.SITE_AUTH && import.meta.env.PUBLIC_SAVED_CART === "true";
+---
+
+{/* Runs before the page is drawn: only a cart that may hold something waits for its script. */}
+<script is:inline define:vars={{ key, member }}>
+  {
+    let waits = true;
+    try {
+      waits = JSON.parse(localStorage.getItem(key))?.lines?.length > 0 ||
+        (member && Object.keys(localStorage).some((name) => name.startsWith("three-acts:session:v1")));
+    } catch {
+      // Unreadable storage: don't claim the cart is empty.
+    }
+    if (waits) document.documentElement.dataset.cartPending = "";
+  }
+</script>

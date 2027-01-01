@@ -1,4 +1,5 @@
 ---
+import text from "../../text/luma.json";
 import Shell from "../Shell.astro";
 import Media from "../Media.astro";
 import Callout from "../Callout.astro";
@@ -14,20 +15,20 @@ const { title, summary } = page("whats-new");
       <h1 class="shine">{title}</h1>
       <p>{summary}</p>
       <a href={repository + "/releases"}>
-        All releases on GitHub <Media icon name="external" />
+        {text.releases.all} <Media icon name="external" />
       </a>
     </div>
     {releases.map((release, i) => (
       <article class="release" id={release.slug}>
         <div>
-          <a href={repository + "/releases/tag/cast-v" + release.version}>LumaCast {release.version}</a>
-          {i === 0 && <small>Latest</small>}
+          <a href={repository + "/releases/tag/cast-v" + release.version}>{text.brand} {release.version}</a>
+          {i === 0 && <small>{text.releases.latest}</small>}
           <time datetime={release.released}>{day(release.released)}</time>
         </div>
         <div>
           <h2>{release.title}</h2>
           {release.version === "0.3.3" && (
-            <Media name="zoom" alt="Zoom channel and Program output in Stream" />
+            <Media name="zoom" alt={text.releases.zoomAlt} />
           )}
           <ul>
             {lines(release.changes).map((line) => (

@@ -1,0 +1,29 @@
+---
+import { Grid } from "../../components/layout/grid";
+import { Section } from "../../components/layout/section";
+import { Card } from "../../components/ui/card";
+import BaseLayout from "../../layouts/base-layout.astro";
+import { bookMeta } from "../../page-meta";
+import { bookingPages } from "../../site-capabilities";
+import text from "../../text/book.json";
+import appointments from "../../text/book-appointments.json";
+import multiDay from "../../text/book-multi-day.json";
+import reservations from "../../text/book-reservations.json";
+import sessions from "../../text/book-sessions.json";
+
+const meta = await bookMeta("/book");
+const pages = Object.entries({
+  "/book/appointments": appointments, "/book/reservations": reservations, "/book/sessions": sessions, "/book/multi-day": multiDay
+}).filter(([href]) => bookingPages.some(({ path }) => path === href));
+---
+
+<BaseLayout seo={meta.seo}>
+  <Section.Root>
+    <Section.Container>
+      <Section.Header eyebrow={text.eyebrow} title={text.title} titleAs="h1" lede={text.lede} />
+      <Grid.Root cols={4}>
+        {pages.map(([href, page]) => <Card.Category href={href} title={page.title} excerpt={page.lede} />)}
+      </Grid.Root>
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

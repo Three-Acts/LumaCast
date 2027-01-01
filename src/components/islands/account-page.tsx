@@ -3,10 +3,12 @@ import { AuthProvider, useAuth } from "@three-acts/sdk/auth/react";
 import { authApiPaths, sameSession, saveAccountProfile, type AuthUser, type UpdateAccountRequest } from "@three-acts/sdk/auth";
 import { SignInFormInner } from "./sign-in-form";
 import { shopApiPaths, type Customer, type Order } from "@three-acts/sdk/commerce";
-import { cn } from "../../lib/class-names";
+import { localPath } from "../../lib/locale";
 import { createShopperApiFetch } from "../../lib/api-client";
 import { authClient } from "../../lib/session";
 import { sessionStore } from "../../lib/session-store";
+import text from "../../text/account.json";
+import common from "../../text/common.json";
 import { OrdersPanel, type OrderHistory } from "../account/orders-panel";
 import { ProfilePanel } from "../account/profile-panel";
 import { Button } from "../ui/button";
@@ -19,10 +21,12 @@ const noCartSubscription = () => () => {};
 
 function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
+  // The next tab is on the left where a page runs right to left.
+  const forward = getComputedStyle(event.currentTarget).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
   let next: number;
   switch (event.key) {
-    case "ArrowLeft": next = (index + TABS.length - 1) % TABS.length; break;
-    case "ArrowRight": next = (index + 1) % TABS.length; break;
+    case "ArrowLeft":
+    case "ArrowRight": next = (index + (event.key === forward ? 1 : TABS.length - 1)) % TABS.length; break;
     case "Home": next = 0; break;
     case "End": next = TABS.length - 1; break;
     default: return;
@@ -31,19 +35,12 @@ function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
   document.getElementById(`account-tab-${TABS[next]}`)?.focus();
 }
 
-function tabClass(active: boolean) {
-  return cn(
-    "focus-ring -mb-px border-b px-md py-sm text-body transition-colors",
-    active
-      ? "border-ink font-medium text-ink"
-      : "border-transparent text-ink underline decoration-hairline underline-offset-md hover:no-underline"
-  );
-}
+const TAB_CLASS = "link-plain link-choice py-xs text-body text-ink";
 
 /** A handful of pulsing bars standing in for the profile/orders chrome while the initial session restore is in flight. */
 function AccountSkeleton() {
   return (
-    <div aria-hidden="true" className="flex animate-pulse flex-col gap-2xl">
+    <div aria-hidden="true" className="flex animate-pulse flex-col gap-2xl motion-reduce:animate-none noscript:hidden">
       <div className="flex items-center justify-between gap-md border-b border-line pb-xl">
         <div className="flex flex-col gap-xs">
           <div className="h-sm w-6xl bg-block" />
@@ -73,7 +70,7 @@ function AccountPageInner() {
   const account = user ?? previous;
 
   useEffect(() => {
-    if (status === "anonymous" && !previous) window.location.replace(leaving ? "/" : "/sign-in?next=/account");
+    if (status === "anonymous" && !previous) window.location.replace(localPath(leaving ? "/" : "/sign-in?next=/account"));
   }, [status, previous, leaving]);
 
   useEffect(() => {
@@ -98,10 +95,11 @@ function AccountPageInner() {
       <div hidden={!user} inert={!user} onFocusCapture={(event) => { lastControl.current = event.target; }}>
         <AuthenticatedAccount key={JSON.stringify([account.id, account.email, account.workspace, account.site])} user={account} signOut={leaveAccount} />
       </div>
+      {!user && leaving && <p className="text-body text-ink" role="status">{text.signingOut}</p>}
       {!user && !leaving && (
         <section className="mx-auto flex max-w-narrow flex-col gap-lg">
-          <h2 className="text-h3 font-medium text-ink">Sign in to continue</h2>
-          <p role="status">Your session ended. Sign in with the same account to return to your changes. Switching accounts discards them.</p>
+          <h2 className="text-h3 font-medium text-ink">{text.sessionEndedTitle}</h2>
+          <p role="status">{text.sessionEnded}</p>
           <SignInFormInner resume />
         </section>
       )}
@@ -195,9 +193,9 @@ function AuthenticatedAccount({ user, signOut }: { user: AuthUser; signOut: () =
 
   async function saveProfile(input: UpdateAccountRequest) {
     const captured = sessionStore.getState();
-    if (!captured || captured.token !== token || captured.user.id !== user.id) throw new Error("Your session changed. Try again.");
+    if (!captured || captured.token !== token || captured.user.id !== user.id) throw new Error(text.profile.sessionChanged);
     const response = await saveAccountProfile(sessionStore, apiFetch, input);
-    if (!sameSession(sessionStore.getState(), captured)) throw new Error("Your session changed. Check your profile before trying again.");
+    if (!sameSession(sessionStore.getState(), captured)) throw new Error(text.profile.sessionChangedInSave);
     profileRead.current?.abort();
     setProfileError(false);
     setCustomer(response.customer);
@@ -244,30 +242,30 @@ function AuthenticatedAccount({ user, signOut }: { user: AuthUser; signOut: () =
     <div className="flex flex-col gap-2xl">
       <div className="flex flex-wrap items-center justify-between gap-md border-b border-line pb-xl">
         <div>
-          <p className="text-small text-ink">Signed in as</p>
+          <p className="text-small text-ink">{common.signedInAs}</p>
           <p className="wrap-anywhere text-h3 font-medium text-ink">{user.name}</p>
         </div>
         <div className="flex flex-wrap items-center gap-sm">
           {(cartWait || (token && savedFor === token)) && <p className="w-full text-small" role="status">
-            {cartState === "saving" ? "Saving your cart…" : cartWait
-              ? "Your latest cart changes may be lost if you sign out." : "Cart saved. You’re still signed in."}
+            {cartState === "saving" ? common.cart.saving : cartWait
+              ? text.cartUnsaved : text.cartSaved}
           </p>}
           {cartWait && cartState !== "saving" && <Button.Root ref={retryButton} size="sm" onClick={retryCart}>
-            {cartState === "conflict" ? "Review carts" : "Try saving again"}
+            {cartState === "conflict" ? common.actions.reviewCarts : text.saveCartAgain}
           </Button.Root>}
           {cartWait && <Button.Root variant="ghost" size="sm" onClick={() => {
             signOutAttempt.current++;
             setPendingCart(undefined);
             signOutButton.current?.focus();
-          }}>Stay signed in</Button.Root>}
+          }}>{text.staySignedIn}</Button.Root>}
           <Button.Root ref={signOutButton} variant="secondary" size="sm" onClick={() => handleSignOut(cartWait)} loading={signingOut}>
-            {cartWait ? "Sign out anyway" : "Sign out"}
+            {cartWait ? text.signOutAnyway : common.actions.signOut}
           </Button.Root>
         </div>
       </div>
 
       {import.meta.env.SITE_ORDER_HISTORY && (
-        <div role="tablist" aria-label="Account sections" className="flex gap-xs border-b border-line">
+        <div role="tablist" aria-label={text.sections} className="flex gap-lg">
           {TABS.map((id, index) => (
             <button
               key={id}
@@ -280,9 +278,9 @@ function AuthenticatedAccount({ user, signOut }: { user: AuthUser; signOut: () =
               onFocus={() => setTab(id)}
               onClick={(event) => event.currentTarget.focus()}
               onKeyDown={(event) => moveTab(event, index)}
-              className={tabClass(tab === id)}
+              className={TAB_CLASS}
             >
-              {id === "profile" ? "Profile" : "Orders"}
+              {text.tabs[id]}
             </button>
           ))}
         </div>
@@ -299,9 +297,9 @@ function AuthenticatedAccount({ user, signOut }: { user: AuthUser; signOut: () =
       >
         {profileError && (
           <Notice.Root tone="error" className={customer ? "mb-xl" : undefined}>
-            We couldn’t load your profile.
+            {text.profile.loadError}
             <Button.Root
-              className="ml-sm"
+              className="ms-sm"
               size="sm"
               variant="secondary"
               onClick={() => {
@@ -310,7 +308,7 @@ function AuthenticatedAccount({ user, signOut }: { user: AuthUser; signOut: () =
                 setProfileAttempt((attempt) => attempt + 1);
               }}
             >
-              Retry
+              {common.actions.retry}
             </Button.Root>
           </Notice.Root>
         )}

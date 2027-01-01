@@ -1,10 +1,13 @@
-import type { Article, ArticleCategory, Author, Faq, PageSettings, RedirectRule, SiteSettings, Testimonial } from "@three-acts/sdk/content";
+import type { Article, ArticleCategory, Author, Faq, PageSettings as PublishedPageSettings, RedirectRule, SiteSettings, Testimonial } from "@three-acts/sdk/content";
+import { displayLocale, toPageSettings, toSiteSettings } from "@three-acts/sdk/content";
 import { toProduct, toProductCategory, type Product, type ProductCategory } from "@three-acts/sdk/commerce";
 import { getContent } from "./index";
 import { once, onceBy } from "./loader-cache";
 import { site } from "../site";
-import { displayLocale } from "@three-acts/sdk/content";
-import { faqEditions } from "./faq-languages";
+import { siteLanguage } from "../lib/locale";
+import { isClosedBuild } from "./indexing";
+import { isRoutableSlug, routable } from "./routable";
+import { FAQ_TOPICS } from "../views/faq/topics";
 
 /**
  * Share mapped results across pages for a build or development process.
@@ -12,17 +15,17 @@ import { faqEditions } from "./faq-languages";
  */
 export const loadArticles = once(async (): Promise<Article[]> => {
   const client = getContent();
-  return client.listArticles();
+  return routable("Articles", await client.listArticles(), (article) => article.title);
 });
 
 export const loadArticle = onceBy(async (slug: string): Promise<Article | null> => {
   const client = getContent();
-  return client.getArticle(slug);
+  return isRoutableSlug(slug) ? client.getArticle(slug) : null;
 });
 
 export const loadAuthors = once(async (): Promise<Author[]> => {
   const client = getContent();
-  return client.listAuthors();
+  return routable("Authors", await client.listAuthors(), (author) => author.name);
 });
 
 export const loadAuthor = onceBy(async (slug: string): Promise<Author | null> => {
@@ -32,20 +35,13 @@ export const loadAuthor = onceBy(async (slug: string): Promise<Author | null> =>
 
 export const loadArticleCategories = once(async (): Promise<ArticleCategory[]> => {
   const client = getContent();
-  return client.listArticleCategories();
+  return routable("Article categories", await client.listArticleCategories(), (category) => category.name);
 });
 
-export const loadFaqEditions = once(async () => {
-  const previewId = import.meta.env.SITE_DRAFT ? process.env.DRAFT_FAQ_ID : undefined;
-  const [rows, settings, baseline] = await Promise.all([
-    getContent().listRecords("faqs"),
-    loadSiteSettings(),
-    previewId ? getContent().listRecords("preview-faq-baseline") : []
-  ]);
-  return faqEditions(rows, settings, previewId, baseline[0]);
+export const loadFaqs = once(async (): Promise<Faq[]> => {
+  const faqs = await getContent().listFaqs();
+  return faqs.filter(({ question, answer, topic }) => question.trim() && answer.trim() && FAQ_TOPICS.some(({ value }) => value === topic));
 });
-
-export const loadFaqs = once(async (): Promise<Faq[]> => (await loadFaqEditions()).originals);
 
 export const loadTestimonials = once(async (): Promise<Testimonial[]> => {
   const client = getContent();
@@ -56,42 +52,84 @@ export const loadTestimonials = once(async (): Promise<Testimonial[]> => {
 export const loadProducts = once(async (): Promise<Product[]> => {
   const client = getContent();
   const products = await client.listProducts(toProduct);
-  return products.filter((product) => product.availability !== "discontinued");
+  return routable("Products", products.filter((product) => product.availability !== "discontinued"), (product) => product.title);
 });
 
 export const loadProduct = onceBy(async (slug: string): Promise<Product | null> => {
   const client = getContent();
-  return client.getProduct(slug, toProduct);
+  return isRoutableSlug(slug) ? client.getProduct(slug, toProduct) : null;
 });
 
 export const loadProductCategories = once(async (): Promise<ProductCategory[]> => {
   const client = getContent();
-  return client.listProductCategories(toProductCategory);
+  return routable("Product categories", await client.listProductCategories(toProductCategory), (category) => category.name);
 });
 
-/** Falls back to `site.ts`'s static brand defaults when the API has no live `site-settings` record. */
-export const loadSiteSettings = once(async (): Promise<SiteSettings> => {
-  const client = getContent();
-  const settings = await client.getSiteSettings();
-  const locale = displayLocale(settings?.locale) ?? displayLocale(site.locale) ?? "en-US";
-  if (settings) {
-    return import.meta.env.SITE_STAGING ? { ...settings, locale, allowIndexing: false, analytics: null } : { ...settings, locale };
-  }
-  return {
+type PublishedSettings = SiteSettings & {
+  /** The website's default language. `locale` is the language of this build. */
+  defaultLocale: string;
+  blockAiSearch: boolean;
+  blockAiTraining: boolean;
+  hideLlmsTxt: boolean;
+  /** The clock this website's dates are on, chosen in Source. UTC until someone does. */
+  timeZone: string;
+};
+
+/** Keep the pinned SDK mapper and read newer controls from the same published row. */
+export const loadSiteSettings = once(async (): Promise<PublishedSettings> => {
+  const [row] = await getContent().listRecords("site-settings");
+  const privateBuild = import.meta.env.SITE_STAGING || import.meta.env.SITE_DRAFT;
+  const settings = row ? toSiteSettings(row) : {
     siteName: site.name,
     titleTemplate: `%s · ${site.name}`,
     defaultMetaDescription: site.description,
     twitterHandle: site.twitter,
-    locale,
-    allowIndexing: !import.meta.env.SITE_STAGING,
+    locale: site.locale,
+    allowIndexing: true,
+    allowStagingIndexing: false,
     schemaMarkup: [],
-    analytics: null
+    analytics: null,
+    languages: [],
+    languageRules: {},
+    languagePicker: false
+  };
+  const closed = isClosedBuild({
+    draft: import.meta.env.SITE_DRAFT,
+    staging: import.meta.env.SITE_STAGING,
+    preview: import.meta.env.SITE_PREVIEW
+  }, row?.values);
+  const defaultLocale = displayLocale(settings.locale) ?? displayLocale(site.locale) ?? "en-US";
+  return {
+    ...settings,
+    defaultLocale,
+    locale: siteLanguage || defaultLocale,
+    analytics: privateBuild ? null : settings.analytics,
+    allowIndexing: !closed && settings.allowIndexing,
+    blockAiSearch: closed || row?.values.blockAiSearch === true,
+    blockAiTraining: closed || row?.values.blockAiTraining === true,
+    hideLlmsTxt: closed || row?.values.hideLlmsTxt === true,
+    timeZone: String(row?.values.timeZone || "UTC")
   };
 });
 
+/** The website's own name: its published settings first, then the name in `src/site.ts`. */
+export const loadSiteName = once(async (): Promise<string> => (await loadSiteSettings()).siteName || site.name);
+
+export type PageSettings = PublishedPageSettings & { noindex: boolean; offline: boolean };
+
+/** Read `noindex` and `offline` from the same published row. The pinned SDK mapper does not carry them. */
 export const loadPageSettings = once(async (): Promise<PageSettings[]> => {
-  const client = getContent();
-  return client.listPageSettings();
+  const rows = await getContent().listRecords("page-settings");
+  return rows.flatMap((row) => {
+    const page = toPageSettings(row);
+    return page ? [{ ...page, noindex: row.values.noindex === true, offline: row.values.offline === true }] : [];
+  });
+});
+
+/** Tells whether a link leads to a page that staff unpublished. The build leaves that page out. */
+export const loadOfflinePages = once(async (): Promise<(href: string) => boolean> => {
+  const offline = new Set((await loadPageSettings()).filter((page) => page.offline).map(({ pagePath }) => pagePath));
+  return (href) => offline.has(href.replace(/[?#].*$/, ""));
 });
 
 export const loadRedirects = once(async (): Promise<RedirectRule[]> => {

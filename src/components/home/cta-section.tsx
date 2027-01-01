@@ -1,4 +1,5 @@
 import { siteCapabilities } from "../../site-capabilities";
+import text from "../../text/home.json";
 import { Button } from "../ui/button";
 import { Section } from "../layout/section";
 
@@ -13,11 +14,11 @@ export function CtaSection() {
     <section className="bg-ink py-band text-surface">
       <Section.Container className="text-center">
         <p className="mx-auto max-w-measure text-display font-normal text-surface">
-          Build your next client site on Three Acts.
+          {text.closing.title}
         </p>
         <div className="mt-2xl">
           <Button.Link href={siteCapabilities.commerce ? "/shop" : "/contact"} variant="inverse" size="lg">
-            {siteCapabilities.commerce ? "Shop the template" : "Get in touch"}
+            {siteCapabilities.commerce ? text.closing.shopLink : text.closing.contactLink}
           </Button.Link>
         </div>
       </Section.Container>

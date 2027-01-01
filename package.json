@@ -9,9 +9,10 @@
     "build": "astro build",
     "postbuild": "node --env-file-if-exists=.env scripts/homepage-thumbnail.mjs",
     "preview": "astro preview --host 0.0.0.0 --port 4173",
-    "lint": "eslint . && node scripts/check-design-tokens.mjs",
-    "typecheck": "astro check",
+    "lint": "eslint . && node scripts/check-design-tokens.mjs && node scripts/check-text.mjs",
+    "typecheck": "astro check && tsc -p tsconfig.payments.json",
     "test": "tsx --test \"tests/**/*.test.ts\"",
+    "check:layout": "node scripts/check-layout.mjs",
     "preview:drafts": "node --env-file-if-exists=.env scripts/draft-preview/server.mjs",
     "review:source": "node scripts/draft-preview/lumacast.mjs"
   },
@@ -21,7 +22,7 @@
     "@base-ui-components/react": "^1.0.0-rc.0",
     "@fontsource-variable/geist": "^5.3.1",
     "@tailwindcss/vite": "^4.3.1",
-    "@three-acts/sdk": "file:.platform/releases/three-acts-sdk-0.4.0-rc.1.tgz",
+    "@three-acts/sdk": "file:.platform/releases/three-acts-sdk-0.4.0-rc.7.tgz",
     "astro": "^7.2.1",
     "es-module-lexer": "3.0.5",
     "react": "^19.2.7",
@@ -37,6 +38,7 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vercel/config": "^0.16.0",
+    "axe-core": "4.14.1",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
@@ -52,6 +54,7 @@
   },
   "packageManager": "npm@11.12.1",
   "overrides": {
+    "css-select": "7.0.0",
     "css-what": "8.1.0",
     "@vercel/routing-utils": {
       "path-to-regexp": "6.3.0"

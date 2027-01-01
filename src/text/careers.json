@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "Careers",
+    "description": "Open roles at {siteName} — a DX engineer and a design-system engineer — and how to apply."
+  },
+  "eyebrow": "Team",
+  "title": "Careers",
+  "lede": "We're a small team building the template full-time — see what's open below.",
+  "sections": {
+    "working": {
+      "heading": "Working here",
+      "body": "We build and maintain the template itself — everyone here reads support email, ships template updates and helps agency partners get unstuck, whatever's on their job title."
+    },
+    "dxEngineer": {
+      "heading": "DX engineer",
+      "body": "Full-time, remote. You'll work on the CLI, the collection registry tooling and the schema migration scripts — the parts of {siteName} that make forking the template for a new client fast instead of fiddly. Comfortable in TypeScript across a monorepo; you care about error messages and docs as much as code."
+    },
+    "designEngineer": {
+      "heading": "Design-system engineer",
+      "body": "Full-time, remote. You'll own the component kit in the website and CMS component libraries — tokens, primitives, accessibility, and keeping the two themes (public site, editorial workspace) consistent without merging them. A strong eye for type, spacing and interaction detail."
+    },
+    "apply": {
+      "heading": "How to apply",
+      "body": "Send a short note about yourself and a CV or portfolio to {email} with the role name in the subject line. No cover letter template needed — just tell us why you want to work on this, and why here."
+    }
+  }
+}

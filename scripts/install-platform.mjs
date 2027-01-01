@@ -3,8 +3,16 @@ import { createHash } from "node:crypto";
 import { copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
-const repository = "Three-Acts/three-acts-sdk";
+const repository = "Three-Acts/three-acts-platform";
 const root = process.cwd();
+
+// Once package.json asks a registry for the SDK, npm installs it like any other dependency.
+const { dependencies } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+if (!dependencies["@three-acts/sdk"].startsWith("file:.platform/")) {
+  console.log("The Three Acts SDK installs from the package registry. No pinned archive is needed.");
+  process.exit(0);
+}
+
 const destination = join(root, ".platform", "releases");
 const local = process.env.THREE_ACTS_RELEASE_DIR;
 const offline = process.env.THREE_ACTS_RELEASE_OFFLINE === "1";
@@ -45,8 +53,14 @@ async function githubApi(url, accept) {
 
 let assets;
 async function acquire(name, target, stage) {
-  if (local) return copyFile(resolve(local, name), target);
-  // Use the bundled SDK release for local development, CI and Vercel builds.
+  if (local) {
+    const source = resolve(local, name);
+    return copyFile(source, target).catch((error) => {
+      if (error.code !== "ENOENT") throw error;
+      throw new Error(`Platform archive not found: ${source}. THREE_ACTS_RELEASE_DIR replaces every other source, so add the archive there or unset it.`);
+    });
+  }
+  // Generated repositories and their CI have no access to private releases.
   const bundled = join(root, "vendor", name);
   if (await matchesDigest(bundled, artifacts[name])) return copyFile(bundled, target);
   if (offline) throw new Error(`Verified platform archive is missing in offline mode: ${name}`);

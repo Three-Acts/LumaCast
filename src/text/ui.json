@@ -1,0 +1,18 @@
+{
+  "breadcrumb": "Breadcrumb",
+  "notice": {
+    "info": "Note:",
+    "success": "Success:"
+  },
+  "savePercent": "Save {percent}%",
+  "rating": "{value} out of 5 stars",
+  "quote": "“{quote}”",
+  "siteValue": {
+    "loading": "Checking…",
+    "offline": "Offline. We’ll check again when you reconnect.",
+    "preview": "Available on the live site.",
+    "denied": "Your account doesn’t have access.",
+    "unavailable": "Temporarily unavailable.",
+    "signIn": "Sign in to view this information."
+  }
+}

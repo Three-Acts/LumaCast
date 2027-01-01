@@ -1,0 +1,43 @@
+{
+  "title": "Reviews",
+  "summaryLoading": "Loading reviews",
+  "summaryEmpty": "No published reviews yet",
+  "write": "Write a review",
+  "writeAnother": "Write another review",
+  "cancel": "Cancel",
+  "submitted": "Thanks. Your review is awaiting approval.",
+  "submittedEarlier": "You submitted a review for approval.",
+  "form": {
+    "title": "Review title",
+    "titlePlaceholder": "Sum it up in a few words",
+    "name": "Your name",
+    "emailHint": "Optional — never shown publicly.",
+    "rating": "Rating",
+    "ratingPlaceholder": "Select a rating",
+    "body": "Your review",
+    "submit": "Submit review"
+  },
+  "ratings": {
+    "excellent": "5 — Excellent",
+    "good": "4 — Good",
+    "average": "3 — Average",
+    "poor": "2 — Poor",
+    "terrible": "1 — Terrible"
+  },
+  "errors": {
+    "titleMissing": "Give your review a title.",
+    "titleTooLong": "Use 120 characters or fewer.",
+    "nameMissing": "Your name is required.",
+    "nameTooLong": "Use 80 characters or fewer.",
+    "emailInvalid": "Enter a valid email address or leave this blank.",
+    "ratingMissing": "Choose a rating.",
+    "bodyMissing": "Tell us what you thought.",
+    "bodyTooLong": "Use 3,000 characters or fewer.",
+    "failed": "Something went wrong. Try again."
+  },
+  "loading": "Loading reviews…",
+  "loadFailed": "We couldn’t load reviews.",
+  "empty": "No reviews published",
+  "verified": "Verified purchase",
+  "preview": "Customer reviews are unavailable in preview."
+}

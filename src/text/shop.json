@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "title": "Shop",
+    "description": "Apps, packages, modules, themes, integrations, licences and services that make up {siteName}."
+  },
+  "categoryDescription": "Shop {category} at {siteName}.",
+  "breadcrumb": "Shop",
+  "eyebrow": "Shop",
+  "title": "Everything in the template",
+  "productsTitle": "All pieces",
+  "productsLede": "Every app, package, module, theme, integration, licence, service and bundle currently for sale.",
+  "emptyTitle": "No products here yet",
+  "emptyDescription": "Check back soon.",
+  "category": {
+    "moreTitle": "More in {category}",
+    "emptyTitle": "No pieces in this category yet",
+    "emptyDescription": "Check back soon, or browse the full shop.",
+    "shopLink": "Browse all pieces"
+  },
+  "product": {
+    "sku": "SKU: {sku}",
+    "descriptionTitle": "What you get",
+    "specSheet": "View spec sheet",
+    "questionsTitle": "Questions",
+    "faqLink": "See all FAQs",
+    "relatedTitle": "Related pieces"
+  },
+  "addToCart": {
+    "currentPrice": "Current price: {price}",
+    "add": "Add to cart",
+    "checkingStock": "Checking stock…",
+    "allInCart": "In your cart",
+    "cartFull": "Cart limit reached",
+    "checkFailed": "We couldn’t check stock. Try again before adding this item.",
+    "checking": "Checking availability…",
+    "confirming": "Confirming availability…",
+    "added": "Added.",
+    "otherVersion": "A different version of this item is in your cart. Remove it before adding this one.",
+    "unavailable": "This item is no longer available.",
+    "soldOut": "This item is currently out of stock.",
+    "tooMany": "Only {count} available. Adjust your cart before checkout.",
+    "inCart": "{count} in your cart.",
+    "canAddMore": "You can add {count} more.",
+    "priceChanged": "The price changed. Review it before adding this item.",
+    "stockChanged": "Availability changed. Check the quantity and try again.",
+    "failed": "We couldn’t update your cart. Please try again.",
+    "viewCart": "View cart"
+  },
+  "editions": {
+    "buyFromSeller": "Buy {product} on {seller}",
+    "unavailable": "This edition is no longer available.",
+    "viewDetails": "View details<hidden> for {product}</hidden>",
+    "viewProduct": "View {product}"
+  }
+}

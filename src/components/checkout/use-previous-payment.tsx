@@ -2,6 +2,9 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Notice } from "../ui/notice";
 import { isPaymentAttemptId, outstandingPayment, paymentWarning, readPaymentAttempt } from "./payment-attempt";
 import { PaymentHelp, PaymentReceipt } from "./payment-receipt";
+import { localPath } from "../../lib/locale";
+import common from "../../text/common.json";
+import text from "../../text/order.json";
 
 const subscribe = () => () => {};
 const browser = () => true;
@@ -45,16 +48,15 @@ export function usePreviousPayment(userId: string | undefined, ready: boolean, s
   if (!entry.warning) return null;
   const sameTab = entry.warning === "here";
   return (
-    <Notice.Root title={sameTab ? "A payment may have started" : "A payment may have started in another tab"}>
-      <p>{sameTab ? "We couldn’t recover the payment link. Check your email or contact support before paying again." :
-        "Check the original tab or your email before paying again."}</p>
+    <Notice.Root title={sameTab ? text.earlierPayment.title : text.earlierPayment.otherTabTitle}>
+      <p>{sameTab ? text.earlierPayment.note : text.earlierPayment.otherTabNote}</p>
       <div className="mt-xs flex flex-wrap gap-md">
         {import.meta.env.SITE_AUTH && import.meta.env.SITE_ORDER_HISTORY &&
-          <a className="focus-ring font-medium underline underline-offset-sm" href="/account">View your orders</a>}
-        <a className="focus-ring font-medium underline underline-offset-sm" href="/contact#order-help">Contact support</a>
+          <a className="link-text font-medium" href={localPath("/account")}>{common.actions.viewOrders}</a>}
+        <a className="link-text font-medium" href={localPath("/contact#order-help")}>{common.actions.contactSupport}</a>
         {surface === "checkout" &&
-          <button type="button" className="focus-ring font-medium underline underline-offset-sm" onClick={() => setEntry({})}>
-            I’ve checked, continue to checkout
+          <button type="button" className="link-text font-medium" onClick={() => setEntry({})}>
+            {text.earlierPayment.continue}
           </button>}
       </div>
     </Notice.Root>

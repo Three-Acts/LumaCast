@@ -1,12 +1,16 @@
 import { isSiteLinkEnabled } from "../../site-capabilities";
 import { Section } from "../../components/layout/section";
+import { ArrowIcon } from "../../components/ui/button";
 import { Typography } from "../../components/ui/typography";
+import { localPath } from "../../lib/locale";
+import { links } from "../../text/layout.json";
+import text from "../../text/not-found.json";
 
 const LINKS = [
-  { label: "Shop", href: "/shop" },
-  { label: "Journal", href: "/blog" },
-  { label: "Docs", href: "/docs" },
-  { label: "Contact", href: "/contact" }
+  { label: links.shop, href: "/shop" },
+  { label: links.journal, href: "/blog" },
+  { label: links.docs, href: "/docs" },
+  { label: links.contact, href: "/contact" }
 ].filter((link) => isSiteLinkEnabled(link.href));
 
 /**
@@ -14,27 +18,27 @@ const LINKS = [
  * offers a bordered module of the four routes most likely to recover a
  * lost visitor instead.
  */
-export function NotFoundPage() {
+export function NotFoundPage({ isOffline }: { isOffline: (href: string) => boolean }) {
   return (
     <Section.Root>
       <Section.Container className="max-w-measure text-center">
-        <Typography.Eyebrow className="justify-center">Error 404</Typography.Eyebrow>
+        <Typography.Eyebrow className="justify-center">{text.eyebrow}</Typography.Eyebrow>
         <Typography.Display as="h1" className="mt-lg">
-          Page not found
+          {text.title}
         </Typography.Display>
         <Typography.Lede className="mx-auto mt-xl">
-          The page you were looking for doesn&apos;t exist, or it&apos;s moved. Try one of these instead.
+          {text.lede}
         </Typography.Lede>
 
-        <ul className="mt-4xl flex flex-col divide-y divide-line border border-line-strong rounded-card bg-surface text-left">
-          {LINKS.map((link) => (
+        <ul className="mt-4xl flex flex-col divide-y divide-line border border-line-strong rounded-card bg-surface text-start">
+          {LINKS.filter((link) => !isOffline(link.href)).map((link) => (
             <li key={link.href}>
               <a
-                href={link.href}
-                className="focus-ring flex items-center justify-between px-xl py-md text-body font-medium text-ink hover:underline desktop:px-2xl"
+                href={localPath(link.href)}
+                className="focus-ring flex items-center justify-between px-xl py-md text-body font-medium text-ink transition-colors fills desktop:px-2xl"
               >
                 {link.label}
-                <span aria-hidden="true">↗</span>
+                <ArrowIcon />
               </a>
             </li>
           ))}

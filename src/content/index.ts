@@ -10,6 +10,7 @@ export function getContent(): ContentClient {
     API_ORIGIN: import.meta.env.API_ORIGIN ?? process.env.API_ORIGIN,
     PUBLIC_WORKSPACE: import.meta.env.PUBLIC_WORKSPACE,
     PUBLIC_SITE: import.meta.env.PUBLIC_SITE,
+    SITE_LANGUAGE: import.meta.env.SITE_LANGUAGE,
     JOURNAL_SOURCE_SITE: import.meta.env.JOURNAL_SOURCE_SITE
   }));
 }

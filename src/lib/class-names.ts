@@ -1,23 +1,21 @@
 import { extendTailwindMerge } from "tailwind-merge";
 
 /**
- * tailwind-merge classifies unknown `text-*` values as colors, so a custom font
- * size (`text-field`) and a custom color (`text-ink`) look like the same
- * conflict group and one gets dropped. Registering the project's `--text-*`
- * scale keeps size and color independent. The other entries let named layout
- * tokens (`w-pane`, `max-w-viewport`, `tracking-label`, ...) dedupe against
- * their numeric siblings instead of both surviving in the class string.
- *
- * Keep these classes aligned with the website design tokens in src/theme.css.
+ * tailwind-merge only knows Tailwind's own names. Without the ones in src/theme.css it keeps two
+ * widths side by side (`max-w-content max-w-article`) and mistakes a text size for a colour.
+ * tests/design-class-names.test.ts fails when a name from the theme is missing here.
  */
 const merge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["micro", "ui", "ui-lg", "title", "field", "display", "h2", "h3", "lede", "body", "small"],
-      spacing: ["bar", "control", "control-sm", "pane", "select-col", "col-min", "modal-max-h", "hero"],
-      container: ["viewport", "viewport-tight"],
-      tracking: ["label", "eyebrow"],
-      leading: ["display"]
+      text: ["display", "h2", "h3", "lede", "body", "small", "code"],
+      spacing: [
+        "0", "3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl",
+        "gutter", "gap", "gap-y", "section-sm", "section-md", "section", "band",
+        "header", "menu-height", "logo", "control", "control-sm"
+      ],
+      container: ["menu", "narrow", "measure", "article", "wide", "content"],
+      tracking: ["ui", "eyebrow"]
     }
   }
 });

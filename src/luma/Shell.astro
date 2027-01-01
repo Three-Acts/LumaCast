@@ -1,4 +1,5 @@
 ---
+import text from "../text/luma.json";
 import "@fontsource-variable/geist";
 import "./theme.css";
 import Media from "./Media.astro";
@@ -94,35 +95,35 @@ const defaults =
   </head>
   <body class={kind}>
     <a class="skip" href="#main">
-      Skip to content
+      {text.shell.skip}
     </a>
     {!docs && <div class="sky"></div>}
     <header class:list={["mast", !docs && "wrap"]}>
       <a class="brand" href="/">
         <Media icon name="logo" />
-        LumaCast
+        {text.brand}
       </a>
       {docs && (
         <>
           <a class="doc-label" href="/docs" title={page("docs").summary}>
             {page("docs").title}
           </a>
-          <button class="open-search" aria-label="Search docs" aria-haspopup="dialog">
+          <button class="open-search" aria-label={text.shell.searchDocs} aria-haspopup="dialog">
             <Media icon name="search" />
-            <span>Search docs</span>
+            <span>{text.shell.searchDocs}</span>
             <kbd>⌘ K</kbd>
           </button>
         </>
       )}
       <div class="utilities">
-        <nav id="navigation" aria-label="Main">
+        <nav id="navigation" aria-label={text.shell.main}>
           {header.map((l) => (
             <a href={l.path} aria-current={path === l.path ? "page" : undefined}>
               {l.title}
             </a>
           ))}
         </nav>
-        <button id="theme" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode">
+        <button id="theme" role="switch" aria-checked="false" aria-label={text.shell.darkMode} title={text.shell.toggleDarkMode}>
           <span></span>
         </button>
         {download && (
@@ -131,7 +132,7 @@ const defaults =
             {download.title}
           </a>
         )}
-        <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu">
+        <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label={text.shell.menu}>
           <span></span>
         </button>
       </div>
@@ -141,8 +142,8 @@ const defaults =
     </main>
     <footer>
       <div class="wrap">
-        <span>© {new Date().getFullYear()} LumaCast</span>
-        <nav aria-label="Footer">
+        <span>© {new Date().getFullYear()} {text.brand}</span>
+        <nav aria-label={text.shell.footer}>
           {links.map((l) => (
             <a href={l.path}>{l.title}</a>
           ))}

@@ -2,8 +2,10 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { createApiClient } from "@three-acts/sdk";
+import type { RedirectRule } from "@three-acts/sdk/content";
 import type { ContentEnvironment } from "./source";
 import type { StagingSnapshot } from "./staging";
+import { patientFetch } from "./patient-fetch";
 
 type Env = ContentEnvironment & { PUBLIC_MEDIA_ORIGIN?: string };
 type Lookup = { site: string; files: Record<string, string>; revision?: string };
@@ -15,7 +17,7 @@ async function published(paths: string[], env: Env) {
   const site = env.PUBLIC_SITE?.trim() || "main";
   const origin = (env.CONTENT_API_ORIGIN || env.API_ORIGIN)?.replace(/\/+$/, "");
   if (!origin) throw new Error("A content API origin is required for website images.");
-  const { apiFetch } = createApiClient({ baseUrl: origin + "/api", workspace, site });
+  const { apiFetch } = createApiClient({ baseUrl: origin + "/api", workspace, site, fetch: patientFetch() });
   const files: Record<string, string> = {};
   let revision: string | undefined;
   for (let i = 0; i < paths.length; i += 100) {
@@ -34,11 +36,14 @@ async function published(paths: string[], env: Env) {
 }
 
 /** Resolve literal Source URLs in the rendered release, including srcset,
- * background images and social metadata. Never consult working asset records. */
-export async function resolvePublishedImages(dir: URL, env: Env, staging?: StagingSnapshot) {
+ * background images, social metadata and links to PDFs, videos and other files. Never consult working asset records.
+ * Returns the redirect rules with the same replacements applied to their targets. */
+export async function resolvePublishedImages(
+  dir: URL, env: Env, staging?: StagingSnapshot, rules: RedirectRule[] = []
+): Promise<RedirectRule[]> {
   const origin = env.PUBLIC_MEDIA_ORIGIN;
   const workspace = env.PUBLIC_WORKSPACE?.trim();
-  if (!origin || !workspace || (env.CONTENT_SOURCE !== "api" && env.CONTENT_SOURCE !== "staging")) return;
+  if (!origin || !workspace || (env.CONTENT_SOURCE !== "api" && env.CONTENT_SOURCE !== "staging")) return rules;
   const site = env.PUBLIC_SITE?.trim() || "main";
   if (env.CONTENT_SOURCE === "staging" && staging?.site !== workspace + "/" + site) {
     throw new Error("Missing image snapshot for this staging site.");
@@ -46,32 +51,37 @@ export async function resolvePublishedImages(dir: URL, env: Env, staging?: Stagi
   const prefix = "/" + workspace + (site === "main" ? "" : "/sites/" + site) + "/cms-assets/media_library/file/";
   const name = /[a-z0-9.-]+/.source;
   const extension = /(?:\.[a-z0-9-]+)?/.source;
-  const key = "(?:/(?:(?:media|cms-images)/)?" + name + "_" + id + extension + "|" + escape(prefix) + id + "/" + name + ")";
+  const key = "(?:/(?:(?:images|videos|audio|files|media|cms-images|pdf)/)?" + name + "_" + id + extension + "|" + escape(prefix) + id + "/" + name + ")";
   const valid = new RegExp("^" + key + "$");
   const link = new RegExp("(?<![a-zA-Z0-9+./_-])" + escape(origin) + "(" + key + ")(?=$|[?#\\s\\x22'<>),&\\\\])", "g");
-  const files = new Map<string, string>();
+  const files = new Set<string>();
   const paths = new Set<string>();
   const base = fileURLToPath(dir);
   for (const entry of await readdir(base, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !/\.(?:html|css|json|js|mjs|xml|svg|webmanifest)$/.test(entry.name)) continue;
     const filename = join(entry.parentPath, entry.name);
-    const text = await readFile(filename, "utf8");
-    for (const match of text.matchAll(link)) {
+    for (const match of (await readFile(filename, "utf8")).matchAll(link)) {
       paths.add(match[1]);
-      files.set(filename, text);
+      files.add(filename);
     }
   }
-  if (!paths.size) return;
+  for (const { targetUrl } of rules) {
+    for (const match of String(targetUrl).matchAll(link)) paths.add(match[1]);
+  }
+  if (!paths.size) return rules;
   const mapping = staging ? staging.media ?? {} : await published([...paths], env);
-  for (const [filename, text] of files) {
-    const next = text.replace(link, (url, path: string) => {
-      if (!Object.hasOwn(mapping, path)) return url;
-      const target = mapping[path];
-      if (typeof target !== "string" || !valid.test(target) || target.endsWith("/..") || target.endsWith("/.")) {
-        throw new Error("Invalid published image key.");
-      }
-      return origin + target;
-    });
+  const resolve = (text: string) => text.replace(link, (url, path: string) => {
+    if (!Object.hasOwn(mapping, path)) return url;
+    const target = mapping[path];
+    if (typeof target !== "string" || !valid.test(target) || target.endsWith("/..") || target.endsWith("/.")) {
+      throw new Error("Invalid published image key.");
+    }
+    return origin + target;
+  });
+  for (const filename of files) {
+    const text = await readFile(filename, "utf8");
+    const next = resolve(text);
     if (text !== next) await writeFile(filename, next);
   }
+  return rules.map((rule) => ({ ...rule, targetUrl: resolve(String(rule.targetUrl)) }));
 }

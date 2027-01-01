@@ -1,11 +1,18 @@
 import { useId, useState, type SubmitEvent } from "react";
 import { useFormSubmission } from "@three-acts/sdk/forms/react";
-import { recordFormConversion } from "../../lib/analytics-events";
+import { recordFormSubmit } from "../../lib/analytics-events";
 import { apiFetch } from "../../lib/public-api-client";
 import { site } from "../../site";
+import { useFieldErrors, useReadyForm } from "../../lib/use-ready";
+import { noScriptHelp, stalledHelp } from "../../lib/form-help";
+import { platformMessage } from "../../lib/platform-message";
+import { fill } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/forms.json";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Notice } from "../ui/notice";
+import { StalledHelp } from "../ui/stalled-help";
 
 /**
  * `/contact` page's one island (`form: "contact"` — see `@three-acts/sdk/forms`'s
@@ -14,8 +21,8 @@ import { Notice } from "../ui/notice";
  * the bordered module — a 1px black border on white, matching every other
  * card/tile in the system.
  */
-export function ContactForm() {
-  const { status, errors, message, submit } = useFormSubmission({ apiFetch });
+export function ContactForm({ siteName }: { siteName: string }) {
+  const { status, errors: found, message, submit } = useFormSubmission({ apiFetch });
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -24,6 +31,15 @@ export function ContactForm() {
   const [website, setWebsite] = useState("");
   const sending = status === "submitting";
   const preview = import.meta.env?.SITE_READ_ONLY;
+  const { form, ready } = useReadyForm((value, checked) => {
+    setName(value("name"));
+    setEmail(value("email"));
+    setPhone(value("phone"));
+    setBody(value("message"));
+    setWebsite(value("website"));
+    setConsent(checked("consent"));
+  });
+  const { errors, onEdit } = useFieldErrors(form, found);
   const previewHint = useId();
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -31,7 +47,7 @@ export function ContactForm() {
     if (preview) return;
     const ok = await submit({ form: "contact", formRevision: "contact-v1", name, email, phone, message: body, consent, website });
     if (ok) {
-      recordFormConversion("contact_submitted", website);
+      recordFormSubmit("contact", website);
       setName("");
       setEmail("");
       setPhone("");
@@ -42,20 +58,24 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <Notice.Root tone="success" title="Message sent">
-        Thanks for getting in touch. {site.replies.contact}
-      </Notice.Root>
+      <Notice.Sent title={text.contact.sentTitle}>
+        {text.contact.sent} {site.replies.contact}
+      </Notice.Sent>
     );
   }
 
   return (
     <form
+      data-form="contact"
+      ref={form}
+      method="post"
       onSubmit={handleSubmit}
+      onChange={onEdit}
       noValidate
       className="flex flex-col gap-lg border border-line-strong rounded-card bg-surface p-xl desktop:p-2xl"
     >
-      {preview && <p id={previewHint} className="text-small text-ink">Sending is disabled in this read-only preview.</p>}
-      <Field.Root label="Name" error={errors.name} required>
+      {preview && <p id={previewHint} className="text-small text-ink">{text.previewNote}</p>}
+      <Field.Root label={common.fields.name} error={errors.name} required>
         <Field.Input
           name="name"
           readOnly={sending}
@@ -66,7 +86,7 @@ export function ContactForm() {
         />
       </Field.Root>
 
-      <Field.Root label="Email" error={errors.email} required>
+      <Field.Root label={common.fields.email} error={errors.email} required>
         <Field.Input
           type="email"
           name="email"
@@ -78,7 +98,7 @@ export function ContactForm() {
         />
       </Field.Root>
 
-      <Field.Root label="Phone" hint="Optional" error={errors.phone}>
+      <Field.Root label={common.fields.phone} hint={common.fields.optional} error={errors.phone}>
         <Field.Input
           type="tel"
           name="phone"
@@ -89,7 +109,7 @@ export function ContactForm() {
         />
       </Field.Root>
 
-      <Field.Root label="Message" error={errors.message} required>
+      <Field.Root label={common.fields.message} error={errors.message} required>
         <Field.Textarea
           name="message"
           readOnly={sending}
@@ -114,18 +134,24 @@ export function ContactForm() {
       />
 
       <Field.Checkbox
-        label={`I consent to ${site.name} storing these details to respond to my enquiry.`}
+        label={fill(text.contact.consent, { siteName })}
         disabled={sending}
+        name="consent"
         checked={consent}
         onChange={(event) => setConsent(event.target.checked)}
       />
 
-      <Button.Root type="submit" loading={sending} disabled={preview} aria-describedby={preview ? previewHint : undefined}
-        className="w-fit disabled:hover:bg-ink disabled:hover:text-surface">
-        Send message
+      <Button.Root type="submit" loading={sending} disabled={preview || !ready} aria-describedby={preview ? previewHint : undefined}
+        className="w-fit">
+        {text.contact.send}
       </Button.Root>
 
-      {status === "error" && message && <Notice.Root tone="error">{message}</Notice.Root>}
+      {!preview && <noscript>{noScriptHelp(site.email)}</noscript>}
+      {!preview && !ready && (
+        <StalledHelp>{stalledHelp(site.email)}</StalledHelp>
+      )}
+
+      {status === "error" && message && <Notice.Root tone="error">{platformMessage(message)}</Notice.Root>}
     </form>
   );
 }

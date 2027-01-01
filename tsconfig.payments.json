@@ -1,0 +1,10 @@
+{
+  // The payment function runs in Node.js without a bundler. This finds imports that only work in the website.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"]
+  },
+  "include": ["api", "src/payments"]
+}

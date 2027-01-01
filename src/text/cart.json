@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "title": "Your cart",
+    "description": "Review the items in your cart."
+  },
+  "title": "Your cart",
+  "needsScript": "Your cart needs JavaScript. Turn it on, then reload this page.",
+  "loading": "Loading your cart…",
+  "notLoaded": "This page hasn’t loaded. Reload it to try again.",
+  "emptyDescription": "Browse the shop and add something worth building on.",
+  "shopErrorTitle": "Couldn't load the shop",
+  "shopError": "We couldn’t check current availability.",
+  "tooManyItems": {
+    "one": "Remove items until your cart has {count} different item or fewer.",
+    "other": "Remove items until your cart has {count} different items or fewer."
+  },
+  "checkout": "Proceed to checkout",
+  "line": {
+    "gone": "No longer available",
+    "quantity": "Qty {quantity}",
+    "price": "{price} each",
+    "excess": "Only {limit} available.",
+    "reduce": "Reduce to {limit}",
+    "remove": "Remove",
+    "removeProduct": "Remove {product}"
+  },
+  "stepper": {
+    "decrease": "Decrease {label}",
+    "increase": "Increase {label}"
+  },
+  "news": {
+    "quantity": "{product}: quantity {quantity}.",
+    "removed": "{product} removed.",
+    "total": "Total {total}.",
+    "totalFailed": "We couldn’t update the total.",
+    "empty": "Your cart is empty.",
+    "limit": "{product}: {reason}",
+    "notRemoved": "We couldn’t remove {product}. Review your cart and try again.",
+    "gone": "{product} is no longer in your cart.",
+    "notChanged": "We couldn’t change the quantity of {product}. It’s {quantity}.",
+    "othersNotSaved": "Your other changes weren’t saved either."
+  },
+  "limits": {
+    "perOrder": "You’ve reached the limit of {count} per order.",
+    "lastUnit": "The last available unit is in your cart.",
+    "bothUnits": "Both available units are in your cart.",
+    "allUnits": {
+      "one": "The {count} available unit is in your cart.",
+      "other": "All {count} available units are in your cart."
+    },
+    "differentItems": {
+      "one": "One checkout can include up to {count} different item. Remove an item to add another.",
+      "other": "One checkout can include up to {count} different items. Remove an item to add another."
+    },
+    "notAdded": "We couldn’t add this item. Check the saved cart notice above before trying again.",
+    "cartChanged": "Your cart changed. Review it before adding this item again."
+  },
+  "save": {
+    "otherTabTitle": "Another tab changed your cart",
+    "otherTab": "Use the saved cart to discard conflicting edits on this page. Then review your items.",
+    "failedTitle": "This browser could not save your cart",
+    "failed": "Leaving this page may lose your changes. Try saving again before you continue.",
+    "retry": "Retry save",
+    "checking": "Checking…",
+    "stillFailed": "Storage is still unavailable. Check your browser’s storage settings."
+  },
+  "country": {
+    "placeholder": "Select a country",
+    "unsupported": "Your saved country isn’t available here. Choose a supported country.",
+    "failed": "We couldn’t load the store’s destination settings."
+  },
+  "summary": {
+    "items": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "reviewItems": "Review items",
+    "discountCode": "Discount ({code})",
+    "updating": "Updating",
+    "calculating": "Calculating your cart total…",
+    "adjustItems": "Adjust the items in your cart to see the updated total.",
+    "failedTitle": "Couldn't calculate your cart total",
+    "noResponse": "The store didn’t respond with a total. Try again in a moment.",
+    "unverified": "We couldn’t verify the store’s prices. Please try again.",
+    "oldDiscount": "We couldn’t remove the old discount. Review your cart and try again."
+  },
+  "discount": {
+    "label": "Discount code",
+    "apply": "Apply",
+    "remove": "Remove discount",
+    "code": "Code {code}",
+    "applied": "Code {code} applied",
+    "saved": "Code {code} saved",
+    "needsDestination": "This code depends on the delivery destination.",
+    "checkedAgain": "We’ll check again at checkout.",
+    "missing": "Enter a discount code.",
+    "invalid": "That discount code isn't valid.",
+    "expired": "That discount code is no longer valid.",
+    "cartChanged": "Your cart changed. Check it and try again.",
+    "checkFailed": "We couldn’t check this code. Try again.",
+    "removeFailed": "We couldn’t remove the code. Try again."
+  },
+  "review": {
+    "cartChanged": "Your cart changed. Review the items.",
+    "discountEnded": "Your discount ended. Review the new total.",
+    "totalChanged": "Review your new total.",
+    "orderChanged": "Review your updated order.",
+    "pricesChanged": "Review the updated prices.",
+    "sameTotal": "Your total is still {total}.",
+    "previousTotal": "Previous total",
+    "newTotal": "New total",
+    "added": "Added · {quantity} × {price}",
+    "removed": "Removed · {quantity} × {price}",
+    "newQuantity": "{oldQuantity} × {oldPrice} to {quantity} × {price}",
+    "newPrice": "{oldPrice} to {price} each",
+    "newVersion": "{product} ({oldSku} to {sku})",
+    "newAmount": "{oldAmount} to {amount}",
+    "confirmCart": "Confirm updated cart",
+    "confirmPrices": "Confirm updated prices",
+    "confirmTotal": "Confirm new total"
+  },
+  "preview": {
+    "browseProducts": "Browse products"
+  }
+}

@@ -3,13 +3,14 @@ import { shopApiPaths, type Cart, type ShippingMethod, type ValidateDiscountResp
 import { useCartStore } from "@three-acts/sdk/commerce/react";
 import { apiFetch } from "../../lib/api-client";
 import { sessionStore } from "../../lib/session-store";
+import text from "../../text/cart.json";
 
 type Resolution = { code: string; pendingReason?: string };
 
 function resolve(code: string, response: ValidateDiscountResponse): Resolution | undefined {
   if (response.valid && response.discount) return { code: response.discount.code };
   if (response.destinationDependent) {
-    return { code, pendingReason: response.reason ?? "This code depends on the delivery destination." };
+    return { code, pendingReason: response.reason ?? text.discount.needsDestination };
   }
 }
 
@@ -64,7 +65,7 @@ export function useValidatedDiscount(cart: Cart, country: string, shippingMethod
         }
         await context.save(undefined, signal);
         if (!context.store.getState().discountCode) {
-          setRemoved({ principal: context.principal, reason: response.reason ?? "That discount code is no longer valid." });
+          setRemoved({ principal: context.principal, reason: response.reason ?? text.discount.expired });
         }
       } catch {
         // A temporary validation outage leaves the code on the authoritative quote.
@@ -99,7 +100,7 @@ export function useValidatedDiscount(cart: Cart, country: string, shippingMethod
     const signal = startAction();
     const code = rawCode.trim();
     if (!code) {
-      setSubmission({ context, error: "Enter a discount code." });
+      setSubmission({ context, error: text.discount.missing });
       return false;
     }
     try {
@@ -107,15 +108,15 @@ export function useValidatedDiscount(cart: Cart, country: string, shippingMethod
       if (signal.aborted || !context.isCurrent()) return false;
       const result = resolve(code, response);
       if (!result) {
-        setSubmission({ context, error: response.reason ?? "That discount code isn't valid." });
+        setSubmission({ context, error: response.reason ?? text.discount.invalid });
         return false;
       }
       applied.current = { context, code: result.code, response };
       await context.save(result.code, signal);
       if (store.getState().discountCode === result.code && getPrincipal() === principal) return true;
-      if (!signal.aborted) setSubmission({ context, error: "Your cart changed. Check it and try again." });
+      if (!signal.aborted) setSubmission({ context, error: text.discount.cartChanged });
     } catch {
-      if (!signal.aborted) setSubmission({ context, error: "We couldn’t check this code. Try again." });
+      if (!signal.aborted) setSubmission({ context, error: text.discount.checkFailed });
     }
     if (!signal.aborted) applied.current = undefined;
     return false;
@@ -130,7 +131,7 @@ export function useValidatedDiscount(cart: Cart, country: string, shippingMethod
     } catch {
       // A refused write leaves the old code and its total on screen.
     }
-    if (!signal.aborted) setSubmission({ context, error: "We couldn’t remove the code. Try again." });
+    if (!signal.aborted) setSubmission({ context, error: text.discount.removeFailed });
     return false;
   }
 

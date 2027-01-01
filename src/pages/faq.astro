@@ -1,8 +1,13 @@
 ---
-import { loadFaqEditions } from "../content/loaders";
-import FaqRoute from "../views/faq/route.astro";
+import { loadFaqs, loadSiteSettings } from "../content/loaders";
+import BaseLayout from "../layouts/base-layout.astro";
+import { faqMeta } from "../page-meta";
+import { FaqPage } from "../views/faq";
 
-const { siteEdition, preview } = await loadFaqEditions();
+const [faqs, { defaultLocale }] = await Promise.all([loadFaqs(), loadSiteSettings()]);
+const { seo } = await faqMeta(faqs);
 ---
 
-<FaqRoute edition={preview ?? siteEdition} previewId={preview ? process.env.DRAFT_FAQ_ID : undefined} />
+<BaseLayout seo={seo}>
+  <FaqPage faqs={faqs} defaultLocale={defaultLocale} previewId={import.meta.env.SITE_DRAFT ? process.env.DRAFT_FAQ_ID : undefined} />
+</BaseLayout>

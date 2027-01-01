@@ -1,4 +1,6 @@
-import { isSiteLinkEnabled } from "./site-capabilities";
+import { bookingPages, isSiteLinkEnabled } from "./site-capabilities";
+import text from "./text/layout.json";
+
 export type NavLink = { label: string; href: string };
 
 export type FooterNavGroup = { title: string; links: NavLink[] };
@@ -12,27 +14,17 @@ export const site = {
   // derived from the Vercel project on production, or thrown on a
   // misconfigured production build — see astro.config.mjs `resolveSiteUrl`).
   url: (import.meta.env?.SITE ?? "").replace(/\/+$/, ""),
-  description:
-    "Run slides, stage screens and a live stream from one computer with LumaCast.",
+  description: text.defaultDescription,
   locale: "en_US",
   twitter: "@threeacts",
   email: "hello@threeacts.dev",
   phone: "+27 21 000 0000",
   phoneHref: "+27210000000",
-  address: {
-    street: "Woodstock Exchange, 66 Albert Road",
-    locality: "Woodstock, Cape Town",
-    postalCode: "7925",
-    region: "Western Cape",
-    country: "South Africa"
-  },
-  /** Optional, complete sentences. Leave blank unless the site has a response commitment. */
-  replies: { contact: "", agency: "" },
+  address: text.address,
+  /** Optional, complete sentences. They stay blank unless the site has a response commitment. */
+  replies: text.replies,
   /** Support hours (SAST). */
-  hours: [
-    { days: "Monday – Friday", hours: "9:00 – 17:00 SAST" },
-    { days: "Weekends", hours: "Email only" }
-  ],
+  hours: Object.values(text.hours),
   social: [
     { label: "GitHub", href: "https://github.com/Three-Acts" },
     { label: "X", href: "https://x.com/threeacts" },
@@ -40,60 +32,68 @@ export const site = {
   ]
 } as const;
 
+/** Where search engines should credit a page: the live site during a staging build, otherwise this build's own address. */
+export const canonicalOrigin: string = import.meta.env?.SITE_CANONICAL_ORIGIN || site.url;
+
+// To the only booking page, or to the list of them. See docs/bookings.md.
+const bookingLink: NavLink[] = bookingPages.length ? [{ label: text.links.book, href: bookingPages[0].path }] : [];
+
 /** Public primary navigation, decoupled from the page files so content routes can appear too. */
 export const navLinks: NavLink[] = [
-  { label: "Journal", href: "/blog" },
-  { label: "Docs", href: "/docs" },
-  { label: "About", href: "/about" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Agencies", href: "/agencies" },
-  { label: "Contact", href: "/contact" }
+  { label: text.links.journal, href: "/blog" },
+  { label: text.links.docs, href: "/docs" },
+  { label: text.links.about, href: "/about" },
+  { label: text.links.faq, href: "/faq" },
+  { label: text.links.agencies, href: "/agencies" },
+  { label: text.links.contact, href: "/contact" },
+  ...bookingLink
 ].filter((link) => isSiteLinkEnabled(link.href));
 
 /** Footer nav columns: Shop / Journal / Company / Help. */
 export const footerNav: FooterNavGroup[] = [
   {
-    title: "Shop",
+    title: text.footerGroups.shop,
     links: [
-      { label: "Everything", href: "/shop" },
-      { label: "Apps", href: "/shop/category/apps" },
-      { label: "Packages", href: "/shop/category/packages" },
-      { label: "Modules", href: "/shop/category/modules" },
-      { label: "Themes", href: "/shop/category/themes" },
-      { label: "Integrations", href: "/shop/category/integrations" },
-      { label: "Licences", href: "/shop/category/licenses" },
-      { label: "Services", href: "/shop/category/services" },
-      { label: "Bundles", href: "/shop/category/bundles" }
+      { label: text.links.everything, href: "/shop" },
+      { label: text.links.apps, href: "/shop/category/apps" },
+      { label: text.links.packages, href: "/shop/category/packages" },
+      { label: text.links.modules, href: "/shop/category/modules" },
+      { label: text.links.themes, href: "/shop/category/themes" },
+      { label: text.links.integrations, href: "/shop/category/integrations" },
+      { label: text.links.licenses, href: "/shop/category/licenses" },
+      { label: text.links.services, href: "/shop/category/services" },
+      { label: text.links.bundles, href: "/shop/category/bundles" }
     ]
   },
   {
-    title: "Journal",
+    title: text.footerGroups.journal,
     links: [
-      { label: "All posts", href: "/blog" },
-      { label: "Guides", href: "/blog/category/guides" },
-      { label: "Architecture", href: "/blog/category/architecture" },
-      { label: "Release notes", href: "/blog/category/release-notes" }
+      { label: text.links.allPosts, href: "/blog" },
+      { label: text.links.guides, href: "/blog/category/guides" },
+      { label: text.links.architecture, href: "/blog/category/architecture" },
+      { label: text.links.releaseNotes, href: "/blog/category/release-notes" }
     ]
   },
   {
-    title: "Company",
+    title: text.footerGroups.company,
     links: [
-      { label: "About", href: "/about" },
-      { label: "Docs", href: "/docs" },
-      { label: "Changelog", href: "/changelog" },
-      { label: "Careers", href: "/careers" },
-      { label: "Agencies", href: "/agencies" }
+      { label: text.links.about, href: "/about" },
+      { label: text.links.docs, href: "/docs" },
+      { label: text.links.changelog, href: "/changelog" },
+      { label: text.links.careers, href: "/careers" },
+      { label: text.links.agencies, href: "/agencies" }
     ]
   },
   {
-    title: "Help",
+    title: text.footerGroups.help,
     links: [
-      { label: "FAQ", href: "/faq" },
-      { label: "Licences", href: "/licenses" },
-      { label: "Refunds", href: "/refunds" },
-      { label: "Contact", href: "/contact" },
-      { label: "Terms", href: "/terms" },
-      { label: "Privacy", href: "/privacy" }
+      { label: text.links.faq, href: "/faq" },
+      { label: text.links.licenses, href: "/licenses" },
+      { label: text.links.refunds, href: "/refunds" },
+      { label: text.links.contact, href: "/contact" },
+      ...bookingLink,
+      { label: text.links.terms, href: "/terms" },
+      { label: text.links.privacy, href: "/privacy" }
     ]
   }
 ].map((group) => ({ ...group, links: group.links.filter((link) => isSiteLinkEnabled(link.href)) }))

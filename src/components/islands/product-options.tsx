@@ -8,12 +8,16 @@ import { Grid } from "../layout/grid";
 import { Button } from "../ui/button";
 import { Price } from "../ui/price";
 import { AddToCart } from "./add-to-cart";
+import { pagePath } from "../../content/routable";
+import { localPath } from "../../lib/locale";
+import { fill, rich } from "../../lib/text";
+import text from "../../text/shop.json";
 
 function SellerAction({ title, seller }: { title: string; seller: SellerLink }) {
   return (
     <Button.Link href={seller.href} variant="secondary" icon="arrow"
       className="w-fit max-w-full self-start whitespace-normal wrap-anywhere">
-      Buy {title} on {seller.host}
+      {fill(text.editions.buyFromSeller, { product: title, seller: seller.host })}
     </Button.Link>
   );
 }
@@ -24,7 +28,7 @@ function LocalEdition({ title, offer, seller }: Extract<ProductOption, { kind: "
   if (products && (!live || live.id !== offer.productId || live.sku !== offer.sku ||
     !isSellingPrice(live.price) || !isInventoryCount(live.inventory) || !/^[A-Z]{3}$/.test(live.currency))) {
     return seller ? <SellerAction title={title} seller={seller} />
-      : <p role="status" className="text-body text-ink">This edition is no longer available.</p>;
+      : <p role="status" className="text-body text-ink">{text.editions.unavailable}</p>;
   }
   const current = live ? { ...offer, price: live.price, currency: live.currency } : offer;
   return (
@@ -32,10 +36,12 @@ function LocalEdition({ title, offer, seller }: Extract<ProductOption, { kind: "
       <div className="flex flex-wrap items-baseline gap-x-md gap-y-xs">
         <Price.Root amount={current.price} currency={current.currency} className="text-h3" />
         <a
-          href={`/shop/${current.slug}`}
-          className="focus-ring text-small text-ink underline decoration-hairline underline-offset-sm"
+          href={localPath(pagePath("/shop", current.slug))}
+          className="link-text text-small text-ink"
         >
-          {current.title === title ? <>View details<span className="sr-only"> for {title}</span></> : `View ${current.title}`}
+          {current.title === title
+            ? rich(fill(text.editions.viewDetails, { product: title }), { hidden: (words) => <span className="sr-only">{words}</span> })
+            : fill(text.editions.viewProduct, { product: current.title })}
         </a>
       </div>
       <AddToCart product={current} showSaveNotice={false} />
@@ -54,7 +60,7 @@ export function ProductOptions({ options }: { options: ProductOption[] }) {
             aria-labelledby={`edition-${index}`}
             className="flex min-w-0 flex-col gap-md border-t border-line-strong pt-xl min-landscape:row-span-3 min-landscape:grid min-landscape:grid-rows-subgrid"
           >
-            <h3 id={`edition-${index}`} className="text-h3 font-medium text-ink">{option.title}</h3>
+            <h2 id={`edition-${index}`} className="text-h3 font-medium text-ink">{option.title}</h2>
             <p className="max-w-measure text-body text-ink">{option.summary}</p>
             {option.kind === "local" ? <LocalEdition {...option} /> : <SellerAction {...option} />}
           </section>

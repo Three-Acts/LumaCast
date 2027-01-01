@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "title": "The client website template that ships production-ready"
+  },
+  "hero": {
+    "title": "The client website template that ships production-ready.",
+    "shopLede": "A static Astro site with a storefront, journal, forms and accounts. Connect it to your workspace in the shared CMS when you’re ready to publish.",
+    "contentLede": "Build and publish a static Astro site with a journal and contact forms. Manage published content in Three Acts Source.",
+    "shopLink": "Shop the template",
+    "docsLink": "Read the docs"
+  },
+  "stats": {
+    "repo": {
+      "value": "1",
+      "label": "Repo to fork",
+      "description": "The Astro template connects to the shared platform through the SDK."
+    },
+    "deploy": {
+      "value": "<1 day",
+      "label": "Time to first deploy",
+      "description": "Register your site, select capabilities and publish."
+    },
+    "static": {
+      "value": "100%",
+      "label": "Static by default",
+      "description": "Every route pre-rendered; islands hydrate only what's interactive."
+    },
+    "lockIn": {
+      "value": "0",
+      "label": "Vendor lock-in",
+      "description": "Swap the backend, keep the site."
+    }
+  },
+  "categories": {
+    "eyebrow": "Shop",
+    "title": "What's in the box"
+  },
+  "featured": {
+    "eyebrow": "Featured",
+    "title": "Featured pieces",
+    "lede": "A rotating edit of what's live in the shop right now.",
+    "shopLink": "Shop all",
+    "preorder": "Pre-order"
+  },
+  "introTitle": "Why Three Acts",
+  "intro": "We built Three Acts after forking the same starter for the fifth client in a row. Every project needed the same shape — a fast public site, a place for a non-technical editor to make changes, and a way to sell a handful of products — rebuilt from scratch each time. Three Acts is that shape, done once, done properly, and left open for you to configure rather than rebuild.",
+  "values": {
+    "static": {
+      "title": "Static-first",
+      "description": "Every route pre-rendered; islands hydrate only what's interactive."
+    },
+    "registry": {
+      "title": "One registry",
+      "description": "Products, articles, pages and settings all typed against one schema."
+    },
+    "backend": {
+      "title": "Swap the backend",
+      "description": "Postgres today, anything tomorrow — the API bridge doesn't care."
+    },
+    "typed": {
+      "title": "Typed end-to-end",
+      "description": "The SDK connects website code to typed API contracts."
+    },
+    "workspaces": {
+      "title": "Client workspaces",
+      "description": "Manage each client’s content in Three Acts Source."
+    },
+    "fork": {
+      "title": "Fork and go",
+      "description": "Clone the template, choose the site capabilities and add your brand."
+    }
+  },
+  "journal": {
+    "title": "From the journal",
+    "latest": "Latest",
+    "callTitle": "Guides, architecture and release notes",
+    "link": "Read the journal"
+  },
+  "testimonials": {
+    "eyebrow": "Agencies",
+    "title": "What agencies are saying"
+  },
+  "faq": {
+    "eyebrow": "Good to know",
+    "title": "Common questions",
+    "link": "See all FAQs"
+  },
+  "closing": {
+    "title": "Build your next client site on Three Acts.",
+    "shopLink": "Shop the template",
+    "contactLink": "Get in touch"
+  }
+}

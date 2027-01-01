@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "Agencies",
+    "description": "Agency licensing, white-label options and partner support for {siteName}."
+  },
+  "eyebrow": "Agencies",
+  "title": "Build client sites on Three Acts",
+  "lede": "An agency licence covers unlimited client sites under your own brand, with a direct line to the people who build the template.",
+  "whiteLabel": {
+    "title": "White-label",
+    "body": "Ship it under your own brand — every client-facing page, email and CMS login carries your name, not ours.",
+    "bullets": {
+      "branding": "No Three Acts branding on any client-facing page",
+      "login": "Your logo and domain on the CMS login",
+      "docs": "Client-ready docs you can reskin"
+    }
+  },
+  "licence": {
+    "title": "Agency licence",
+    "body": "One licence covers unlimited client sites and includes updates for 12 months from purchase. Keep using your sites afterwards.",
+    "bullets": {
+      "sites": "Unlimited client sites under one licence",
+      "cost": "No recurring per-project cost",
+      "upgrade": "Upgrade to Unlimited any time for the price difference"
+    }
+  },
+  "support": {
+    "title": "Partner support",
+    "body": "A direct line to the people who build the template, for the questions a support ticket can't answer.",
+    "bullets": {
+      "email": "Priority email support",
+      "architecture": "Architecture guidance for non-standard requirements",
+      "releases": "Early access to new releases"
+    }
+  },
+  "stepsTitle": "How it works",
+  "steps": {
+    "apply": {
+      "title": "Apply for an agency licence",
+      "formDescription": "Use the form below to tell us about your studio and the client work you do.",
+      "emailDescription": "Email us about your studio and the client work you do."
+    },
+    "access": {
+      "title": "Get repo access",
+      "description": "We add you to the private GitHub repo under the agency licence — clone it for every client project from there."
+    },
+    "fork": {
+      "title": "Fork per client",
+      "description": "Rename the brand, configure the registry, and ship — the same steps as the docs, once per client site."
+    },
+    "support": {
+      "title": "Lean on partner support",
+      "description": "Email us when something’s non-standard for a client build."
+    }
+  },
+  "inquiryTitle": "Tell us about the project"
+}

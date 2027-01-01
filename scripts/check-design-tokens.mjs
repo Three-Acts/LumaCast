@@ -13,7 +13,9 @@ import ts from "typescript";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2).map((f) => path.relative(root, path.resolve(f)));
 const files = (args.length ? args : execFileSync("git", ["ls-files", "src"], { cwd: root, encoding: "utf8" }).split("\n"))
-  .filter((f) => /\.(tsx|ts|astro|css)$/.test(f) && !f.endsWith(".d.ts") && !["src/theme.css", "src/luma/theme.css"].includes(f));
+  .filter((f) => /\.(tsx|ts|astro|css)$/.test(f) && !f.endsWith(".d.ts") && !["src/theme.css", "src/luma/theme.css"].includes(f) &&
+    // Server code. A provider's field names can look like classes.
+    !f.startsWith("src/payments/"));
 
 // ---------------------------------------------------------------------------
 // Rules for a single utility (variants already stripped).

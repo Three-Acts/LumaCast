@@ -4,6 +4,10 @@ export type SeoMetadata = {
   title: string;
   description: string;
   canonicalPath: string;
+  /** The other languages this page can be read in. Search engines are only sent to these. */
+  languages?: readonly string[];
+  /** The other languages its words are written in, when that differs: a page can be translated and still name another address as the one to index. */
+  translated?: readonly string[];
   /** Cloudflare OG/Twitter image URL. Falls back to the site settings image. */
   image?: string;
   /** Original mapped image for verifying a project journal's cover or portrait. */

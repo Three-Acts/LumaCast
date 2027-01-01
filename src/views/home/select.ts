@@ -1,5 +1,6 @@
 import type { Article, Faq, Testimonial } from "@three-acts/sdk/content";
 import type { Product } from "@three-acts/sdk/commerce";
+import { pagePath } from "../../content/routable.ts";
 
 /** Featured items first (source order preserved within each group), then the rest, capped at `count`. */
 function featuredFirst<T extends { featured: boolean }>(items: readonly T[], count: number): T[] {
@@ -31,6 +32,16 @@ export function pickFeaturedTestimonials(testimonials: readonly Testimonial[], m
   }
   const rest = bySortOrder.filter((testimonial) => !testimonial.featured);
   return [...featured, ...rest].slice(0, max);
+}
+
+export type TestimonialWithProduct = Testimonial & { product?: { title: string; href: string } };
+
+/** Link each quote to its product. Without a shop, or once the product is gone, the quote stands alone. */
+export function withTestimonialProducts(testimonials: readonly Testimonial[], products: readonly Product[]): TestimonialWithProduct[] {
+  return testimonials.map((testimonial) => {
+    const product = testimonial.productSlug && products.find(({ slug }) => slug === testimonial.productSlug);
+    return product ? { ...testimonial, product: { title: product.title, href: pagePath("/shop", product.slug) } } : testimonial;
+  });
 }
 
 /** The FAQ teaser: `general`/`shipping` questions, ordered by `sortOrder`, capped at `count`. */

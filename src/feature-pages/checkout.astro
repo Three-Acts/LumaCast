@@ -1,18 +1,26 @@
 ---
+import CartBeforePaint from "../components/checkout/cart-before-paint.astro";
 import ShoppingPreview from "../components/checkout/shopping-preview.astro";
 import CheckoutForm from "../components/islands/checkout-form";
 import { Section } from "../components/layout/section";
 import { Typography } from "../components/ui/typography";
 import BaseLayout from "../layouts/base-layout.astro";
 import { checkoutMeta } from "../page-meta";
+import text from "../text/checkout.json";
 ---
 
 <BaseLayout seo={checkoutMeta.seo}>
   <Section.Root>
     <Section.Container>
-      <Typography.Title as="h1">Checkout</Typography.Title>
+      <Typography.Title as="h1">{text.title}</Typography.Title>
       <div class="mt-3xl">
-        {import.meta.env.SITE_READ_ONLY ? <ShoppingPreview /> : <CheckoutForm client:load />}
+        {import.meta.env.SITE_READ_ONLY ? <ShoppingPreview /> : (
+          <Fragment>
+            <CartBeforePaint />
+            <CheckoutForm client:load />
+            <noscript><p class="text-body text-ink">{text.scriptNeeded}</p></noscript>
+          </Fragment>
+        )}
       </div>
     </Section.Container>
   </Section.Root>

@@ -5,6 +5,12 @@ import { cartReview } from "../../lib/cart-review";
 import { authClient } from "../../lib/session";
 import { Button } from "../ui/button";
 import { Notice } from "../ui/notice";
+import { formatCount } from "../../lib/format";
+import { localPath, pagePathname } from "../../lib/locale";
+import { platformMessage } from "../../lib/platform-message";
+import { fill } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/saved-cart.json";
 
 type Review = Extract<SavedCartStatus, { preview: unknown }>;
 type Conflict = Extract<SavedCartStatus, { latest: unknown }>;
@@ -15,16 +21,16 @@ function OversizedCart({ count }: { count: number }) {
     if (savedCart?.getStatus().state !== "guest-limit") return;
     setLeaving(true);
     await authClient.signOut();
-    if (!authClient.getSession()) window.location.assign("/cart");
+    if (!authClient.getSession()) window.location.assign(localPath("/cart"));
     else setLeaving(false);
   }
   return (
     <>
-      <p>This device’s cart has {count} different items. A cart can hold up to {MAX_CART_LINES}. All {count} items are still on this device.</p>
-      <p>Keep the carts separate to use your saved cart now. To combine them later, sign out, remove items from this device’s cart and sign back in.</p>
+      <p>{formatCount(text.oversized.items, count, { limit: MAX_CART_LINES })}</p>
+      <p>{text.oversized.separate}</p>
       <div className="flex flex-col gap-sm min-landscape:flex-row">
-        <Button.Root type="button" disabled={leaving} onClick={() => savedCart?.keepSeparate()}>Keep carts separate</Button.Root>
-        <Button.Root type="button" variant="secondary" loading={leaving} onClick={editDeviceCart}>Sign out to edit device cart</Button.Root>
+        <Button.Root type="button" disabled={leaving} onClick={() => savedCart?.keepSeparate()}>{common.cart.keepSeparate}</Button.Root>
+        <Button.Root type="button" variant="secondary" loading={leaving} onClick={editDeviceCart}>{text.oversized.signOut}</Button.Root>
       </div>
     </>
   );
@@ -35,25 +41,25 @@ function Preview({ status, copy }: { status: Review; copy: NonNullable<ReturnTyp
   return (
     <>
       <p>{copy.introduction}</p>
-      {changed && <Notice.Root>The items or available quantities changed. Check the new quantities before continuing.</Notice.Root>}
+      {changed && <Notice.Root>{text.items.changed}</Notice.Root>}
       <ul className="divide-y divide-line border-y border-line-strong">
         {preview.items.map(({ slug, title, saved, guest, combined, alreadyAdded }) => (
           <li key={slug} className="py-sm">
             <div className="flex items-baseline justify-between gap-sm">
               <span className="min-w-0 wrap-anywhere font-medium">{title}</span>
-              <span className="shrink-0 tabular-nums">{copy.deviceOnly ? `Qty ${combined}` : `${combined} combined`}</span>
+              <span className="shrink-0 tabular-nums">{fill(copy.deviceOnly ? text.items.quantity : text.items.combined, { quantity: combined })}</span>
             </div>
-            {!copy.deviceOnly && <p className="text-small">{saved} saved + {guest} on this device</p>}
-            {alreadyAdded && <p className="text-small">Already combined. We won’t add these again.</p>}
+            {!copy.deviceOnly && <p className="text-small">{fill(text.items.sources, { saved, device: guest })}</p>}
+            {alreadyAdded && <p className="text-small">{text.items.alreadyCombined}</p>}
             {!alreadyAdded && combined < saved + guest && <p className="text-small font-medium">
-              {combined ? `Reduced from ${saved + guest} to ${combined}, the most you can order.` : "Unavailable. This item won’t be included."}
+              {combined ? fill(text.items.reduced, { wanted: saved + guest, quantity: combined }) : text.items.unavailable}
             </p>}
           </li>
         ))}
       </ul>
-      {preview.discountCode && <p className="wrap-anywhere text-small">We’ll check {preview.discountCode} again at checkout.</p>}
-      {!!preview.omittedCodes.length && <p className="wrap-anywhere text-small">Codes left out of the combined cart — {preview.omittedCodes.join(", ")}.</p>}
-      {preview.blocked && <Notice.Root>{preview.blocked}</Notice.Root>}
+      {preview.discountCode && <p className="wrap-anywhere text-small">{fill(text.items.code, { code: preview.discountCode })}</p>}
+      {!!preview.omittedCodes.length && <p className="wrap-anywhere text-small">{fill(text.items.omittedCodes, { codes: preview.omittedCodes.join(", ") })}</p>}
+      {preview.blocked && <Notice.Root>{platformMessage(preview.blocked)}</Notice.Root>}
       <p className="text-small">{copy.alternative}</p>
       <div className="flex flex-col gap-sm min-landscape:flex-row">
         {!preview.blocked && <Button.Root type="button" loading={state === "combining"} onClick={() => void savedCart?.combine()}>
@@ -71,11 +77,11 @@ function Contents({ cart, title }: { cart: Cart; title: string }) {
   return (
     <section className="min-w-0 flex-1">
       <h3 className="mb-xs font-medium">{title}</h3>
-      {!cart.lines.length && <p className="text-small">Empty cart</p>}
+      {!cart.lines.length && <p className="text-small">{text.compare.empty}</p>}
       {cart.lines.map(({ slug, quantity }) =>
         <p key={slug} className="wrap-anywhere text-small">{quantity} × {slug.replaceAll("-", " ")}</p>
       )}
-      {cart.discountCode && <p className="mt-xs wrap-anywhere text-small">Code {cart.discountCode}</p>}
+      {cart.discountCode && <p className="mt-xs wrap-anywhere text-small">{fill(text.compare.code, { code: cart.discountCode })}</p>}
     </section>
   );
 }
@@ -84,15 +90,15 @@ function Compare({ status }: { status: Conflict }) {
   const tooMany = status.proposed.cart.lines.length > MAX_CART_LINES;
   return (
     <>
-      <p>This cart changed on another device. Choose which version to save.</p>
+      <p>{text.compare.introduction}</p>
       <div className="flex flex-col gap-lg border-y border-line py-md min-portrait:flex-row">
-        <Contents title="With my changes" cart={status.proposed.cart} />
-        <Contents title="Saved cart" cart={status.latest.cart} />
+        <Contents title={text.compare.mine} cart={status.proposed.cart} />
+        <Contents title={text.compare.saved} cart={status.latest.cart} />
       </div>
-      {tooMany && <Notice.Root>These changes exceed the limit of {MAX_CART_LINES} different items.</Notice.Root>}
+      {tooMany && <Notice.Root>{formatCount(text.compare.tooManyItems, MAX_CART_LINES)}</Notice.Root>}
       <div className="flex flex-col gap-sm min-landscape:flex-row">
-        {!tooMany && <Button.Root type="button" onClick={() => savedCart?.resolve(true)}>Keep my changes</Button.Root>}
-        <Button.Root type="button" variant="secondary" onClick={() => savedCart?.resolve(false)}>Use saved cart</Button.Root>
+        {!tooMany && <Button.Root type="button" onClick={() => savedCart?.resolve(true)}>{text.compare.keepMine}</Button.Root>}
+        <Button.Root type="button" variant="secondary" onClick={() => savedCart?.resolve(false)}>{common.cart.useSaved}</Button.Root>
       </div>
     </>
   );
@@ -126,8 +132,8 @@ export function SavedCartNotice() {
       deferred.current = false;
       return modal.close();
     }
-    const decisionPage = /^\/account\/?$/.test(location.pathname) ||
-      (state !== "guest-limit" && /^\/(?:cart|checkout)\/?$/.test(location.pathname));
+    const page = pagePathname(location.pathname);
+    const decisionPage = /^\/account\/?$/.test(page) || (state !== "guest-limit" && /^\/(?:cart|checkout)\/?$/.test(page));
     if (prompt && !modal.open && !deferred.current && (decisionPage || state === "conflict")) modal.showModal();
     // The submit button can disappear after a new preview or a transport error.
     // Put the new heading and notice back in view, including after a long review.
@@ -147,11 +153,11 @@ export function SavedCartNotice() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  const message = state === "save-error" ? "Your changes haven’t been saved to your account. Try again before leaving."
-    : state === "cleanup-error" ? "The cart on this device changed or couldn’t be cleared. Check it before continuing."
-    : state === "load-error" ? "We couldn’t check your saved cart. Your items are still safe."
-    : state === "conflict" ? "Your cart changed on another device."
-    : state === "guest-limit" ? `Your ${status.count} device items are separate. You’re using your saved cart.`
+  const message = state === "save-error" ? text.notice.notSaved
+    : state === "cleanup-error" ? text.notice.notCleared
+    : state === "load-error" ? text.notice.notChecked
+    : state === "conflict" ? text.notice.conflict
+    : state === "guest-limit" ? formatCount(text.notice.separate, status.count)
     : copy?.message;
   return (
     <>
@@ -159,8 +165,8 @@ export function SavedCartNotice() {
         <div className="border-b border-line">
           <div className="mx-auto flex max-w-content flex-wrap items-center gap-x-lg gap-y-xs px-gutter py-sm text-small">
             <p role="status">{message}</p>
-            <button ref={trigger} type="button" className="focus-ring font-medium underline underline-offset-sm" onClick={reviewCart}>
-              {copy?.action ?? (prompt ? "Review carts" : "Check saved cart")}
+            <button ref={trigger} type="button" className="link-text font-medium" onClick={reviewCart}>
+              {copy?.action ?? (prompt ? common.actions.reviewCarts : text.open)}
             </button>
           </div>
         </div>
@@ -173,17 +179,17 @@ export function SavedCartNotice() {
         <div className="flex flex-col gap-lg p-lg min-landscape:p-2xl">
           <div className="flex items-baseline justify-between gap-md">
             <h2 ref={heading} tabIndex={-1} id="cart-choice-heading" className="text-h3 font-medium tracking-ui outline-none">
-              {copy?.title ?? (state === "conflict" ? "Compare carts" : "Your saved cart")}
+              {copy?.title ?? (state === "conflict" ? text.compare.title : text.title)}
             </h2>
-            <button type="button" className="focus-ring min-h-control min-w-control text-small underline" onClick={() => dialog.current?.close()}>Close</button>
+            <button type="button" className="link-text link-action min-h-control min-w-control text-small" onClick={() => dialog.current?.close()}>{text.close}</button>
           </div>
           {copy && "preview" in status ? <Preview status={status} copy={copy} /> : state === "conflict" ? <Compare status={status} />
             : state === "guest-limit" ? <OversizedCart count={status.count} />
-            : state === "loading" || state === "saving" ? <p role="status">Checking your cart…</p>
+            : state === "loading" || state === "saving" ? <p role="status">{text.checkingCart}</p>
             : state !== "ready" && (
               <>
                 <Notice.Root tone="error">{message}</Notice.Root>
-                <Button.Root type="button" onClick={() => void savedCart?.retry()}>Try again</Button.Root>
+                <Button.Root type="button" onClick={() => void savedCart?.retry()}>{common.actions.tryAgain}</Button.Root>
               </>
             )}
         </div>

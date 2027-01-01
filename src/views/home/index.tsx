@@ -11,7 +11,7 @@ import { JournalSection } from "../../components/home/journal-section";
 import { ShopByCategorySection } from "../../components/home/shop-by-category-section";
 import { StatSection } from "../../components/home/stat-section";
 import { TestimonialsSection } from "../../components/home/testimonials-section";
-import { pickFaqTeaser, pickFeaturedArticles, pickFeaturedProducts, pickFeaturedTestimonials } from "./select";
+import { pickFaqTeaser, pickFeaturedArticles, pickFeaturedProducts, pickFeaturedTestimonials, withTestimonialProducts } from "./select";
 
 type HomePageProps = {
   products: Product[];
@@ -32,7 +32,7 @@ type HomePageProps = {
 export function HomePage({ products, categories, articles, testimonials, faqs }: HomePageProps) {
   const featuredProducts = pickFeaturedProducts(products, 6);
   const featuredArticles = pickFeaturedArticles(articles, 3);
-  const featuredTestimonials = pickFeaturedTestimonials(testimonials, 3, 4);
+  const featuredTestimonials = withTestimonialProducts(pickFeaturedTestimonials(testimonials, 3, 4), products);
   const faqTeaser = pickFaqTeaser(faqs, 4);
   const heroImage = featuredProducts.find((product) => mediaUrl(product.images[0]?.src))?.images[0];
   const rowImages = featuredProducts.flatMap((product) => product.images.slice(0, 1));

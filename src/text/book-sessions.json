@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "title": "Join a session",
+    "description": "See the next sessions at {siteName} and book a slot."
+  },
+  "eyebrow": "Sessions",
+  "title": "Join a session",
+  "lede": "Pick one of the next sessions. We show what is left in each."
+}

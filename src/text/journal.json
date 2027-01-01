@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Journal",
+    "description": "Guides, architecture notes, design-system posts and release notes from the {siteName} team.",
+    "projectDescription": "Read the latest articles from our team."
+  },
+  "categoryMetaTitle": "{category} · Journal",
+  "categoryDescription": "Articles about {category} from the {siteName} journal.",
+  "authorDescription": "{author}, {role} at {siteName}.",
+  "writer": "writer",
+  "breadcrumb": "Journal",
+  "eyebrow": "Journal",
+  "title": "Notes from the team",
+  "lede": "Guides, architecture notes, design-system posts and release notes from the people building Three Acts.",
+  "categoryNavigation": "Journal categories",
+  "allCategories": "All",
+  "readingTime": {
+    "one": "{count} min read",
+    "other": "{count} min read"
+  },
+  "emptyTitle": "No articles yet",
+  "emptyDescription": "Check back soon — new articles are on the way.",
+  "emptyCategoryTitle": "No {category} articles yet",
+  "journalLink": "Browse the journal",
+  "article": {
+    "writtenBy": "Written by",
+    "productsTitle": "Pieces mentioned",
+    "relatedEyebrow": "Keep reading",
+    "relatedTitle": "More from the journal"
+  },
+  "author": {
+    "website": "Website",
+    "articlesTitle": "Articles by {author}",
+    "emptyDescription": "{author} hasn't published anything on the journal yet."
+  }
+}

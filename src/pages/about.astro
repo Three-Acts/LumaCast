@@ -1,14 +1,19 @@
 ---
-import { loadAuthors, loadTestimonials } from "../content/loaders";
+import { loadAuthors, loadProducts, loadTestimonials } from "../content/loaders";
 import BaseLayout from "../layouts/base-layout.astro";
 import { aboutMeta } from "../page-meta";
 import { AboutPage } from "../views/about";
-import { pickFeaturedTestimonials } from "../views/home/select";
+import { siteCapabilities } from "../site-capabilities";
+import { pickFeaturedTestimonials, withTestimonialProducts } from "../views/home/select";
 
-const [authors, testimonials] = await Promise.all([loadAuthors(), loadTestimonials()]);
+const [authors, testimonials, products] = await Promise.all([
+  loadAuthors(),
+  loadTestimonials(),
+  siteCapabilities.commerce ? loadProducts() : []
+]);
 const meta = await aboutMeta();
 ---
 
 <BaseLayout seo={meta.seo}>
-  <AboutPage authors={authors} testimonials={pickFeaturedTestimonials(testimonials, 3, 4)} />
+  <AboutPage authors={authors} testimonials={withTestimonialProducts(pickFeaturedTestimonials(testimonials, 3, 4), products)} />
 </BaseLayout>

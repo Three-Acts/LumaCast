@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import text from "../text/luma.json";
 import type { Guide } from "./model";
 
 type Result = Pick<Guide, "title" | "section" | "slug"> & { text: string };
@@ -61,7 +62,7 @@ export default function Search() {
   }, [selected, query]);
   return (
     <dialog
-      aria-label="Search documentation"
+      aria-label={text.search.title}
       ref={dialog}
       onClick={(e) => {
         if (e.target === dialog.current) dialog.current?.close();
@@ -71,8 +72,8 @@ export default function Search() {
         <div>
           <input
             type="search"
-            aria-label="Search docs"
-            placeholder="Search docs"
+            aria-label={text.search.field}
+            placeholder={text.search.field}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -92,16 +93,16 @@ export default function Search() {
               }
             }}
           />
-          <button onClick={() => dialog.current?.close()}>Close</button>
+          <button onClick={() => dialog.current?.close()}>{text.search.close}</button>
         </div>
         <p role="status">
           {error
-            ? "Couldn’t load search. Reopen to retry or browse All topics."
+            ? text.search.failed
             : !guides.length
-              ? "Loading guides…"
+              ? text.search.loading
               : matches.length
-                ? matches.length + (matches.length === 1 ? " guide" : " guides")
-                : "No matches. Try a shorter phrase."}
+                ? (matches.length === 1 ? text.search.one : text.search.other).replace("{count}", String(matches.length))
+                : text.search.none}
         </p>
         <div ref={results} className="results">
           {matches.map((g, i) => {

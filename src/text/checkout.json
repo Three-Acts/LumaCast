@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Checkout",
+    "description": "Complete your order."
+  },
+  "title": "Checkout",
+  "scriptNeeded": "Checkout needs JavaScript. Turn it on, then reload this page.",
+  "loading": "Loading checkout…",
+  "loadFailedTitle": "We couldn’t load checkout",
+  "openingPaymentTitle": "Opening payment",
+  "openingPaymentLink": "Check payment status",
+  "empty": {
+    "description": "Add something to your cart before checking out.",
+    "link": "Go to the shop"
+  },
+  "deliveryChange": {
+    "title": "Delivery settings changed",
+    "nowNeeded": "This order now requires delivery. We kept your billing address. <link>Enter the recipient’s details</link> before you continue.",
+    "notNeeded": "This order no longer requires delivery. <link>Review your billing address</link> before you continue."
+  },
+  "fieldsToFix": {
+    "one": "{count} field needs attention",
+    "other": "{count} fields need attention"
+  },
+  "failedTitle": "Couldn’t place your order",
+  "contact": {
+    "title": "Contact",
+    "emailLocked": "Locked to your account’s email.",
+    "phoneHint": "Optional — for order updates."
+  },
+  "fulfilment": {
+    "title": "Delivery or collection",
+    "delivery": "Delivery",
+    "deliveryNote": "We send it to your address. The total includes any fee.",
+    "collectionNote": "Free. We’ll tell you where and when to collect."
+  },
+  "address": {
+    "deliveryNote": "Delivery charges depend on the recipient’s country.",
+    "chooseCountry": "Choose country",
+    "useForBilling": "Use delivery address for billing"
+  },
+  "fields": {
+    "deliveryCity": "Delivery city",
+    "deliveryPostalCode": "Delivery postal code",
+    "billingCity": "Billing city",
+    "billingPostalCode": "Billing postal code",
+    "paymentMethod": "Payment method"
+  },
+  "missing": {
+    "fullName": "Enter your full name.",
+    "email": "Enter your email address.",
+    "validEmail": "Enter a valid email address.",
+    "recipientName": "Enter the recipient’s name.",
+    "billingName": "Enter a billing name.",
+    "address": "Enter a street address.",
+    "city": "Enter a city.",
+    "postalCode": "Enter a postal code.",
+    "country": "Choose a country."
+  },
+  "rejected": {
+    "fullName": "Check your full name.",
+    "email": "Check your email.",
+    "recipientName": "Check your recipient name.",
+    "deliveryAddress": "Check your delivery address.",
+    "deliveryCity": "Check your delivery city.",
+    "deliveryPostalCode": "Check your delivery postal code.",
+    "deliveryCountry": "Check your delivery country.",
+    "address": "Check your address.",
+    "city": "Check your city.",
+    "postalCode": "Check your postal code.",
+    "country": "Check your country.",
+    "billingName": "Check your billing name.",
+    "billingAddress": "Check your billing address.",
+    "billingCity": "Check your billing city.",
+    "billingPostalCode": "Check your billing postal code.",
+    "billingCountry": "Check your billing country.",
+    "paymentMethod": "Check your payment method."
+  },
+  "paymentMethods": {
+    "card": "Card",
+    "eft": "EFT",
+    "giftCard": "Gift card",
+    "hostedNote": "Complete payment on the secure payment page.",
+    "demoNote": "Simulated payment for this demo."
+  },
+  "extras": {
+    "title": "Additional details",
+    "emailPreferenceHint": "Your email preference is saved when we accept checkout, even if payment fails.",
+    "notes": "Order notes",
+    "notesHint": "Optional — anything else we should know."
+  },
+  "keepDetails": {
+    "label": "Keep my details for a retry in this tab",
+    "hint": "Save my name, email and billing address for 15 minutes. I can choose to reuse them if payment fails.",
+    "deliveryNote": "Delivery details aren’t saved. I’ll enter them again on retry.",
+    "sameAddressNote": "Delivery details aren’t saved separately. I’ll enter them again on retry."
+  },
+  "savedDetails": {
+    "title": "Try again with your saved details",
+    "note": "Reuse your name, email and billing address.",
+    "deliveryNote": "Enter the delivery details again to confirm the recipient.",
+    "reuse": "Reuse my details for this retry",
+    "discard": "Discard saved details",
+    "restored": "Name, email and billing address restored.",
+    "expiredTitle": "Saved details expired",
+    "expiredNote": "For your privacy, details are kept for only 15 minutes. Please enter them again.",
+    "enter": "Enter details"
+  },
+  "total": {
+    "savedCode": "Code {code} is saved for another destination.",
+    "unsavedCartTitle": "Your cart has unsaved changes",
+    "unsavedCartLink": "Review your cart before checkout",
+    "chooseCountry": "<link>Choose a country</link> to see your total.",
+    "calculating": "Calculating your order total…",
+    "failedTitle": "Couldn't calculate your order total"
+  },
+  "submit": {
+    "confirmUpdated": "Confirm updated order",
+    "toPayment": "Continue to payment",
+    "placeOrder": "Place order"
+  },
+  "errors": {
+    "unknown": "Something went wrong placing your order. Try again.",
+    "paymentOptionsChanged": "Payment options changed. Reload checkout and try again."
+  }
+}

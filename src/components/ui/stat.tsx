@@ -10,13 +10,13 @@ type RootProps = HTMLAttributes<HTMLDivElement> & {
   description?: ReactNode;
 };
 
-/** A single labelled number in a 1px black border on white — trust metrics, order totals, review counts. `dt`/`dd` pair; wrap a group of them in a `<dl>`. */
+/** A single labelled number in a 1px black border on white — trust metrics, order totals, review counts. Wrap a group of them in a `<dl>`: the label is the term, though the number shows above it. */
 function Root({ className, label, value, description, ...props }: RootProps) {
   return (
     <div className={cn("flex flex-col gap-xs rounded-card border border-line-strong bg-surface p-xl", className)} {...props}>
-      <dt className="text-h2 font-normal text-ink">{value}</dt>
-      <dd className="text-body text-ink">{label}</dd>
-      {description && <p className="text-small text-ink">{description}</p>}
+      <dt className="text-body text-ink">{label}</dt>
+      <dd className="order-first wrap-normal text-h2 font-normal text-ink">{value}</dd>
+      {description && <dd className="text-small text-ink">{description}</dd>}
     </div>
   );
 }

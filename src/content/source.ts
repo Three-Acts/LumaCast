@@ -1,6 +1,7 @@
 import { ApiRequestError } from "@three-acts/sdk";
 import { createContentClient, createPublishedContent } from "@three-acts/sdk/content";
 import { withProjectJournal } from "./journal";
+import { patientFetch } from "./patient-fetch";
 
 export type ContentEnvironment = {
   CONTENT_SOURCE?: string;
@@ -8,6 +9,8 @@ export type ContentEnvironment = {
   API_ORIGIN?: string;
   PUBLIC_WORKSPACE?: string;
   PUBLIC_SITE?: string;
+  /** The language this build renders. The website's default one when empty. */
+  SITE_LANGUAGE?: string;
   /** Selected by the platform's website profile. */
   JOURNAL_SOURCE_SITE?: string;
 };
@@ -26,6 +29,7 @@ async function optionalSection<T>(request: Promise<T>, empty: T): Promise<T> {
 /** The redirect loader and every page use the same website identity and API origin. */
 export function createSiteContent(env: ContentEnvironment) {
   const mode = env.CONTENT_SOURCE || "mock";
+  const language = env.SITE_LANGUAGE || undefined;
   if (mode === "staging") {
     const snapshot = import("virtual:three-acts-staging").then(({ default: current }) => {
       if (!current) throw new Error("No staging snapshot loaded for this build.");
@@ -33,6 +37,7 @@ export function createSiteContent(env: ContentEnvironment) {
     });
     return createContentClient({
       origin: "https://staging.invalid",
+      language,
       async fetch(url) {
         const { redirects, collections } = await snapshot;
         const { pathname, searchParams } = new URL(url);
@@ -53,11 +58,12 @@ export function createSiteContent(env: ContentEnvironment) {
     }
     const transport = Promise.all([import("node:fs/promises"), import("./draft")])
       .then(async ([fs, { draftTransport }]) => draftTransport(JSON.parse(await fs.readFile(".draft-content.json", "utf8"))));
-    return createContentClient({ origin: "http://draft.local", fetch: async (url) => (await transport)(url) });
+    return createContentClient({ origin: "http://draft.local", language, fetch: async (url) => (await transport)(url) });
   }
   if (mode === "mock") {
     return createContentClient({
       origin: "http://seed.local",
+      language,
       fetch: async (url) => (await import("./demo/preview")).fetchDemoContent(url)
     });
   }
@@ -70,7 +76,7 @@ export function createSiteContent(env: ContentEnvironment) {
   const workspace = env.PUBLIC_WORKSPACE?.trim();
   if (!workspace) throw new Error("Set PUBLIC_WORKSPACE to the client workspace key.");
 
-  const published = createPublishedContent({ origin, workspace, site: env.PUBLIC_SITE?.trim() || undefined });
+  const published = createPublishedContent({ origin, language, workspace, site: env.PUBLIC_SITE?.trim() || undefined, fetch: patientFetch() });
   const client: typeof published = {
     ...published,
     listArticles: () => optionalSection(published.listArticles(), []),
@@ -78,9 +84,7 @@ export function createSiteContent(env: ContentEnvironment) {
     listAuthors: () => optionalSection(published.listAuthors(), []),
     listArticleCategories: () => optionalSection(published.listArticleCategories(), []),
     listTestimonials: () => optionalSection(published.listTestimonials(), []),
-    listFaqs: () => optionalSection(published.listFaqs(), []),
-    // The FAQ language loader needs the original records.
-    listRecords: (id) => id === "faqs" ? optionalSection(published.listRecords(id), []) : published.listRecords(id)
+    listFaqs: () => optionalSection(published.listFaqs(), [])
   };
   return env.JOURNAL_SOURCE_SITE ? withProjectJournal(client, env.JOURNAL_SOURCE_SITE) : client;
 }

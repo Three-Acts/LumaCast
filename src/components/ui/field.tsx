@@ -2,6 +2,8 @@
 import { createContext, forwardRef, useContext, useId } from "react";
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "../../lib/class-names";
+import { platformMessage } from "../../lib/platform-message";
+import common from "../../text/common.json";
 
 type FieldContextValue = {
   id: string;
@@ -12,7 +14,7 @@ type FieldContextValue = {
 const FieldContext = createContext<FieldContextValue | null>(null);
 
 const CONTROL_BASE =
-  "focus-ring block min-h-control w-full rounded-control border border-line-strong bg-surface px-sm text-body text-ink transition-colors aria-invalid:border-thick disabled:cursor-not-allowed disabled:opacity-disabled";
+  "focus-ring block min-h-control w-full rounded-control border border-line-strong bg-surface px-sm text-body text-ink transition-colors aria-invalid:frame disabled:cursor-not-allowed disabled:opacity-disabled";
 
 /** Reads the enclosing Field.Root's id/aria wiring; every Field.* control uses this so it "just works" nested in Root without repeating props. */
 function useFieldContext() {
@@ -52,7 +54,7 @@ function Root({ id: idProp, label, error, announceError = true, hint, required, 
         <label htmlFor={id} className="text-body font-medium text-ink">
           {label}
           {required && (
-            <span aria-hidden="true" className="ml-3xs">
+            <span aria-hidden="true" className="ms-3xs">
               *
             </span>
           )}
@@ -65,7 +67,7 @@ function Root({ id: idProp, label, error, announceError = true, hint, required, 
         )}
         {error && (
           <p id={errorId} role={announceError ? "alert" : undefined} className="text-small font-medium text-ink">
-            Error: {error}
+            {common.error} {typeof error === "string" ? platformMessage(error) : error}
           </p>
         )}
       </div>
@@ -102,7 +104,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
       rows={rows}
       aria-invalid={field?.invalid || undefined}
       aria-describedby={field?.describedBy}
-      className={cn(CONTROL_BASE, "resize-y", className)}
+      className={cn(CONTROL_BASE, "resize-y py-xs", className)}
       {...props}
     />
   );
@@ -119,7 +121,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select({ id, 
       id={id ?? field?.id}
       aria-invalid={field?.invalid || undefined}
       aria-describedby={field?.describedBy}
-      className={cn(CONTROL_BASE, "pr-2xl", className)}
+      className={cn(CONTROL_BASE, "pe-2xl", className)}
       {...props}
     >
       {children}
@@ -158,19 +160,19 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
           type="checkbox"
           aria-invalid={Boolean(error) || undefined}
           aria-describedby={describedBy}
-          className="focus-ring mt-3xs size-md shrink-0 rounded-control border border-line-strong accent-ink"
+          className="focus-ring mt-3xs size-md shrink-0 appearance-none rounded-control border border-line-strong bg-surface checked:bg-ink checked:bg-tick aria-invalid:frame disabled:opacity-disabled forced-colors:appearance-auto"
           {...props}
         />
         <span>{label}</span>
       </label>
       {hint && !error && (
-        <p id={hintId} className="pl-xl text-small text-ink">
+        <p id={hintId} className="ps-xl text-small text-ink">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="pl-xl text-small font-medium text-ink">
-          Error: {error}
+        <p id={errorId} role="alert" className="ps-xl text-small font-medium text-ink">
+          {common.error} {typeof error === "string" ? platformMessage(error) : error}
         </p>
       )}
     </div>

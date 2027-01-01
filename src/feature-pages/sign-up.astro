@@ -3,8 +3,13 @@ import BaseLayout from "../layouts/base-layout.astro";
 import SignUpForm from "../components/islands/sign-up-form";
 import { Section } from "../components/layout/section";
 import { Typography } from "../components/ui/typography";
+import { loadSiteName } from "../content/loaders";
+import { fill } from "../lib/text";
 import { signUpMeta } from "../page-meta/builders";
 import { siteCapabilities } from "../site-capabilities";
+import text from "../text/sign-up.json";
+
+const siteName = await loadSiteName();
 ---
 
 <BaseLayout seo={signUpMeta.seo}>
@@ -12,12 +17,13 @@ import { siteCapabilities } from "../site-capabilities";
     <Section.Container>
       <div class="mx-auto flex w-full max-w-narrow flex-col gap-xl rounded-card border border-line-strong bg-surface p-2xl">
         <div class="flex flex-col gap-sm text-center">
-          <Typography.Title as="h1">Create your Three Acts account</Typography.Title>
+          <Typography.Title as="h1">{fill(text.title, { siteName })}</Typography.Title>
           <Typography.Lede className="mx-auto">
-            {siteCapabilities.commerce ? "Your licences and downloads live here." : "Set up your profile to manage your account."}
+            {siteCapabilities.commerce ? text.lede : text.profileLede}
           </Typography.Lede>
         </div>
         <SignUpForm client:load />
+        <noscript><p class="text-center text-body text-ink">{text.noScript}</p></noscript>
       </div>
     </Section.Container>
   </Section.Root>

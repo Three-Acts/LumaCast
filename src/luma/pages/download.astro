@@ -1,4 +1,5 @@
 ---
+import text from "../../text/luma.json";
 import Shell from "../Shell.astro";
 import Media from "../Media.astro";
 import Article from "../Article.astro";
@@ -13,6 +14,9 @@ const ext = (file: string) =>
     .split(".")
     .pop()!
     .replace(/^(?!AppImage).+$/, (s) => s.toUpperCase());
+// The size is optional, so a release can go out before anyone has measured it.
+const label = (file: string, size?: number) =>
+  ext(file) + (size ? " · " + text.download.size.replace("{size}", String(size)) : "");
 ---
 
 <Shell {title} {summary} kind="download">
@@ -27,34 +31,29 @@ const ext = (file: string) =>
             {d.title}
           </h2>
           <p>{d.requirements}</p>
-          <a class="btn primary" aria-label={"Download LumaCast for " + d.title} href={base + d.file}>
+          <a class="btn primary" aria-label={text.download.buttonFor.replace("{platform}", d.title)} href={base + d.file}>
             <Media icon name="install" />
-            Download LumaCast
+            {text.download.button}
           </a>
           <div>
-            {ext(d.file)} · {d.size} MB{" "}
-            {d.alternate && (
-              <a href={base + d.alternate}>
-                {ext(d.alternate)} · {d.otherSize} MB
-              </a>
-            )}
+            {label(d.file, d.size)}{" "}
+            {d.alternate && <a href={base + d.alternate}>{label(d.alternate, d.otherSize)}</a>}
           </div>
         </div>
       ))}
     </div>
     <div class="version">
-      LumaCast {latest.version}　·　{day(latest.released)}
-      <a href="/whats-new">Release notes →</a>
+      {text.brand} {latest.version}　·　{day(latest.released)}
+      <a href="/whats-new">{text.download.notes}</a>
     </div>
     <p class="warning">
-      {latest.version === "0.3.3" && "Unsigned on macOS and Windows. "}
-      <a href="#good-to-know">Read before installing</a>
+      <a href="#good-to-know">{text.download.read}</a>
     </p>
   </section>
   <section class="questions wrap" id="good-to-know">
     <div>
-      <h2>Good to know</h2>
-      <a href={installPath}>Read the docs →</a>
+      <h2>{text.download.goodToKnow}</h2>
+      <a href={installPath}>{text.download.docs}</a>
     </div>
     <Article {body} />
   </section>

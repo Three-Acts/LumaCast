@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useAuth, type AuthContextValue } from "@three-acts/sdk/auth/react";
 import { shopApiPaths, type Order } from "@three-acts/sdk/commerce";
 import { OrderRefund } from "../account/order-refund";
+import { isCollected } from "../checkout/checkout-details";
 import { readGuestReceipt, type GuestReceipt } from "../checkout/last-order";
 import { OrderSummary } from "../checkout/order-summary";
 import { isPaymentAttemptId, readPaymentAttempt } from "../checkout/payment-attempt";
@@ -12,8 +13,12 @@ import { Image } from "../ui/image";
 import { Notice } from "../ui/notice";
 import { Typography } from "../ui/typography";
 import { createShopperApiFetch } from "../../lib/api-client";
-import { formatMoney } from "../../lib/format";
+import { formatPrice } from "../../lib/format";
 import { AppProviders } from "../../lib/providers";
+import { localPath } from "../../lib/locale";
+import { fill, rich } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/order.json";
 
 type CheckoutIdentity = Pick<AuthContextValue, "status" | "user">;
 
@@ -21,23 +26,31 @@ const subscribeToSearch = () => () => {};
 const browserSearch = () => window.location.search;
 const serverSearch = () => null;
 
+/** Names the page in the states that have no visible headline. */
+function StatusHeading() {
+  return <h1 className="sr-only">{common.orderStatus}</h1>;
+}
+
 function OrderUnavailable() {
   return (
-    <Notice.Root tone="error" title="We couldn't find that order">
-      Check the link you followed, or{" "}
-      <a href="/shop" className="focus-ring font-medium underline underline-offset-sm">keep shopping</a>
-      .
+    <>
+    <StatusHeading />
+    <Notice.Root tone="error" title={text.notFound.title}>
+      {rich(text.notFound.note, {
+        link: (words) => <a href={localPath("/shop")} className="link-text font-medium">{words}</a>
+      })}
       {import.meta.env.SITE_AUTH && import.meta.env.SITE_ORDER_HISTORY && (
-        <> Signed-in shoppers can also check their{" "}
-          <a href="/account" className="focus-ring font-medium underline underline-offset-sm">order history</a>.
-        </>
+        <>{" "}{rich(text.notFound.accountNote, {
+          link: (words) => <a href={localPath("/account")} className="link-text font-medium">{words}</a>
+        })}</>
       )}
     </Notice.Root>
+    </>
   );
 }
 
 function OrderLoading() {
-  return <Notice.Root tone="info">Loading your order…</Notice.Root>;
+  return <><StatusHeading /><Notice.Root tone="info">{text.loading}</Notice.Root></>;
 }
 
 function CheckoutCompleteInner({ status, user }: CheckoutIdentity) {
@@ -48,7 +61,7 @@ function CheckoutCompleteInner({ status, user }: CheckoutIdentity) {
   const attemptId = params.get("attempt");
   if (attemptId !== null) {
     const attempt = isPaymentAttemptId(attemptId) ? readPaymentAttempt(user?.id, attemptId) : undefined;
-    if (!attempt) return <PaymentHelp attemptId={attemptId} userId={user?.id} />;
+    if (!attempt) return <><StatusHeading /><PaymentHelp attemptId={attemptId} userId={user?.id} /></>;
     return (
       <PaymentReceipt
         key={`${user?.id ?? "guest"}:${attemptId}`}
@@ -101,11 +114,11 @@ function OrderDetails({ order, accountOrder }: { order: GuestReceipt; accountOrd
     <div className="flex flex-col gap-3xl tablet:grid tablet:grid-cols-summary tablet:items-start">
       <div className="flex min-w-0 flex-col gap-2xl">
         <div className="flex flex-col gap-sm border-b border-line pb-xl">
-          <Typography.Title as="h1">{closed ? "Order details" : `Order ${order.orderNumber} confirmed`}</Typography.Title>
+          <Typography.Title as="h1">{closed ? common.orderDetails : fill(text.orderConfirmed, { number: order.orderNumber })}</Typography.Title>
           <p className="wrap-anywhere text-body text-ink">
-            {closed ? `Order ${order.orderNumber}` :
-              accountOrder && !simulated ? `Thank you, ${accountOrder.customerName.split(/\s+/)[0]}.` :
-                order.paymentStatus === "awaiting" ? "Demo order. No payment is required." : "Demo order. Payment was simulated."}
+            {closed ? fill(text.order, { number: order.orderNumber }) :
+              accountOrder && !simulated ? fill(text.thanks, { name: accountOrder.customerName.split(/\s+/)[0] }) :
+                order.paymentStatus === "awaiting" ? text.demoUnpaid : common.demoPayment}
           </p>
           <div className="flex flex-wrap items-center gap-xs">
             {order.status !== order.paymentStatus && (!refunded || order.status !== "paid") && (
@@ -118,7 +131,7 @@ function OrderDetails({ order, accountOrder }: { order: GuestReceipt; accountOrd
         </div>
 
         <div className="flex flex-col gap-md">
-          <h2 className="text-h3 font-medium tracking-ui text-ink">Items</h2>
+          <h2 className="text-h3 font-medium tracking-ui text-ink">{text.itemsTitle}</h2>
           <ul className="flex flex-col divide-y divide-line-strong border border-line-strong rounded-card bg-surface">
             {order.items.map((item) => (
               <li key={item.slug} className="flex items-center gap-md p-md">
@@ -127,17 +140,17 @@ function OrderDetails({ order, accountOrder }: { order: GuestReceipt; accountOrd
                     <Image src={item.image} alt={item.title} width={128} height={128} className="size-full object-cover" />
                   ) : (
                     <span aria-hidden="true" className="text-small text-ink">
-                      No image
+                      {common.noImage}
                     </span>
                   )}
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-3xs wrap-anywhere">
                   <span className="text-body font-medium text-ink">{item.title}</span>
                   <span className="text-small text-ink">
-                    Qty {item.quantity} × {formatMoney(item.unitPrice, item.currency)}
+                    {fill(text.itemQuantity, { quantity: item.quantity, price: formatPrice(item.unitPrice, item.currency) })}
                   </span>
                 </div>
-                <span className="text-body font-medium text-ink">{formatMoney(item.lineTotal, item.currency)}</span>
+                <span className="shrink-0 text-body font-medium text-ink">{formatPrice(item.lineTotal, item.currency)}</span>
               </li>
             ))}
           </ul>
@@ -146,17 +159,21 @@ function OrderDetails({ order, accountOrder }: { order: GuestReceipt; accountOrd
         {accountOrder ? (
           <div className="grid gap-lg tablet:grid-cols-2">
             <div className="flex flex-col gap-sm">
-              <h2 className="text-h3 font-medium tracking-ui text-ink">{accountOrder.billing ? "Delivery address" : "Billing address"}</h2>
-              <address className="not-italic text-body text-ink wrap-anywhere">
-                {accountOrder.shippingName}<br />
-                {accountOrder.shippingAddress}<br />
-                {accountOrder.shippingCity}, {accountOrder.shippingPostalCode}<br />
-                {accountOrder.shippingCountry}
-              </address>
+              <h2 className="text-h3 font-medium tracking-ui text-ink">
+                {isCollected(accountOrder) ? common.collection : accountOrder.billing ? common.deliveryAddress : common.billingAddress}
+              </h2>
+              {isCollected(accountOrder) ? <p className="text-body text-ink">{text.collectionNote}</p> : (
+                <address className="not-italic text-body text-ink wrap-anywhere">
+                  {accountOrder.shippingName}<br />
+                  {accountOrder.shippingAddress}<br />
+                  {accountOrder.shippingCity}, {accountOrder.shippingPostalCode}<br />
+                  {accountOrder.shippingCountry}
+                </address>
+              )}
             </div>
             {accountOrder.billing && (
               <div className="flex flex-col gap-sm">
-                <h2 className="text-h3 font-medium tracking-ui text-ink">Billing address</h2>
+                <h2 className="text-h3 font-medium tracking-ui text-ink">{common.billingAddress}</h2>
                 <address className="not-italic text-body text-ink wrap-anywhere">
                   {accountOrder.billing.name}<br />
                   {accountOrder.billing.address}<br />
@@ -166,20 +183,27 @@ function OrderDetails({ order, accountOrder }: { order: GuestReceipt; accountOrd
               </div>
             )}
           </div>
-        ) : import.meta.env.SITE_AUTH && import.meta.env.SITE_ORDER_HISTORY ? (
-          <Notice.Root tone="info" title="Keep your order number">
-            <a href="/sign-up" className="focus-ring font-medium underline underline-offset-sm">Create an account</a>
-            {" "}to see future purchases made while signed in. Guest orders stay separate.
+        ) : isCollected(order) ? (
+          <div className="flex flex-col gap-sm">
+            <h2 className="text-h3 font-medium tracking-ui text-ink">{common.collection}</h2>
+            <p className="text-body text-ink">{text.collectionNote}</p>
+          </div>
+        ) : null}
+        {!accountOrder && import.meta.env.SITE_AUTH && import.meta.env.SITE_ORDER_HISTORY ? (
+          <Notice.Root tone="info" title={text.keepNumberTitle}>
+            {rich(text.keepNumberNote, {
+              link: (words) => <a href={localPath("/sign-up")} className="link-text font-medium">{words}</a>
+            })}
           </Notice.Root>
         ) : null}
 
         <div className="flex flex-wrap gap-sm">
           <Button.Link href="/shop" size="lg">
-            Continue shopping
+            {common.actions.continueShopping}
           </Button.Link>
           {import.meta.env.SITE_AUTH && import.meta.env.SITE_ORDER_HISTORY && accountOrder && (
             <Button.Link href="/account" variant="secondary" size="lg">
-              View your orders
+              {common.actions.viewOrders}
             </Button.Link>
           )}
         </div>

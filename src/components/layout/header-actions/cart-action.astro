@@ -1,8 +1,10 @@
 ---
 import CartButton from "../../islands/cart-button";
+
+type Props = { path: string };
 ---
 
-<CartButton client:load />
+<CartButton client:load path={Astro.props.path} />
 
 <script>
   import { watchStockBadges } from "../../shop/stock-badges";

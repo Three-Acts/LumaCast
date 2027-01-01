@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { createServer } from "node:http";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
+import { inspect, promisify } from "node:util";
 import { loadBuildSiteProfile } from "../src/content/site-profile";
 import { declaredSiteCapabilities, runtimeApiPattern } from "../src/site-capabilities";
 
@@ -74,7 +74,7 @@ test("Astro profiles generate only the selected routes, links and client bundles
       const home = await readFile(join(outDir, "index.html"), "utf8");
       const sitemap = await readFile(join(outDir, "sitemap.xml"), "utf8");
       const jsFiles = (await readdir(join(outDir, "_astro"))).filter((file) => file.endsWith(".js"));
-      assert.match(home, /<h1[^>]*>LumaCast<\/h1>/i);
+      assert.match(home, /client website template/i);
       assert.equal(/newsletter-form\.[\w-]+\.js/.test(home), profile.forms, name);
       assert.equal(jsFiles.some((file) => /^(newsletter|contact|inquiry)-form\./.test(file)), profile.forms, name);
       assert.equal(jsFiles.some((file) => file.startsWith("site-analytics.")), profile.analytics, name);
@@ -147,4 +147,32 @@ test("profiles use API settings for the routed website and reject disagreement",
   await assert.rejects(() => loadBuildSiteProfile(env), /platform API response/);
   status = 404;
   await assert.rejects(() => loadBuildSiteProfile(env), /Could not load website capabilities/);
+});
+
+test("a build that can't reach the API names the address and the cause, and no secrets", async () => {
+  const server = createServer();
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as { port: number };
+  await new Promise<void>((resolve) => server.close(() => resolve()));
+  const env = { CONTENT_SOURCE: "api", PUBLIC_WORKSPACE: "cedar" };
+  const failure = (from: Parameters<typeof loadBuildSiteProfile>[0]) =>
+    loadBuildSiteProfile(from).then(() => assert.fail("The API is not there."), (thrown: Error) => inspect(thrown, { depth: 8 }));
+
+  for (const origin of [`http://127.0.0.1:${port}`, `http://127.0.0.1:${port}/`]) {
+    const printed = await failure({ ...env, API_ORIGIN: origin });
+    assert.ok(printed.includes(`at http://127.0.0.1:${port}/api `), printed);
+    assert.match(printed, /ECONNREFUSED/);
+    assert.doesNotMatch(printed, /Check your connection/);
+  }
+  // Whatever is wrong with an address, none of a secret in it is repeated.
+  const host = `127.0.0.1:${port}`;
+  for (const origin of [
+    `http://builder:hunter2@${host}`, `http://builder:pa/hunter2@${host}`, `http://builder:12/hunter2@${host}`,
+    `http://builder:hun#ter2@${host}`, `http://builder:hunter2?x@${host}`, `http://builder:two words hunter2@${host}`,
+    `http://builder:hunter2@pa@${host}`, `http://builder:hunter2%40${host}`, `http://${host}/?token=hunter2`, `http://${host}/#hunter2`, `http://${host}/a?key=/hunter2`
+  ]) {
+    const printed = await failure({ ...env, API_ORIGIN: origin });
+    assert.match(printed, /no user name, password, query or #fragment/, origin);
+    assert.doesNotMatch(printed, /hunter|ter2|builder|words/, printed);
+  }
 });

@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/class-names";
+import { localPath } from "../../lib/locale";
 
 type RootProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
   className?: string;
@@ -12,9 +13,9 @@ type RootProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
   href?: string;
 };
 
-const BASE = "group flex aspect-tile flex-col justify-between rounded-card border border-line-strong bg-surface p-xl desktop:p-2xl";
+const BASE = "flex w-full flex-col justify-between gap-xl self-stretch rounded-card border border-line-strong bg-surface p-xl desktop:aspect-tile desktop:p-2xl";
 
-/** The bordered square feature tile: a `mark` top-left, `title`/`description` bottom-left. Used for value/feature grids (no photos). */
+/** The bordered feature tile, square on a desktop: a `mark` top-left, `title`/`description` bottom-left. Used for value/feature grids (no photos). */
 function Root({ title, mark, description, href, className, ...props }: RootProps) {
   const content = (
     <>
@@ -24,7 +25,7 @@ function Root({ title, mark, description, href, className, ...props }: RootProps
         </span>
       )}
       <span className="flex flex-col gap-2xs">
-        <span className={cn("text-body font-medium text-ink", href && "group-hover:underline")}>{title}</span>
+        <span className="text-body font-medium text-ink">{title}</span>
         {description && <span className="text-small text-ink">{description}</span>}
       </span>
     </>
@@ -32,7 +33,7 @@ function Root({ title, mark, description, href, className, ...props }: RootProps
 
   if (href) {
     return (
-      <a href={href} className={cn(BASE, "focus-ring", className)} {...(props as HTMLAttributes<HTMLAnchorElement>)}>
+      <a href={localPath(href)} className={cn(BASE, "focus-ring hover:frame active:frame", className)} {...(props as HTMLAttributes<HTMLAnchorElement>)}>
         {content}
       </a>
     );

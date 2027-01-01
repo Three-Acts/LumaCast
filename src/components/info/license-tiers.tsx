@@ -1,7 +1,7 @@
 import type { Product } from "@three-acts/sdk/commerce";
 import { Grid } from "../layout/grid";
 import { Stat } from "../ui/stat";
-import { formatMoney } from "../../lib/format";
+import { formatPrice } from "../../lib/format";
 
 type LicenseTiersProps = {
   licenses: Product[];
@@ -18,7 +18,7 @@ export function LicenseTiers({ licenses }: LicenseTiersProps) {
       {licenses.map((license) => (
         <Stat.Root
           key={license.slug}
-          value={formatMoney(license.price, license.currency)}
+          value={formatPrice(license.price, license.currency)}
           label={license.title}
           description={license.shortDescription}
         />

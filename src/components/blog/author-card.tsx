@@ -3,24 +3,27 @@ import type { HTMLAttributes } from "react";
 import type { Author } from "@three-acts/sdk/content";
 import { cn } from "../../lib/class-names";
 import { Avatar } from "../ui/avatar";
+import { pagePath } from "../../content/routable";
+import { localPath } from "../../lib/locale";
+import text from "../../text/journal.json";
 
 type AuthorSocialLink = { label: string; href: string };
 
 /** `Author`'s social fields resolved into real hrefs — `websiteUrl`/`linkedinUrl` pass through, handles get their platform's URL prefix. Mirrors `page-meta/builders.ts`'s `authorMeta` `sameAs` list. */
 export function authorSocialLinks(author: Author): AuthorSocialLink[] {
   const links: AuthorSocialLink[] = [];
-  if (author.websiteUrl) links.push({ label: "Website", href: author.websiteUrl });
+  if (author.websiteUrl) links.push({ label: text.author.website, href: author.websiteUrl });
   if (author.xHandle) links.push({ label: "X", href: `https://x.com/${author.xHandle.replace(/^@/, "")}` });
   if (author.instagramHandle) links.push({ label: "Instagram", href: `https://www.instagram.com/${author.instagramHandle.replace(/^@/, "")}` });
   if (author.linkedinUrl) links.push({ label: "LinkedIn", href: author.linkedinUrl });
   return links;
 }
 
-function truncate(text: string, max: number): string {
-  if (text.length <= max) {
-    return text;
+function truncate(value: string, max: number): string {
+  if (value.length <= max) {
+    return value;
   }
-  const cut = text.slice(0, max);
+  const cut = value.slice(0, max);
   const lastSpace = cut.lastIndexOf(" ");
   return `${cut.slice(0, lastSpace > 0 ? lastSpace : max).trimEnd()}…`;
 }
@@ -44,8 +47,8 @@ function Root({ author, className, ...props }: AuthorCardProps) {
     >
       <Avatar.Root name={author.name} portrait={author.avatar} size="lg" />
       <figcaption className="flex flex-1 flex-col gap-xs">
-        <p className="text-small uppercase tracking-eyebrow text-ink">Written by</p>
-        <a href={`/authors/${author.slug}`} className="focus-ring text-h3 font-medium text-ink hover:underline">
+        <p className="text-small uppercase tracking-eyebrow text-ink">{text.article.writtenBy}</p>
+        <a href={localPath(pagePath("/authors", author.slug))} className="link-plain text-h3 font-medium text-ink">
           {author.name}
         </a>
         {author.role && <p className="text-small text-ink">{author.role}</p>}
@@ -58,7 +61,7 @@ function Root({ author, className, ...props }: AuthorCardProps) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring text-small text-ink underline decoration-hairline underline-offset-md hover:no-underline"
+                  className="link-text text-small text-ink"
                 >
                   {link.label}
                 </a>

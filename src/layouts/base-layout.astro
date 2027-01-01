@@ -2,17 +2,23 @@
 import "../styles.css";
 import { Button } from "../components/ui/button";
 import Wordmark from "../components/brand/wordmark.astro";
-import { loadArticleCategories, loadSiteSettings } from "../content/loaders";
-import { journalFooter } from "../content/journal";
-import { openGraphLocale, resolveSeo } from "../lib/seo";
+import { loadArticleCategories, loadOfflinePages, loadProductCategories, loadSiteSettings } from "../content/loaders";
+import { categoryFooter, journalFooter } from "../content/journal";
+import { LanguageSwitcher } from "../components/layout/language-switcher";
+import { openGraphLocale, pageAlternates, resolveSeo } from "../lib/seo";
+import { notFoundMeta } from "../page-meta";
 import type { SeoMetadata } from "../page-meta/types";
-import { footerNav, navLinks, site } from "../site";
+import { footerNav, navLinks as allLinks, site } from "../site";
+import visitorLanguage from "../lib/visitor-language.js?raw";
 import { siteCapabilities } from "../site-capabilities";
+import { currentPage, languageName, localPath, siteLanguage, textDirection } from "../lib/locale";
+import { siteTimeZone } from "../lib/format";
+import { fill } from "../lib/text";
+import common from "../text/common.json";
+import text from "../text/layout.json";
 
 type Props = {
   seo: SeoMetadata;
-  pageLanguage?: string;
-  alternates?: { language: string; path: string }[];
   /** Display only announcements explicitly supplied by the page. */
   announcement?: string;
 };
@@ -41,7 +47,18 @@ const AnalyticsSettings = import.meta.env.SITE_ANALYTICS
 
 const { seo, announcement } = Astro.props;
 const siteSettings = await loadSiteSettings();
-const footerGroups = import.meta.env.JOURNAL_SOURCE_SITE ? journalFooter(footerNav, await loadArticleCategories()) : footerNav;
+const linksTo = (prefix: string) => footerNav.some((group) => group.links.some((link) => link.href.startsWith(`${prefix}/`)));
+// Menus leave out the pages that staff unpublished.
+const isOffline = await loadOfflinePages();
+const navLinks = allLinks.filter(({ href }) => !isOffline(href));
+const shopOnline = siteCapabilities.commerce && !isOffline("/shop");
+const footerGroups = categoryFooter(
+  import.meta.env.JOURNAL_SOURCE_SITE ? journalFooter(footerNav, await loadArticleCategories()) : footerNav,
+  {
+    "/blog/category": linksTo("/blog/category") ? await loadArticleCategories() : [],
+    "/shop/category": linksTo("/shop/category") ? await loadProductCategories() : []
+  }
+).map((group) => ({ ...group, links: group.links.filter(({ href }) => !isOffline(href)) })).filter((group) => group.links.length > 0);
 // Only the matching static route exposes its code defaults. Aliases and detail pages never claim them.
 const pageDefaults = seo.pageDefaults && seo.pageDefaults.path === (Astro.url.pathname.replace(/\/$/, "") || "/")
   ? Buffer.from(JSON.stringify({
@@ -50,31 +67,56 @@ const pageDefaults = seo.pageDefaults && seo.pageDefaults.path === (Astro.url.pa
       titleTemplate: siteSettings.titleTemplate
     })).toString("base64url")
   : undefined;
-const resolved = resolveSeo(seo, siteSettings, Astro.props.pageLanguage);
+const resolved = resolveSeo(seo, siteSettings);
+const { languages, defaultLocale } = siteSettings;
+// Visitors only see a language menu when the website offers one.
+const offered = siteSettings.languagePicker ? languages : [];
+const notFound = seo === notFoundMeta.seo;
+const readable = languages.filter((language) => seo.languages?.includes(language));
+/** The language a page's own words are in, when they aren't translated yet. */
+const original = siteLanguage && !(seo.translated ?? seo.languages)?.includes(siteLanguage) ? defaultLocale : undefined;
+const switcher = { path: notFound ? "/" : Astro.url.pathname.replace(/\/$/, "") || "/", current: resolved.locale, defaultLocale, languages: offered };
+// A page that names another address as the one to index has no versions of its own.
+const alternates = pageAlternates(seo, siteSettings);
+const versions = !seo.noindex && alternates.some(({ url }) => url === resolved.canonical) ? alternates : [];
 const ogLocale = openGraphLocale(resolved.locale);
 const year = new Date().getFullYear();
 const footerDescription = siteSettings.defaultMetaDescription || site.description;
+/** What the header's row holds. An empty word stands for the number, the button's edges or the globe beside the one before it. */
+const row = [
+  ...navLinks.map(({ label }) => label),
+  ...(siteCapabilities.commerce ? [common.header.cart, ""] : []),
+  ...(shopOnline ? [text.links.shop, ""] : []),
+  ...(siteCapabilities.auth ? [common.header.account.length > common.actions.signIn.length ? common.header.account : common.actions.signIn] : []),
+  ...(offered.length ? [languageName(resolved.locale, [defaultLocale, ...languages]), ""] : [])
+];
+// A gap is as wide as four letters, and a Chinese, Japanese or Korean letter as two.
+const letters = row.join("    ").replace(/[^\0-\u2fff]/g, "  ").length;
+// A tablet has room for about 90 and a desktop for 120. Past that, the menu button stays.
+const [rowFrom, menuUntil] = letters <= 90 ? ["tablet:flex", "tablet:hidden"] : letters <= 120 ? ["desktop:flex", "desktop:hidden"] : [];
 ---
 
 <!doctype html>
-<html lang={resolved.locale} data-site-locale={siteSettings.locale}>
+<html lang={resolved.locale} dir={textDirection(resolved.locale)} data-time-zone={siteTimeZone}>
   <head>
     <meta charset="UTF-8" />
+    {languages.length > 0 && import.meta.env.PROD && !import.meta.env.SITE_DRAFT && (
+      <script is:inline data-original={defaultLocale} data-missing={notFound ? "" : undefined} data-languages={languages.join(" ")}
+        data-rules={JSON.stringify(siteSettings.languageRules)} set:html={visitorLanguage} />
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-defaults={pageDefaults} />
     <title>{resolved.title}</title>
     <meta name="description" content={resolved.description} />
     {resolved.keywords && <meta name="keywords" content={resolved.keywords} />}
     <meta name="robots" content={resolved.robots} />
     <link rel="canonical" href={resolved.canonical} />
-    {Astro.props.alternates?.map(({ language, path }) => (
-      <link rel="alternate" hreflang={language} href={new URL(path, site.url).href} />
-    ))}
+    {versions.map(({ language, url }) => <link rel="alternate" hreflang={language} href={url} />)}
     <meta name="theme-color" content={"#000000"} />
     {resolved.favicon && <link rel="icon" href={resolved.favicon} />}
     <!-- Fonts: Inter only — one grotesque for headings, body and UI. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" />
     <!-- Open Graph -->
     <meta property="og:site_name" content={resolved.siteName} />
     <meta property="og:title" content={resolved.ogTitle} />
@@ -92,12 +134,12 @@ const footerDescription = siteSettings.defaultMetaDescription || site.descriptio
     <!-- Structured data (SEO + AEO) -->
     <script is:inline type="application/ld+json" set:html={resolved.jsonLd} />
   </head>
-  <body lang={siteSettings.locale}>
+  <body>
     <a
       href="#main-content"
-      class="focus-ring sr-only rounded-control bg-ink px-md py-sm text-body font-medium text-surface focus:not-sr-only focus:fixed focus:left-md focus:top-md focus:z-top"
+      class="focus-ring sr-only rounded-control bg-ink px-md py-sm text-body font-medium text-surface focus:not-sr-only focus:fixed focus:start-md focus:top-md focus:z-top"
     >
-      Skip to content
+      {text.skipToContent}
     </a>
 
     <div class="flex min-h-screen flex-col">
@@ -108,16 +150,16 @@ const footerDescription = siteSettings.defaultMetaDescription || site.descriptio
       }
 
       <header class="h-header border-b border-line-strong">
-        <div class="mx-auto flex h-full w-full max-w-content items-center justify-between gap-md px-gutter">
-          <a href="/" aria-label={resolved.siteName} class="focus-ring inline-flex shrink-0 items-center text-ink">
+        <div class="relative mx-auto flex h-full w-full max-w-content items-center justify-between gap-md px-gutter">
+          <a href={localPath("/")} aria-label={resolved.siteName} class="focus-ring inline-flex shrink-0 items-center text-ink">
             <Wordmark />
           </a>
 
-          <div class="hidden items-center gap-2xl tablet:flex">
-            <nav aria-label="Primary" class="flex items-center gap-2xl">
+          <div class:list={["hidden items-center gap-2xl", rowFrom]}>
+            <nav aria-label={text.primaryNavigation} class="flex items-center gap-2xl">
               {
                 navLinks.map((item) => (
-                  <a href={item.href} class="focus-ring text-body text-ink hover:underline">
+                  <a href={localPath(item.href)} aria-current={currentPage(item.href, switcher.path)} class="link-plain link-mark whitespace-nowrap text-body text-ink">
                     {item.label}
                   </a>
                 ))
@@ -126,22 +168,24 @@ const footerDescription = siteSettings.defaultMetaDescription || site.descriptio
 
             <div class="flex items-center gap-2xl">
               <slot name="header-actions">
-                {CartAction && <CartAction />}
-                {AccountAction && <AccountAction />}
+                {CartAction && <CartAction path={switcher.path} />}
+                {AccountAction && <AccountAction path={switcher.path} />}
               </slot>
             </div>
 
-            {siteCapabilities.commerce && (
-              <Button.Link href="/shop" variant="secondary" size="sm">
-                Shop
+            <LanguageSwitcher {...switcher} />
+
+            {shopOnline && (
+              <Button.Link href="/shop" aria-current={currentPage("/shop", switcher.path)} variant="secondary" size="sm">
+                {text.links.shop}
               </Button.Link>
             )}
           </div>
 
           {/* Mobile nav: a native <details>/<summary> disclosure — no JavaScript. */}
-          <details class="group relative tablet:hidden">
+          <details class:list={["group", menuUntil]} data-menu>
             <summary class="focus-ring flex size-control list-none cursor-pointer items-center justify-center rounded-control border border-line-strong [&::-webkit-details-marker]:hidden">
-              <span class="sr-only">Menu</span>
+              <span class="sr-only">{text.menu}</span>
               <svg aria-hidden="true" viewBox="0 0 20 20" class="size-lg group-open:hidden">
                 <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
               </svg>
@@ -150,25 +194,28 @@ const footerDescription = siteSettings.defaultMetaDescription || site.descriptio
               </svg>
             </summary>
             <nav
-              aria-label="Mobile"
-              class="absolute right-0 top-full mt-px z-overlay flex max-h-menu-height w-menu flex-col gap-2xs overflow-y-auto rounded-card border border-line-strong bg-surface p-md"
+              aria-label={text.mobileNavigation}
+              class="absolute end-gutter top-full z-overlay flex max-h-menu-height w-menu flex-col gap-2xs overflow-y-auto rounded-card border border-line-strong bg-surface py-md pe-md ps-xl"
             >
               {
                 navLinks.map((item) => (
-                  <a href={item.href} class="focus-ring px-2xs py-xs text-body text-ink hover:underline">
+                  <a href={localPath(item.href)} aria-current={currentPage(item.href, switcher.path)} class="link-plain link-mark py-xs text-body text-ink">
                     {item.label}
                   </a>
                 ))
               }
-              {(siteCapabilities.auth || siteCapabilities.commerce) && <div class="my-xs border-t border-line" />}
-              <slot name="header-actions">
-                {CartAction && <CartAction />}
-                {AccountAction && <AccountAction />}
-              </slot>
-              {siteCapabilities.commerce && (
+              {(siteCapabilities.auth || siteCapabilities.commerce || offered.length > 0) && <div class="my-xs border-t border-line" />}
+              <div class="flex flex-col gap-md py-xs empty:hidden">
+                <slot name="header-actions">
+                  {CartAction && <CartAction path={switcher.path} />}
+                  {AccountAction && <AccountAction path={switcher.path} />}
+                </slot>
+                <LanguageSwitcher {...switcher} inline />
+              </div>
+              {shopOnline && (
                 <div class="mt-sm">
-                  <Button.Link href="/shop" variant="secondary" size="sm" className="w-full justify-center">
-                    Shop
+                  <Button.Link href="/shop" aria-current={currentPage("/shop", switcher.path)} variant="secondary" size="sm" className="w-full justify-center">
+                    {text.links.shop}
                   </Button.Link>
                 </div>
               )}
@@ -178,7 +225,8 @@ const footerDescription = siteSettings.defaultMetaDescription || site.descriptio
       </header>
       {SavedCart && <SavedCart />}
 
-      <main id="main-content" class="flex-1">
+      {/* A page nobody has translated yet still reads aloud in its own language. */}
+      <main id="main-content" class="flex-1" lang={original} dir={original && textDirection(original)}>
         <slot />
       </main>
 
@@ -197,12 +245,12 @@ const footerDescription = siteSettings.defaultMetaDescription || site.descriptio
               </ul>
               <ul class="flex flex-col gap-2xs text-small text-ink">
                 <li>
-                  <a href={`mailto:${site.email}`} class="focus-ring hover:underline">
+                  <a href={`mailto:${site.email}`} class="link-plain">
                     {site.email}
                   </a>
                 </li>
                 <li>
-                  <a href={`tel:${site.phoneHref}`} class="focus-ring hover:underline">
+                  <a href={`tel:${site.phoneHref}`} dir="ltr" class="link-plain">
                     {site.phone}
                   </a>
                 </li>
@@ -216,15 +264,16 @@ const footerDescription = siteSettings.defaultMetaDescription || site.descriptio
               )}
             </div>
 
-            <div class="grid grid-cols-2 gap-2xl tablet:flex tablet:gap-5xl">
+            {/* Each column is capped, so one very long label can't squeeze the others into pieces. */}
+            <div class="grid grid-cols-2 gap-2xl desktop:flex desktop:gap-5xl">
               {
                 footerGroups.map((group) => (
-                  <nav aria-label={group.title}>
+                  <nav aria-label={group.title} class="desktop:max-w-band">
                     <p class="text-small font-medium uppercase tracking-eyebrow text-ink">{group.title}</p>
                     <ul class="mt-md flex flex-col gap-sm">
                       {group.links.map((link) => (
                         <li>
-                          <a href={link.href} class="focus-ring text-body text-ink hover:underline">
+                          <a href={localPath(link.href)} class="link-plain text-body text-ink">
                             {link.label}
                           </a>
                         </li>
@@ -238,24 +287,36 @@ const footerDescription = siteSettings.defaultMetaDescription || site.descriptio
 
           <div class="mt-5xl flex flex-col gap-md border-t border-line-strong pt-2xl tablet:flex-row tablet:items-center tablet:justify-between">
             <p class="text-small text-ink">
-              © {year} {resolved.siteName}. All rights reserved.
+              {fill(text.copyright, { year, siteName: resolved.siteName })}
             </p>
             <ul class="flex flex-wrap items-start gap-xl text-small text-ink">
-              <li>
-                <a href="/terms" class="focus-ring hover:underline">
-                  Terms
-                </a>
-              </li>
-              <li>
-                <a href="/privacy" class="focus-ring hover:underline">
-                  Privacy
-                </a>
-              </li>
-              {AnalyticsSettings && siteSettings.analytics && siteSettings.analytics.provider !== "fathom" && <AnalyticsSettings settings={siteSettings.analytics} />}
+              {[{ label: text.links.terms, href: "/terms" }, { label: text.links.privacy, href: "/privacy" }].filter(({ href }) => !isOffline(href)).map(({ label, href }) => (
+                <li>
+                  <a href={localPath(href)} class="link-plain">
+                    {label}
+                  </a>
+                </li>
+              ))}
+              {AnalyticsSettings && siteSettings.analytics && <AnalyticsSettings settings={siteSettings.analytics} />}
             </ul>
           </div>
         </div>
       </footer>
     </div>
+    <script>
+      // Header menus work without this. It closes them on Escape and when attention moves elsewhere.
+      const menus = [...document.querySelectorAll<HTMLDetailsElement>("details[data-menu]")];
+      document.addEventListener("keydown", ({ key }) => {
+        const open = key === "Escape" && menus.find((menu) => menu.open);
+        if (!open) return;
+        open.open = false;
+        open.querySelector("summary")?.focus();
+      });
+      for (const type of ["click", "focusin"]) {
+        document.addEventListener(type, ({ target }) => {
+          for (const menu of menus) if (!menu.contains(target as Node)) menu.open = false;
+        });
+      }
+    </script>
   </body>
 </html>

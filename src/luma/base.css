@@ -9,6 +9,7 @@ html:has(.docs) {
   scroll-padding-top: var(--size-105);
 }
 body {
+  overflow-wrap: anywhere;
   position: relative;
   isolation: isolate;
   margin: 0;

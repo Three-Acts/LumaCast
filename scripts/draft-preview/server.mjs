@@ -1,11 +1,11 @@
+import { constants } from "node:buffer";
 import { timingSafeEqual } from "node:crypto";
 import { readFile, realpath } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { render, website } from "./render.mjs";
+import { navigationRenderer, render, sweepRenders, website } from "./render.mjs";
 
-const maxBytes = 3584 * 1024;
 const mediaTypes = new Map(Object.entries({
   ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
   ".avif": "image/avif", ".gif": "image/gif", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff"
@@ -23,7 +23,12 @@ export function settings(env) {
   if (mediaOrigin && (!mediaOrigin.startsWith("https://") || new URL(mediaOrigin).origin !== mediaOrigin)) {
     throw new Error("Use a separate HTTPS origin for PUBLIC_MEDIA_ORIGIN.");
   }
-  return { secret, workspace, site, mediaOrigin, siteUrl: env.VITE_SITE_URL };
+  // An operator may set a smaller memory budget for this dedicated renderer.
+  const maxBytes = Number(env.DRAFT_PREVIEW_MAX_BYTES ?? constants.MAX_STRING_LENGTH);
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > constants.MAX_STRING_LENGTH) {
+    throw new Error("Set DRAFT_PREVIEW_MAX_BYTES to a positive byte count within the runtime limit.");
+  }
+  return { secret, workspace, site, mediaOrigin, siteUrl: env.VITE_SITE_URL, maxBytes };
 }
 
 // The editor receives private HTML in a POST response. Only ordinary public
@@ -46,7 +51,7 @@ async function getAsset(url, response) {
   response.writeHead(404).end();
 }
 
-export function previewServer(config, build = render) {
+export function previewServer(config, build = config.cacheNavigation ? navigationRenderer() : render) {
   const credential = Buffer.from("Bearer " + config.secret);
   let busy = false;
   return createServer({ requestTimeout: 10000, headersTimeout: 5000 }, async (request, response) => {
@@ -68,7 +73,7 @@ export function previewServer(config, build = render) {
       let size = 0;
       for await (const chunk of request) {
         size += chunk.length;
-        if (size > maxBytes) return finish(413);
+        if (size > config.maxBytes) return finish(413);
         chunks.push(chunk);
       }
       let data;
@@ -97,5 +102,6 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.DRAFT_PREVIEW_PORT || process.env.PORT || 4322);
   const config = settings(process.env);
   if (!config.mediaOrigin) console.warn("PUBLIC_MEDIA_ORIGIN is missing. Draft previews will omit CMS images.");
+  await sweepRenders().catch(() => console.warn("Could not clear earlier preview files from the temporary directory."));
   previewServer(config).listen(port, host, () => console.log(`Draft renderer listening on ${host}:${port}`));
 }

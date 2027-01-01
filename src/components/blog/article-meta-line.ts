@@ -1,5 +1,6 @@
 import type { Article, ArticleCategory } from "@three-acts/sdk/content";
-import { formatDate } from "../../lib/format";
+import { formatCount, formatDate } from "../../lib/format";
+import text from "../../text/journal.json";
 
 /** Looks up a category's display name by slug, falling back to the raw slug so a dangling `categorySlug` reference never renders blank. */
 export function categoryNameFor(categories: readonly ArticleCategory[], slug: string): string {
@@ -17,7 +18,7 @@ export function articleMetaLine(article: Article, categories: readonly ArticleCa
   const parts = [
     includeCategory ? categoryNameFor(categories, article.categorySlug) : null,
     formatDate(article.publishedAt),
-    `${article.readingTime} min read`
+    formatCount(text.readingTime, article.readingTime)
   ].filter((part): part is string => Boolean(part));
   return parts.join(" · ");
 }
