@@ -1,5 +1,6 @@
 ---
 import text from "../text/luma.json";
+import Media from "./Media.astro";
 import { sections, repository } from "./model";
 const { body, docs = false } = Astro.props;
 ---
@@ -14,22 +15,35 @@ const { body, docs = false } = Astro.props;
   {docs && (
     <a class="report" href={repository + "/issues/new"}>
       {text.contents.report}
+      <Media icon name="external" />
     </a>
   )}
 </nav>
 <script>
   const items = [...document.querySelectorAll<HTMLAnchorElement>('.contents a[href^="#"]')];
-  function highlight() {
-    const current =
-      items
-        .filter(
-          (a) => (document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top ?? Infinity) < 165,
-        )
-        .pop() || items[0];
+  let chosen = false;
+  function mark(current?: HTMLAnchorElement) {
     for (const item of items)
       if (item === current) item.setAttribute("aria-current", "location");
       else item.removeAttribute("aria-current");
   }
+  function highlight() {
+    if (chosen) return;
+    const { scrollHeight } = document.documentElement;
+    const passed = items.filter(
+      (a) => (document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top ?? Infinity) < 165,
+    );
+    // The last sections can be too short to ever reach the top.
+    mark(scrollY > 0 && innerHeight + scrollY >= scrollHeight - 2 ? items.at(-1) : (passed.at(-1) ?? items[0]));
+  }
+  // A chosen section stays marked while the page glides to it, until the reader scrolls again.
+  for (const item of items)
+    item.addEventListener("click", () => {
+      chosen = true;
+      mark(item);
+    });
+  for (const event of ["wheel", "touchmove", "keydown"])
+    addEventListener(event, () => (chosen = false), { passive: true });
   highlight();
   addEventListener("scroll", highlight, { passive: true });
 </script>

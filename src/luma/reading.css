@@ -11,10 +11,19 @@
   justify-content: flex-start;
   background: var(--canvas);
 }
+.docs .mast {
+  view-transition-name: docs-bar;
+}
 .doc-label {
+  position: relative;
   font-size: var(--size-md);
-  margin-left: var(--size-body);
-  padding-left: var(--size-body);
+  margin-left: var(--size-21);
+}
+.doc-label::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--size-11));
+  height: var(--size-xl);
   border-left: var(--size-hairline) solid var(--line);
 }
 .docs .utilities {
@@ -36,14 +45,17 @@
   color: var(--secondary);
   font-size: var(--size-15);
 }
+.open-search:hover {
+  border-color: var(--rim);
+  color: var(--headline);
+}
 .open-search kbd {
   margin-left: auto;
 }
 kbd {
   display: inline-block;
   font:
-    500 var(--size-13)/var(--size-body) "Geist Variable",
-    sans-serif;
+    500 var(--size-13)/var(--size-body) var(--font);
   padding: 0 var(--size-5);
   border-radius: var(--size-tiny);
   box-shadow: inset 0 0 0 var(--size-hairline) var(--line);
@@ -78,6 +90,13 @@ kbd {
   font-weight: 400;
   font-size: var(--size-15);
 }
+/* The list stays still while the guide beside it changes. */
+#topics {
+  view-transition-name: topics;
+  overscroll-behavior: contain;
+  padding-bottom: var(--size-2xl);
+  mask-image: linear-gradient(#000 calc(100% - var(--size-2xl)), transparent);
+}
 #topics:hover,
 .contents:hover {
   scrollbar-color: var(--rim) transparent;
@@ -102,15 +121,18 @@ kbd {
   width: var(--size-17);
   height: var(--size-17);
 }
-#topics [aria-current] {
+#topics a:hover {
+  background: var(--hover);
+  color: var(--headline);
+}
+#topics [aria-current],
+#topics [aria-current]:hover {
   background: var(--tint);
   color: var(--accent);
 }
-#topics a:hover,
 .contents a:hover {
-  color: var(--accent);
-  text-decoration: none;
-  background: var(--tint);
+  border-color: var(--muted);
+  color: var(--headline);
 }
 #topics :focus-visible,
 .contents :focus-visible {
@@ -130,15 +152,27 @@ kbd {
   padding: var(--size-xs) var(--size-sm) var(--size-xs) var(--size-17);
   border-radius: 0;
 }
-.contents [aria-current] {
+.contents [aria-current],
+.contents [aria-current]:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 .contents .report {
-  margin-top: var(--size-lead);
-  border: 0;
-  padding: var(--size-xl) 0 0;
-  border-top: var(--size-hairline) solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--size-xl);
+  padding: var(--size-9) var(--size-sm);
+  border: var(--size-hairline) solid var(--line);
+  border-radius: var(--size-xs);
+}
+.contents .report:hover {
+  border-color: var(--rim);
+  background: var(--hover);
+}
+.report .glyph {
+  width: var(--size-md);
+  height: var(--size-md);
 }
 .crumb,
 .docs h1 {
@@ -153,6 +187,10 @@ kbd {
 }
 .crumb a {
   font-weight: 500;
+}
+.crumb a:hover,
+.article h2 a:hover {
+  color: var(--headline);
 }
 .docs h1 {
   font-size: var(--size-article-title);
@@ -224,11 +262,14 @@ kbd {
   display: flex;
   gap: var(--size-sm);
   align-items: center;
-  justify-content: space-between;
   padding: var(--size-brand);
   border: var(--size-hairline) solid var(--line);
   background: var(--panel);
   font-size: var(--size-17);
+}
+.pager a:hover {
+  border-color: var(--rim);
+  background: var(--surface);
 }
 .pager small {
   display: block;
@@ -236,14 +277,12 @@ kbd {
   font-weight: 400;
   font-size: var(--size-meta);
 }
-.pager a:first-child {
-  text-align: right;
-}
 .pager a:last-child {
+  text-align: right;
   flex-direction: row-reverse;
 }
 .reading {
-  width: min(var(--size-policy), 100% - var(--gutter) * 2);
+  width: min(var(--size-wrap), 100% - var(--gutter) * 2);
   margin: auto;
 }
 .reading .intro {
@@ -276,8 +315,26 @@ kbd {
   top: var(--size-toolbar);
   max-height: calc(100vh - var(--size-mast));
 }
+dialog[open] {
+  animation: arrive var(--page) var(--ease);
+}
+dialog[open]::backdrop {
+  animation: appear var(--page) ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--size-xs)));
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
 dialog {
   position: fixed;
+  margin-top: 12vh;
   width: min(var(--size-640), 94vw);
   padding: 0;
   color: var(--body);
@@ -298,6 +355,16 @@ dialog::backdrop {
   gap: var(--size-meta);
   align-items: center;
 }
+.search-box button {
+  padding: var(--size-compact) var(--size-control);
+  border-radius: var(--size-xs);
+  color: var(--secondary);
+  font-size: var(--size-15);
+}
+.search-box button:hover {
+  background: var(--hover);
+  color: var(--headline);
+}
 .search-box input {
   min-width: 0;
   flex: 1;
@@ -306,6 +373,13 @@ dialog::backdrop {
   background: var(--surface);
   padding: var(--size-control) var(--size-meta);
   color: var(--headline);
+}
+.search-box input:focus-visible {
+  outline: var(--size-rule) solid var(--accent);
+  outline-offset: 0;
+}
+.search-box input::-webkit-search-cancel-button {
+  display: none;
 }
 .search-box p {
   margin: var(--size-meta) var(--size-xs);
@@ -327,7 +401,6 @@ dialog::backdrop {
 .results a:hover,
 .results [aria-current="true"] {
   background: var(--tint);
-  text-decoration: none;
 }
 .results small {
   display: block;
