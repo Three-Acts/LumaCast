@@ -49,6 +49,9 @@ export type Input = Record<string, Record<string, unknown>[]>;
 // every record cannot switch the website back to the launch copy.
 export const launchRevision = "196bf9b8-242b-437b-aada-245550691aec";
 
+const installerVersion = (file: string) =>
+  /^LumaCast-(\d+\.\d+\.\d+)-[\w.-]+\.(?:dmg|zip|exe|AppImage|deb)$/.exec(file)?.[1];
+
 export function prepare(input: Input, revision?: string) {
   const bootstrap = revision === launchRevision && keys.every((key) => input[key]?.length === 0);
   const data = structuredClone(bootstrap ? initial : input);
@@ -118,19 +121,23 @@ export function prepare(input: Input, revision?: string) {
     )
       throw new Error("Invalid release " + item.slug);
   const latest = releases[0]!;
-  for (const installer of content.downloads) {
+  const downloads = content.downloads.map((installer) => {
     if (!["mac", "windows", "linux"].includes(installer.slug)) throw new Error("Unknown platform");
     if ([installer.size, installer.otherSize].some((size) => size != null && size <= 0))
       throw new Error("Check download sizes for " + installer.slug);
-    for (const file of [installer.file, installer.alternate].filter(Boolean)) {
-      if (
-        !file?.startsWith("LumaCast-" + latest.version + "-") ||
-        !/^[\w.-]+\.(dmg|zip|exe|AppImage|deb)$/.test(file)
-      )
-        throw new Error("Check filenames against the latest release");
-    }
-  }
-  return { ...content, page, latest, paths, usesLaunchCopy: bootstrap };
+    const version = installerVersion(installer.file);
+    if (
+      !releases.some((release) => release.version === version) ||
+      (installer.alternate && installerVersion(installer.alternate) !== version)
+    )
+      throw new Error("Check filenames against the releases");
+    return { ...installer, version: version! };
+  });
+  // A release can skip a platform, which then keeps its last installer.
+  // No installer from the newest release at all means the filenames were forgotten.
+  if (!downloads.some((installer) => installer.version === latest.version))
+    throw new Error("Check filenames against the latest release");
+  return { ...content, downloads, page, latest, paths, usesLaunchCopy: bootstrap };
 }
 
 export function sections(body: string) {

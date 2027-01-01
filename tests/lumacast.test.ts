@@ -37,6 +37,15 @@ test("an unsafe link, a duplicate guide or mismatched release must stop the buil
   assert.throws(() => prepare({ ...initial, releases: [invalidDate] }), /Invalid release/);
   const wrongVersion = { ...launch.downloads[0]!, file: "LumaCast-0.0.0-mac.dmg" };
   assert.throws(() => prepare({ ...initial, downloads: [wrongVersion] }), /filenames/);
+  const mixed = { ...launch.downloads[1]!, alternate: launch.downloads[0]!.file };
+  assert.throws(() => prepare({ ...initial, downloads: [mixed] }), /filenames/);
+  assert.throws(() => prepare({ ...initial, downloads: [launch.downloads[0]!] }), /latest release/);
+});
+
+test("a platform that the newest release leaves out keeps its last installer", () => {
+  const { downloads, latest } = prepare(initial);
+  const versions = Object.fromEntries(downloads.map((item) => [item.slug, item.version]));
+  assert.deepEqual(versions, { mac: "0.6.4", windows: latest.version, linux: latest.version });
 });
 
 test(

@@ -72,8 +72,8 @@
       "title": "macOS",
       "position": 1,
       "requirements": "macOS 13 or newer, Apple silicon",
-      "file": "LumaCast-0.6.6-mac.dmg",
-      "alternate": "LumaCast-0.6.6-arm64-mac.zip"
+      "file": "LumaCast-0.6.4-mac.dmg",
+      "alternate": "LumaCast-0.6.4-arm64-mac.zip"
     },
     {
       "slug": "windows",
@@ -97,7 +97,7 @@
       "title": "A steadier live stream",
       "version": "0.6.6",
       "released": "2026-12-30",
-      "changes": "The stream is encoded once, straight from the finished picture.\nLumaCast keeps the computer awake while it is live.\nPreview and Program stay side by side.\nHardware encoders get time to start before another is tried."
+      "changes": "This release is for Windows and Linux only.\nThe stream is encoded once, straight from the finished picture.\nLumaCast keeps the computer awake while it is live.\nPreview and Program stay side by side.\nHardware encoders get time to start before another is tried."
     },
     {
       "slug": "cast-0-6-5",
