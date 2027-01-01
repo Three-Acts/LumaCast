@@ -1,14 +1,16 @@
 /* eslint-disable react-refresh/only-export-components */
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../lib/class-names";
+import common from "../../text/common.json";
+import text from "../../text/ui.json";
 
 type NoticeTone = "info" | "success" | "error";
 
 /** No colour left to carry tone — the leading word does instead. */
 const TONE_WORD: Record<NoticeTone, string> = {
-  info: "Note:",
-  success: "Success:",
-  error: "Error:"
+  info: text.notice.info,
+  success: text.notice.success,
+  error: common.error
 };
 
 const TONE_ROLE: Record<NoticeTone, "status" | "alert"> = {
@@ -17,7 +19,7 @@ const TONE_ROLE: Record<NoticeTone, "status" | "alert"> = {
   error: "alert"
 };
 
-type RootProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
+type RootProps = Omit<ComponentProps<"div">, "title"> & {
   className?: string;
   tone?: NoticeTone;
   title?: ReactNode;
@@ -36,25 +38,33 @@ function Root({ tone = "info", title, children, className, ...props }: RootProps
   return (
     <div
       role={TONE_ROLE[tone]}
-      className={cn("flex flex-col gap-2xs rounded-card border border-line-strong border-l-heavy p-md text-body text-ink", className)}
+      className={cn("flex flex-col gap-2xs rounded-card border border-line-strong border-s-heavy p-md text-body text-ink", className)}
       {...props}
     >
       {title ? (
         <p className="font-medium">
-          <span className="mr-xs">{word}</span>
+          <span className="me-xs">{word}</span>
           {title}
         </p>
       ) : null}
       <div>
-        {!title && <span className="mr-2xs font-medium">{word}</span>}
+        {!title && <span className="me-2xs font-medium">{word}</span>}
         {children}
       </div>
     </div>
   );
 }
 
+const takeFocus = (element: HTMLElement | null) => element?.focus();
+
+/** Takes the place of a form that was sent, and the keyboard focus the form had. */
+function Sent(props: Pick<RootProps, "tone" | "title" | "children">) {
+  return <Root ref={takeFocus} tabIndex={-1} tone="success" className="focus-ring scroll-mt-xl self-start" {...props} />;
+}
+
 export const Notice = {
-  Root
+  Root,
+  Sent
 };
 
 export type { NoticeTone, RootProps as NoticeRootProps };

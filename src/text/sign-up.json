@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Create an account",
+    "description": "Create your account."
+  },
+  "title": "Create your {siteName} account",
+  "lede": "Your licences and downloads live here.",
+  "profileLede": "Set up your profile to manage your account.",
+  "passwordHint": "At least 8 characters.",
+  "passwordMismatch": "Passwords do not match.",
+  "emailTaken": "This address is already on file. <signIn>Sign in</signIn> or <contact>ask us for an activation link</contact> if you haven’t set a password yet. Guest orders stay separate.",
+  "submit": "Create account",
+  "haveAccount": "Already have an account?",
+  "noScript": "Creating an account needs JavaScript. Turn it on, then reload this page."
+}

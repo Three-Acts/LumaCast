@@ -2,6 +2,8 @@ import type { Product } from "@three-acts/sdk/commerce";
 import { Grid } from "../layout/grid";
 import { Card } from "../ui/card";
 import { Typography } from "../ui/typography";
+import { pagePath } from "../../content/routable";
+import text from "../../text/journal.json";
 
 type PiecesMentionedProps = {
   /** Already resolved against the live product catalog and capped (callers pass at most 3) — this component just renders them. */
@@ -16,7 +18,7 @@ export function PiecesMentioned({ products }: PiecesMentionedProps) {
 
   return (
     <div className="flex flex-col gap-xl">
-      <Typography.Eyebrow>Pieces mentioned</Typography.Eyebrow>
+      <Typography.Eyebrow>{text.article.productsTitle}</Typography.Eyebrow>
       <Grid.Root cols={3}>
         {products.map((product) => {
           const image = product.images[0];
@@ -27,7 +29,7 @@ export function PiecesMentioned({ products }: PiecesMentionedProps) {
             <Card.Product
               key={product.slug}
               title={product.title}
-              href={`/shop/${product.slug}`}
+              href={pagePath("/shop", product.slug)}
               image={image}
               price={product.price}
               compareAtPrice={product.compareAtPrice}

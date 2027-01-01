@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { ApiRequestError } from "@three-acts/sdk";
+import { localPath } from "../../lib/locale";
+import { platformMessage } from "../../lib/platform-message";
 import { authClient } from "../../lib/session";
+import { useFieldErrors } from "../../lib/use-ready";
+import common from "../../text/common.json";
+import text from "../../text/password.json";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Notice } from "../ui/notice";
@@ -8,7 +13,9 @@ import { Notice } from "../ui/notice";
 export default function PasswordForm() {
   const token = useRef<string | null>(null);
   const [state, setState] = useState<"loading" | "invalid" | "ready" | "saving" | "done">("loading");
-  const [mismatch, setMismatch] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  const [found, setFound] = useState<Record<string, string>>({});
+  const { errors, onEdit } = useFieldErrors(form, found, { password: "repeat" });
   const [error, setError] = useState("");
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("account-link", { detail: (value: string | null) => {
@@ -21,48 +28,53 @@ export default function PasswordForm() {
     event.preventDefault();
     if (!token.current || state !== "ready") return;
     const fields = new FormData(event.currentTarget);
-    if (fields.get("password") !== fields.get("repeat")) {
-      setError("");
-      setMismatch(true);
-      return;
-    }
-    setMismatch(false);
-    setState("saving");
+    const password = String(fields.get("password"));
+    const invalid = {
+      ...(password.length < 8 && { password: common.missing.newPassword }),
+      ...(password !== fields.get("repeat") && { repeat: text.mismatch })
+    };
     setError("");
+    setFound(invalid);
+    if (Object.keys(invalid).length) return;
+    setState("saving");
     try {
-      await authClient.resetPassword(token.current, String(fields.get("password")));
+      await authClient.resetPassword(token.current, password);
       token.current = null;
       setState("done");
     } catch (cause) {
       if (cause instanceof ApiRequestError && cause.code === "invalid_link") {
         token.current = null;
-        setError("This link has expired or already been used.");
+        setError(text.linkExpired);
         setState("invalid");
         return;
       }
-      setError(cause instanceof Error ? cause.message : "Please try again.");
+      setError(cause instanceof Error ? cause.message : text.saveError);
       setState("ready");
     }
   }
 
-  if (state === "loading") return <p role="status">Checking your link…</p>;
-  if (state === "invalid") return (
-    <Notice.Root tone="error">
-      {error || "Open the complete link from your email."}{" "}
-      <a className="focus-ring font-medium underline underline-offset-sm" href="/contact">Ask support for a new link</a>
-    </Notice.Root>
-  );
-  if (state === "done") return <p role="status">Your password is saved. <a className="focus-ring font-medium underline underline-offset-sm" href="/sign-in">Sign in</a></p>;
+  if (state === "loading") return <p role="status">{text.checking}</p>;
+  if (state === "invalid") {
+    // An error means the form was here, so its focus is kept.
+    const Message = error ? Notice.Sent : Notice.Root;
+    return (
+      <Message tone="error">
+        {error || text.linkIncomplete}{" "}
+        <a className="link-text font-medium" href={localPath("/contact")}>{text.newLink}</a>
+      </Message>
+    );
+  }
+  if (state === "done") return <Notice.Sent>{text.saved} <a className="link-text font-medium" href={localPath("/sign-in")}>{common.actions.signIn}</a></Notice.Sent>;
   return (
-    <form method="post" onSubmit={submit} className="flex flex-col gap-lg">
-      <Field.Root label="New password" hint="Use at least 8 characters." required>
-        <Field.Input type="password" name="password" autoComplete="new-password" required minLength={8} disabled={state === "saving"} onChange={() => setMismatch(false)} />
+    <form ref={form} method="post" onSubmit={submit} onChange={onEdit} noValidate className="flex flex-col gap-lg">
+      <Field.Root label={text.newPassword} hint={text.newPasswordHint} error={errors.password} required>
+        <Field.Input type="password" name="password" autoComplete="new-password" required minLength={8} readOnly={state === "saving"} />
       </Field.Root>
-      <Field.Root label="Confirm password" error={mismatch ? "The passwords must match." : undefined} required>
-        <Field.Input type="password" name="repeat" autoComplete="new-password" required minLength={8} disabled={state === "saving"} onChange={() => setMismatch(false)} />
+      <Field.Root label={common.fields.confirmPassword} error={errors.repeat} required>
+        <Field.Input type="password" name="repeat" autoComplete="new-password" required minLength={8} readOnly={state === "saving"} />
       </Field.Root>
-      {error && <Notice.Root tone="error">{error}</Notice.Root>}
-      <Button.Root type="submit" loading={state === "saving"}>Save password</Button.Root>
+      {error && <Notice.Root tone="error">{platformMessage(error)}</Notice.Root>}
+      <Button.Root type="submit" loading={state === "saving"}>{text.save}</Button.Root>
     </form>
   );
 }

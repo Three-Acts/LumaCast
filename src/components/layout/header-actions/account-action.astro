@@ -1,5 +1,7 @@
 ---
 import AccountLink from "../../islands/account-link";
+
+type Props = { path: string };
 ---
 
-<AccountLink client:load />
+<AccountLink client:load path={Astro.props.path} />

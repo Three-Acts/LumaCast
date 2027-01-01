@@ -3,17 +3,24 @@ import BaseLayout from "../layouts/base-layout.astro";
 import AccountPage from "../components/islands/account-page";
 import { Section } from "../components/layout/section";
 import { accountMeta } from "../page-meta/builders";
+import { localPath } from "../lib/locale";
+import text from "../text/account.json";
 ---
 
 <BaseLayout seo={accountMeta.seo}>
   <Section.Root>
     <Section.Container className="mx-auto max-w-article">
-      <Section.Header eyebrow="Account" title="Your account" />
+      <Section.Header eyebrow={text.eyebrow} title={text.title} titleAs="h1" />
       {import.meta.env.SITE_DRAFT ? (
         <p class="text-body text-ink">
-          Customer accounts are private. <a class="underline" href="/sign-in">Preview the sign-in page</a>
+          {text.draft} <a class="link-text" href={localPath("/sign-in")}>{text.draftLink}</a>
         </p>
-      ) : <AccountPage client:load />}
+      ) : (
+        <div class="min-h-screen noscript:min-h-0">
+          <AccountPage client:load />
+          <noscript><p class="text-body text-ink">{text.noScript}</p></noscript>
+        </div>
+      )}
     </Section.Container>
   </Section.Root>
 </BaseLayout>

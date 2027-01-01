@@ -10,6 +10,52 @@
  * (exactly the bug that made inverse buttons render invisible on the black
  * band — the `<a>` kept inheriting white instead of taking its own class).
  */
+/* Help for a form whose script never arrives. It takes no space until it shows,
+   and with JavaScript off the form's own message covers it. */
+@keyframes reveal-help {
+  to {
+    max-height: 100%;
+    visibility: visible;
+  }
+}
+
+/* A cart that may hold items is drawn by script. Until then the page says it is loading, and the footer waits out of sight so it isn't seen to move. */
+@keyframes reveal-footer {
+  to {
+    visibility: visible;
+  }
+}
+
+@layer components {
+  html[data-cart-pending] footer {
+    visibility: hidden;
+    animation: reveal-footer 0s 8s forwards;
+  }
+
+  html[data-cart-pending] .when-cart-empty,
+  html:not([data-cart-pending]) .while-cart-loads {
+    display: none;
+  }
+
+  .stalled-help {
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    animation: reveal-help 0s 8s forwards;
+  }
+
+  /* Start the wait only once the form has been on screen. */
+  [data-awaits-view]:not([data-seen]) .stalled-help {
+    animation: none;
+  }
+
+  @media (scripting: none) {
+    .stalled-help {
+      display: none;
+    }
+  }
+}
+
 @layer base {
   :root {
     color: var(--color-ink);
@@ -18,6 +64,12 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --default-transition-duration: 0s;
+    }
   }
 
   body {
@@ -30,6 +82,8 @@
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     letter-spacing: var(--tracking-ui);
+    /* Published titles, names and links can be one long unbroken word. */
+    overflow-wrap: anywhere;
   }
 
   a {
@@ -50,18 +104,166 @@
 }
 
 /*
- * Shared focus-visible ring. Applied by every interactive UI-kit component
- * instead of each one re-declaring outline styles, so the recipe (color,
- * width, offset) only lives in one place — see the focus ring tokens in
- * theme.css. Never fires on a plain mouse `:focus` — keyboard/AT only.
+ * The shared states: keyboard focus, what you point at, and where you are.
+ * What you point at fills with ink, and where you are carries a square. Neither is ever an underline.
+ *
+ *   focus-ring   any control; link-text and link-plain include it. Keyboard only.
+ *   link-text    a link or a small action in a sentence: a hairline that rises to fill the words.
+ *   link-plain   a link its place explains: menus, footer, breadcrumb, contact details.
+ *   link-mark    added to link-plain in a menu: the square beside the page with aria-current.
+ *   link-choice  added to link-plain in filters and tabs: a box around what you point at, as the chosen one is filled.
+ *   keyline      a filled button, which can't fill again: a white line appears inside it.
+ *   fills        a white button or row: it fills, and stays filled on its own page.
+ *   frame        hover:frame active:frame on a card, or a chosen or wrong field: a second hairline outside the first, so nothing moves.
  */
 @layer utilities {
-  .focus-ring {
+  .focus-ring,
+  .link-text,
+  .link-plain {
     outline: none;
   }
 
-  .focus-ring:focus-visible {
+  .focus-ring:focus-visible,
+  .link-text:focus-visible,
+  .link-plain:focus-visible {
     outline: var(--focus-ring-width) solid var(--color-focus-ring);
     outline-offset: var(--focus-ring-offset);
+  }
+
+  /* On a black band, a white line around the black one is what shows. */
+  .bg-ink :is(.focus-ring, .link-text, .link-plain):focus-visible {
+    box-shadow: 0 0 0 calc(var(--focus-ring-offset) + 2 * var(--focus-ring-width)) var(--color-surface);
+  }
+
+  .link-text,
+  .link-plain {
+    --fill: var(--color-ink);
+    --on-fill: var(--color-surface);
+    --bleed: var(--spacing-3xs);
+    --at-rest: 0;
+    /* The fill reaches past the words without moving them. */
+    margin-inline: calc(-1 * var(--bleed));
+    padding-inline: var(--bleed);
+    background: linear-gradient(var(--fill), var(--fill)) bottom / 100% var(--at-rest) no-repeat;
+    transition-property: background-size, color;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--state-ease);
+  }
+
+  .link-text {
+    --at-rest: var(--state-rule);
+    /* In a column, the line is as long as the words. */
+    width: fit-content;
+  }
+
+  .link-plain {
+    --bleed: var(--spacing-2xs);
+  }
+
+  .link-text:active:not(:disabled, [aria-disabled="true"]),
+  .link-plain:active:not(:disabled, [aria-disabled="true"]),
+  .link-choice[aria-current],
+  .link-choice[aria-selected="true"] {
+    background-size: 100% 100%;
+    color: var(--on-fill);
+  }
+
+  @media (hover: hover) {
+    .link-text:hover:not(:disabled, [aria-disabled="true"]),
+    .link-plain:hover:not(:disabled, [aria-disabled="true"], .link-choice) {
+      background-size: 100% 100%;
+      color: var(--on-fill);
+    }
+
+    .link-choice:hover:not([aria-current], [aria-selected="true"], :focus-visible) {
+      outline: var(--state-rule) solid var(--fill);
+      outline-offset: calc(-1 * var(--state-rule));
+    }
+  }
+
+  /* Forced colours would drop the fill, so it takes the visitor's own colours instead. */
+  @media (forced-colors: active) {
+    .link-text,
+    .link-plain {
+      --fill: LinkText;
+      --on-fill: Canvas;
+      forced-color-adjust: none;
+      color: LinkText;
+    }
+
+    .focus-ring,
+    .link-text,
+    .link-plain {
+      --color-focus-ring: Highlight;
+    }
+  }
+
+  /* A ghost button: the clear border keeps the tap area, and the rule stays under the words. */
+  .link-action {
+    padding-block: 0;
+    border-color: transparent;
+    border-block-width: var(--spacing-xs);
+    border-inline-width: 0;
+    background-clip: padding-box;
+  }
+
+  .link-mark {
+    position: relative;
+  }
+
+  .link-mark[aria-current]::before {
+    content: "";
+    position: absolute;
+    inset-inline-end: 100%;
+    top: 50%;
+    width: var(--state-mark);
+    height: var(--state-mark);
+    background: var(--fill);
+    translate: 0 -50%;
+  }
+
+  .keyline {
+    transition-property: box-shadow;
+  }
+
+  .keyline:active:not(:disabled, [aria-disabled="true"]) {
+    box-shadow: var(--state-keyline);
+  }
+
+  .fills:active:not(:disabled, [aria-disabled="true"]),
+  .fills[aria-current] {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  @media (hover: hover) {
+    .keyline:hover:not(:disabled, [aria-disabled="true"]) {
+      box-shadow: var(--state-keyline);
+    }
+
+    .fills:hover:not(:disabled, [aria-disabled="true"]) {
+      background: var(--color-ink);
+      color: var(--color-surface);
+    }
+  }
+
+  /* Forced colours paint every button alike, so each takes the visitor's own colours for a selection. */
+  @media (forced-colors: active) {
+    :is(.keyline, .fills):is(:hover, :active, [aria-current]):not(:disabled, [aria-disabled="true"]) {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      box-shadow: none;
+      color: HighlightText;
+    }
+  }
+}
+
+/* In the text colour around it. On a black band that is white, and it stands apart from the white card to be seen. */
+@utility frame {
+  outline: var(--state-rule) solid currentColor;
+
+  .bg-ink & {
+    outline-offset: var(--state-gap);
   }
 }

@@ -4,6 +4,7 @@ import type { CmsRecord } from "@three-acts/sdk/cms";
 import type { RedirectRule } from "@three-acts/sdk/content";
 import type { Plugin } from "vite";
 import type { ContentEnvironment } from "./source";
+import { patientFetch } from "./patient-fetch";
 
 export type StagingSnapshot = {
   site: string;
@@ -11,6 +12,10 @@ export type StagingSnapshot = {
   media?: Record<string, string>;
   collections: Record<string, CmsRecord[]>;
   redirects: RedirectRule[];
+  /** The live site's address, for canonical links. Older APIs omit it. */
+  productionUrl?: string | null;
+  /** Built to preview one record. Never indexed. */
+  preview?: boolean;
 };
 
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
@@ -35,7 +40,7 @@ export async function readStaging(env: ContentEnvironment & { STAGING_CONTENT_SE
   const origin = env.API_ORIGIN?.replace(/\/+$/, "");
   // The SDK rejects non-HTTPS origins (except loopback) and refuses redirects.
   if (!origin || URL.parse(origin)?.origin !== origin) throw new Error("Set API_ORIGIN to the trusted API origin without a path.");
-  const { apiFetch } = createApiClient({ baseUrl: origin + "/api", workspace, site });
+  const { apiFetch } = createApiClient({ baseUrl: origin + "/api", workspace, site, fetch: patientFetch() });
   const snapshot = await apiFetch<StagingSnapshot>("/site/staging", {
     credentials: "omit", cache: "no-store", headers: {
       "x-staging-secret": secret,

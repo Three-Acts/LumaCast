@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { ApiRequestError } from "@three-acts/sdk";
 import { shopApiPaths, type AcceptedQuote, type QuoteChangeDetails, type QuoteRequest, type QuoteResponse } from "@three-acts/sdk/commerce";
 import { apiFetch } from "../../lib/api-client";
+import text from "../../text/cart.json";
 
 export const SHIPPING_METHOD = "domestic";
 
@@ -18,7 +19,7 @@ function ready(quote: QuoteResponse, change?: PriceReview): Extract<QuoteState, 
   if (!/^[a-f0-9]{64}$/.test(quote?.revision) || !/^[A-Z]{3}$/.test(quote?.currency) ||
       !Array.isArray(quote.pricedLines) || !Number.isSafeInteger(totalMinor) || totalMinor < 0 ||
       total !== totalMinor / 100 || quote.currency !== quote.breakdown.currency) {
-    return { status: "error", message: "We couldn’t verify the store’s prices. Please try again." };
+    return { status: "error", message: text.summary.unverified };
   }
   const acceptedQuote = { revision: quote.revision, currency: quote.currency, totalMinor };
   return { status: "ready", quote, acceptedQuote, change };
@@ -62,7 +63,7 @@ export function useCartQuote(
             const previous = previousQuote.current;
             if (previous && !change) {
               if (cartChanged(previous.quote, quote)) {
-                state.change = { previous: previous.quote, quote, discountRemoved: false, cartChanged: true, confirmLabel: "Confirm updated cart" };
+                state.change = { previous: previous.quote, quote, discountRemoved: false, cartChanged: true, confirmLabel: text.review.confirmCart };
               } else if (previous.body === request.body && previous.quote.revision !== quote.revision) {
                 state.change = priceReview(previous.quote, quote);
               }
@@ -77,7 +78,7 @@ export function useCartQuote(
           const unavailable = error instanceof ApiRequestError && error.code === "payment_unavailable";
           const message = error instanceof ApiRequestError && error.kind === "api" && (unavailable || (error.status ?? 500) < 500)
             ? error.message
-            : "The store didn’t respond with a total. Try again in a moment.";
+            : text.summary.noResponse;
           setSettled({ request, state: { status: "error", message, unavailable } });
         }
       }
@@ -106,7 +107,7 @@ export function useCartQuote(
         if (removed || active.current !== request) return;
         replacement.current = undefined;
         setSettled({ request, state: {
-          status: "error", message: "We couldn’t remove the old discount. Review your cart and try again."
+          status: "error", message: text.summary.oldDiscount
         } });
       });
     } else {
@@ -123,7 +124,7 @@ export function useCartQuote(
 
 function priceReview(previous: QuoteResponse, quote: QuoteResponse, discountRemoved = false): PriceReview {
   const sameTotal = quote.currency === previous.currency && quote.breakdown.total === previous.breakdown.total;
-  return { previous, quote, discountRemoved, confirmLabel: sameTotal ? "Confirm updated prices" : "Confirm new total" };
+  return { previous, quote, discountRemoved, confirmLabel: sameTotal ? text.review.confirmPrices : text.review.confirmTotal };
 }
 
 function cartChanged(previous: QuoteResponse, quote: QuoteResponse): boolean {

@@ -1,13 +1,16 @@
 import type { OrderPaymentStatus, OrderStatus, PaymentMethod } from "@three-acts/sdk/commerce";
+import { fill } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/order.json";
 import { Badge, type BadgeTone } from "../ui/badge";
 
 const STATUS_LABEL: Record<OrderStatus, string> = {
-  pending: "Pending",
-  paid: "Paid",
-  fulfilled: "Fulfilled",
-  shipped: "Shipped",
-  refunded: "Refunded",
-  cancelled: "Cancelled"
+  pending: common.status.pending,
+  paid: common.status.paid,
+  fulfilled: common.status.fulfilled,
+  shipped: common.status.shipped,
+  refunded: common.status.refunded,
+  cancelled: common.status.cancelled
 };
 
 const STATUS_TONE: Record<OrderStatus, BadgeTone> = {
@@ -20,12 +23,12 @@ const STATUS_TONE: Record<OrderStatus, BadgeTone> = {
 };
 
 const PAYMENT_LABEL: Record<OrderPaymentStatus, string> = {
-  awaiting: "Awaiting payment",
-  authorized: "Authorized",
-  paid: "Paid",
-  partially_refunded: "Partially refunded",
-  refunded: "Refunded",
-  failed: "Failed"
+  awaiting: text.status.awaitingPayment,
+  authorized: text.status.authorized,
+  paid: common.status.paid,
+  partially_refunded: common.status.partiallyRefunded,
+  refunded: common.status.refunded,
+  failed: text.status.failed
 };
 
 const PAYMENT_TONE: Record<OrderPaymentStatus, BadgeTone> = {
@@ -38,12 +41,12 @@ const PAYMENT_TONE: Record<OrderPaymentStatus, BadgeTone> = {
 };
 
 export function OrderStatusBadge({ status, simulated }: { status: OrderStatus; simulated?: boolean }) {
-  return <Badge.Root tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}{simulated && " · Demo"}</Badge.Root>;
+  return <Badge.Root tone={STATUS_TONE[status]}>{simulated ? fill(text.status.demo, { status: STATUS_LABEL[status] }) : STATUS_LABEL[status]}</Badge.Root>;
 }
 
 type PaymentBadgeProps = { paymentStatus: OrderPaymentStatus; paymentMethod: PaymentMethod; simulated?: boolean };
 
 export function PaymentStatusBadge({ paymentStatus, paymentMethod, simulated }: PaymentBadgeProps) {
-  const label = paymentStatus === "awaiting" && paymentMethod === "eft" ? "Awaiting EFT" : PAYMENT_LABEL[paymentStatus];
-  return <Badge.Root tone={PAYMENT_TONE[paymentStatus]}>{simulated ? `${label} · Demo` : label}</Badge.Root>;
+  const label = paymentStatus === "awaiting" && paymentMethod === "eft" ? text.status.awaitingEft : PAYMENT_LABEL[paymentStatus];
+  return <Badge.Root tone={PAYMENT_TONE[paymentStatus]}>{simulated ? fill(text.status.demo, { status: label }) : label}</Badge.Root>;
 }

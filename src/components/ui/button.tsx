@@ -3,6 +3,7 @@ import { Button as BaseButton } from "@base-ui-components/react/button";
 import type { AnchorHTMLAttributes, ComponentProps, ReactNode } from "react";
 import { cn } from "../../lib/class-names";
 import { cv } from "../../lib/component-variants";
+import { localPath } from "../../lib/locale";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
 type ButtonSize = "sm" | "md" | "lg";
@@ -13,18 +14,18 @@ const FOCUS = "focus-ring";
 const buttonVariants = cv({
   base: [
     FOCUS,
-    "inline-flex items-center justify-center gap-xs whitespace-nowrap rounded-control border text-body font-medium tracking-ui no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-disabled aria-disabled:cursor-not-allowed aria-disabled:opacity-disabled"
+    "inline-flex items-center justify-center gap-xs whitespace-nowrap rounded-control border text-center text-body font-medium tracking-ui transition-colors disabled:cursor-not-allowed disabled:opacity-disabled aria-disabled:cursor-not-allowed aria-disabled:opacity-disabled"
   ],
   variants: {
     variant: {
       // black fill / white text — the primary call to action.
-      primary: ["border-ink bg-ink text-surface hover:bg-surface hover:text-ink"],
+      primary: ["border-ink bg-ink text-surface keyline"],
       // white fill / black border+text — the standard secondary action.
-      secondary: ["border-line-strong bg-surface text-ink hover:bg-ink hover:text-surface"],
-      // no border/fill, underlined text — low-emphasis actions.
-      ghost: ["border-transparent bg-transparent text-ink underline decoration-hairline underline-offset-md hover:no-underline"],
+      secondary: ["border-line-strong bg-surface text-ink fills"],
+      // no border/fill, a hairline under the words — low-emphasis actions.
+      ghost: ["link-text link-action text-ink"],
       // white fill / black text with a white border — for black bands.
-      inverse: ["border-surface bg-surface text-ink hover:bg-ink hover:text-surface"]
+      inverse: ["border-surface bg-surface text-ink fills"]
     },
     size: {
       sm: ["px-md py-xs"],
@@ -51,10 +52,10 @@ function Spinner({ size }: { size: ButtonSize }) {
   );
 }
 
-/** The trailing "↗" glyph used by `icon="arrow"`. */
-function ArrowIcon() {
+/** The trailing "↗" glyph used by `icon="arrow"`. It points the other way in a right-to-left language. */
+export function ArrowIcon() {
   return (
-    <span aria-hidden="true">
+    <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
       ↗
     </span>
   );
@@ -82,6 +83,7 @@ function Root({ children, className, variant = "primary", size = "md", loading =
     <BaseButton
       className={cn(buttonVariants({ variant, size }), className)}
       disabled={disabled || loading}
+      focusableWhenDisabled={loading}
       aria-busy={loading || undefined}
       {...props}
     >
@@ -103,10 +105,11 @@ type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   icon?: ButtonIcon;
 };
 
-/** The anchor-tag twin of `Button.Root`, styled identically, for real navigation. */
-function Link({ children, className, variant = "primary", size = "md", loading = false, icon, ...props }: LinkProps) {
+/** The anchor-tag twin of `Button.Root`, styled identically, for real navigation. Pass one of the site's own paths without a language. */
+function Link({ children, className, variant = "primary", size = "md", loading = false, icon, href, ...props }: LinkProps) {
   return (
     <a
+      href={href && localPath(href)}
       className={cn(buttonVariants({ variant, size }), loading && "pointer-events-none", className)}
       aria-disabled={loading || undefined}
       aria-busy={loading || undefined}

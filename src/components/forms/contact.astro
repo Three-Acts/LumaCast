@@ -1,5 +1,6 @@
 ---
+import { loadSiteName } from "../../content/loaders";
 import ContactForm from "../islands/contact-form";
 ---
 
-<ContactForm client:visible />
+<ContactForm siteName={await loadSiteName()} client:idle />

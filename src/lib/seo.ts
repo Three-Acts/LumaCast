@@ -1,9 +1,10 @@
 import { applyTitleTemplate } from "@three-acts/sdk/cms";
 import type { SiteSettings } from "@three-acts/sdk/content";
-import { site } from "../site";
+import { canonicalOrigin, site } from "../site";
 import type { SeoMetadata } from "../page-meta/types";
 import { mediaUrl, projectMediaUrl } from "./media";
 import { journalImageRecord } from "../content/journal";
+import { localPath, siteLanguage } from "./locale";
 
 const mediaProperties = new Set(["image", "logo", "thumbnailUrl", "contentUrl", "embedUrl"]);
 
@@ -42,6 +43,24 @@ export function openGraphLocale(tag: string): string | undefined {
   return region ? `${language}_${region}` : undefined;
 }
 
+/** The address search engines should index: the page itself once it can be read in this language, otherwise the original. */
+export function indexedUrl(path: string, languages: readonly string[] = []): string {
+  return absolute(languages.includes(siteLanguage) ? localPath(path) : path, canonicalOrigin);
+}
+
+/** One entry for each language a page can be read in, the default one first. Empty when there is only one. */
+export function pageAlternates(
+  { canonicalPath, languages = [] }: Pick<SeoMetadata, "canonicalPath" | "languages">, settings: { defaultLocale: string; languages: string[] }
+) {
+  const readable = settings.languages.filter((language) => languages.includes(language));
+  const original = absolute(canonicalPath, canonicalOrigin);
+  return readable.length ? [
+    { language: settings.defaultLocale, url: original },
+    ...readable.map((language) => ({ language, url: absolute(localPath(canonicalPath, language), canonicalOrigin) })),
+    { language: "x-default", url: original }
+  ] : [];
+}
+
 export type ResolvedSeo = {
   title: string;
   description: string;
@@ -76,7 +95,10 @@ export type ResolvedSeo = {
  * Structured data doubles as AEO (answer-engine optimization): AI search
  * crawlers read JSON-LD to understand and cite pages.
  */
-export function resolveSeo(seo: SeoMetadata, siteSettings: SiteSettings, locale = siteSettings.locale): ResolvedSeo {
+export function resolveSeo(seo: SeoMetadata, siteSettings: SiteSettings & { defaultLocale?: string }): ResolvedSeo {
+  const { locale } = siteSettings;
+  // A page that hasn't been translated still reads in the original language.
+  const inLanguage = !siteLanguage || (seo.translated ?? seo.languages)?.includes(siteLanguage) ? locale : siteSettings.defaultLocale ?? locale;
   const siteName = siteSettings.siteName || site.name;
   const description = seo.description || siteSettings.defaultMetaDescription || site.description;
   const defaultImage = mediaUrl(siteSettings.defaultOgImage?.src);
@@ -84,7 +106,7 @@ export function resolveSeo(seo: SeoMetadata, siteSettings: SiteSettings, locale 
   const twitter = siteSettings.twitterHandle || site.twitter;
   const type = seo.type ?? "website";
 
-  const canonical = absolute(seo.canonicalPath, site.url);
+  const canonical = indexedUrl(seo.canonicalPath, seo.languages);
   const record = journalImageRecord(seo.journalImage);
   const image = (record ? projectMediaUrl(record, seo.image) : mediaUrl(seo.image)) ?? defaultImage;
   const title = applyTitleTemplate(siteSettings.titleTemplate, seo.title);
@@ -105,36 +127,36 @@ export function resolveSeo(seo: SeoMetadata, siteSettings: SiteSettings, locale 
     headline: seo.title,
     description,
     url: canonical,
-    inLanguage: locale,
-    isPartOf: { "@type": "WebSite", name: siteName, url: site.url }
+    inLanguage,
+    isPartOf: { "@type": "WebSite", name: siteName, url: canonicalOrigin }
   };
 
   const structuredData: Record<string, unknown>[] = [
     {
       "@type": "Organization",
       name: siteName,
-      url: site.url,
+      url: canonicalOrigin,
       logo: defaultImage
     },
     {
       "@type": "WebSite",
-      inLanguage: siteSettings.locale,
+      inLanguage,
       name: siteName,
-      url: site.url,
+      url: canonicalOrigin,
       description: siteSettings.defaultMetaDescription || site.description
     },
     // Sitewide schema markup (site-settings' own `schemaMarkup` field) merges
     // into every page's graph — e.g. an Organization/LocalBusiness node with
     // richer fields than the two generic ones above.
     ...asObjectArray(siteSettings.schemaMarkup).map(entry =>
-      entry["@type"] === "WebSite" ? { ...entry, inLanguage: siteSettings.locale } : entry)
+      entry["@type"] === "WebSite" ? { ...entry, inLanguage } : entry)
   ];
 
   if (seo.structuredData) {
     const extra = Array.isArray(seo.structuredData) ? seo.structuredData : [seo.structuredData];
     structuredData.push(...extra.map((entry, index) => {
-      const page = index === 0 ? { ...primaryEntity, ...entry, inLanguage: locale } : entry;
-      return page["@type"] === "WebSite" ? { ...page, inLanguage: siteSettings.locale } : page;
+      const page = index === 0 ? { ...primaryEntity, ...entry, inLanguage } : entry;
+      return page["@type"] === "WebSite" ? { ...page, inLanguage } : page;
     }));
   } else {
     structuredData.push(primaryEntity);

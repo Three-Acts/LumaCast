@@ -1,3 +1,4 @@
+import { listBookingPages, showsDemoBookings } from "./bookings";
 import { LEGACY_SITE_FEATURES, parseSiteFeatures, type SiteFeature } from "@three-acts/sdk";
 
 const demoPresets = {
@@ -56,6 +57,9 @@ export const siteCapabilities = typeof __THREE_ACTS_SITE_CAPABILITIES__ === "und
   ? defaultDemoCapabilities
   : configureSiteCapabilities(__THREE_ACTS_SITE_CAPABILITIES__, "Built site profile");
 
+/** The booking pages in this build, the list of them first. */
+export const bookingPages = siteCapabilities.forms ? listBookingPages(import.meta.env?.SITE_DEMO_BOOKINGS) : [];
+
 // These pages live outside src/pages so their routes and islands never enter
 // the static manifest when the corresponding capability is disabled.
 type OptionalRoute = readonly [pattern: string, file: string];
@@ -82,6 +86,7 @@ const routeCapabilities = ["auth", "commerce"] as const;
 
 export function getOptionalRoutes(capabilities: SiteCapabilities, env: Record<string, string | undefined> = {}): OptionalRoute[] {
   const routes: OptionalRoute[] = routeCapabilities.flatMap((feature) => capabilities[feature] ? optionalRoutes[feature] : []);
+  if (capabilities.forms) routes.push(...listBookingPages(showsDemoBookings(env)).map(({ path, file }): OptionalRoute => [path, file]));
   // A local training pilot targets one named website, even when builds share an environment.
   const workspace = env.PUBLIC_WORKSPACE?.trim();
   const site = env.PUBLIC_SITE?.trim() || "main";

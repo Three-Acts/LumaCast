@@ -1,12 +1,19 @@
-import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
+import { useId, useRef, useState, type SubmitEvent } from "react";
 import { INQUIRY_BRIEF_MAX_BYTES, validateInquiryBrief } from "@three-acts/sdk/forms";
 import { useFormSubmission } from "@three-acts/sdk/forms/react";
-import { recordFormConversion } from "../../lib/analytics-events";
+import { recordFormSubmit } from "../../lib/analytics-events";
 import { apiFetch } from "../../lib/public-api-client";
 import { site } from "../../site";
+import { useFieldErrors, useReadyForm } from "../../lib/use-ready";
+import { noScriptHelp, stalledHelp } from "../../lib/form-help";
+import { platformMessage } from "../../lib/platform-message";
+import { fill } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/forms.json";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Notice } from "../ui/notice";
+import { StalledHelp } from "../ui/stalled-help";
 
 type BriefSelection = ReturnType<typeof validateInquiryBrief> | "reading" | null;
 
@@ -14,7 +21,7 @@ type BriefSelection = ReturnType<typeof validateInquiryBrief> | "reading" | null
 function readBrief(file: File): Promise<BriefSelection> {
   const { name, size, type } = file;
   if (!size || size > INQUIRY_BRIEF_MAX_BYTES) {
-    return Promise.resolve({ ok: false, message: "Choose a non-empty PDF up to 512 KiB." });
+    return Promise.resolve({ ok: false, message: text.inquiry.briefInvalid });
   }
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -37,8 +44,8 @@ function readBrief(file: File): Promise<BriefSelection> {
  * `consent` optional, though every agency lead worth following up on will
  * have a company). The `<form>` itself is the bordered module.
  */
-export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
-  const { status, errors, message, submit, reset } = useFormSubmission({ apiFetch });
+export function InquiryForm({ siteName, allowBrief = false }: { siteName: string; allowBrief?: boolean }) {
+  const { status, errors: found, message, submit, reset } = useFormSubmission({ apiFetch });
   const [company, setCompany] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -50,11 +57,20 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
   const picker = useRef<HTMLInputElement>(null);
   const sending = status === "submitting";
   const preview = import.meta.env?.SITE_READ_ONLY;
+  const { form, ready } = useReadyForm((value, checked) => {
+    setCompany(value("company"));
+    setName(value("name"));
+    setEmail(value("email"));
+    setPhone(value("phone"));
+    setBody(value("message"));
+    setWebsite(value("website"));
+    setConsent(checked("consent"));
+    // A file chosen early is still in the field, but has not been read.
+    const file = picker.current?.files?.[0];
+    if (file) void selectBrief(file);
+  });
+  const { errors, onEdit } = useFieldErrors(form, found);
   const previewHint = useId();
-
-  useEffect(() => {
-    if (errors.brief) picker.current?.focus();
-  }, [errors.brief]);
 
   async function selectBrief(file?: File) {
     if (errors.brief) reset();
@@ -64,7 +80,7 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
     }
     setBrief("reading");
     const selection = await readBrief(file).catch(() => ({
-      ok: false as const, message: "Couldn’t read this file. Remove it and choose it again."
+      ok: false as const, message: text.inquiry.briefUnreadable
     }));
     // Replacement and removal both supersede any pending read.
     if (picker.current?.files?.[0] === file) setBrief(selection);
@@ -82,7 +98,7 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
       ...(brief && { brief: brief.value })
     });
     if (ok) {
-      recordFormConversion("enquiry_submitted", website);
+      recordFormSubmit("inquiry", website);
       setCompany("");
       setName("");
       setEmail("");
@@ -95,33 +111,37 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
 
   if (status === "success") {
     return (
-      <Notice.Root tone="success" title="Enquiry sent">
-        Thanks for telling us about your studio. {site.replies.agency}
-      </Notice.Root>
+      <Notice.Sent title={text.inquiry.sentTitle}>
+        {text.inquiry.sent} {site.replies.agency}
+      </Notice.Sent>
     );
   }
 
   return (
     <form
+      data-form="inquiry"
+      ref={form}
+      method="post"
       onSubmit={handleSubmit}
+      onChange={onEdit}
       noValidate
       className="flex flex-col gap-lg border border-line-strong rounded-card bg-surface p-xl desktop:p-2xl"
     >
-      {preview && <p id={previewHint} className="text-small text-ink">Sending is disabled in this read-only preview.</p>}
-      <Field.Root label="Company" hint="Your agency or studio name" error={errors.company}>
+      {preview && <p id={previewHint} className="text-small text-ink">{text.previewNote}</p>}
+      <Field.Root label={text.inquiry.company} hint={text.inquiry.companyHint} error={errors.company}>
         <Field.Input
           name="company"
-          disabled={sending}
+          readOnly={sending}
           autoComplete="organization"
           value={company}
           onChange={(event) => setCompany(event.target.value)}
         />
       </Field.Root>
 
-      <Field.Root label="Name" error={errors.name} required>
+      <Field.Root label={common.fields.name} error={errors.name} required>
         <Field.Input
           name="name"
-          disabled={sending}
+          readOnly={sending}
           autoComplete="name"
           required
           value={name}
@@ -129,11 +149,11 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
         />
       </Field.Root>
 
-      <Field.Root label="Email" error={errors.email} required>
+      <Field.Root label={common.fields.email} error={errors.email} required>
         <Field.Input
           type="email"
           name="email"
-          disabled={sending}
+          readOnly={sending}
           autoComplete="email"
           required
           value={email}
@@ -141,24 +161,24 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
         />
       </Field.Root>
 
-      <Field.Root label="Phone" hint="Optional" error={errors.phone}>
+      <Field.Root label={common.fields.phone} hint={common.fields.optional} error={errors.phone}>
         <Field.Input
           type="tel"
           name="phone"
-          disabled={sending}
+          readOnly={sending}
           autoComplete="tel"
           value={phone}
           onChange={(event) => setPhone(event.target.value)}
         />
       </Field.Root>
 
-      <Field.Root label="Message" error={errors.message} required>
+      <Field.Root label={common.fields.message} error={errors.message} required>
         <Field.Textarea
           name="message"
-          disabled={sending}
+          readOnly={sending}
           rows={5}
           required
-          placeholder="Roughly how many client sites a year, and what you're building today — the more detail, the faster we can reply."
+          placeholder={text.inquiry.messagePlaceholder}
           value={body}
           onChange={(event) => setBody(event.target.value)}
         />
@@ -166,11 +186,9 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
 
       {allowBrief && (
         <Field.Root
-          label="Project brief"
+          label={text.inquiry.brief}
           className="min-w-0"
-          hint={preview
-            ? "Optional PDF up to 512 KiB. The file stays on this device in preview."
-            : "Optional PDF up to 512 KiB. Only our enquiry team can download it. We keep it until we delete your enquiry."}
+          hint={preview ? text.inquiry.briefPreviewHint : text.inquiry.briefHint}
           error={brief && brief !== "reading" && !brief.ok ? brief.message : errors.brief}
         >
           <Field.Input
@@ -179,7 +197,7 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
             name="brief"
             accept=".pdf,application/pdf"
             disabled={sending}
-            className="min-w-0 truncate py-xs file:mr-sm file:cursor-pointer file:font-medium file:underline"
+            className="min-w-0 truncate py-xs file:me-sm file:cursor-pointer file:px-3xs file:border-b file:border-line-strong file:font-medium hover:file:bg-ink hover:file:text-surface"
             onChange={(event) => void selectBrief(event.currentTarget.files?.[0])}
           />
           {brief && (
@@ -195,7 +213,7 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
                 picker.current?.focus();
               }}
             >
-              Remove file
+              {text.inquiry.removeBrief}
             </Button.Root>
           )}
         </Field.Root>
@@ -214,18 +232,24 @@ export function InquiryForm({ allowBrief = false }: { allowBrief?: boolean }) {
       />
 
       <Field.Checkbox
-        label={`I consent to ${site.name} storing these details to respond to this enquiry.`}
+        label={fill(text.inquiry.consent, { siteName })}
+        name="consent"
         checked={consent}
         disabled={sending}
         onChange={(event) => setConsent(event.target.checked)}
       />
 
-      <Button.Root type="submit" loading={sending || brief === "reading"} disabled={preview}
-        aria-describedby={preview ? previewHint : undefined} className="w-fit disabled:hover:bg-ink disabled:hover:text-surface">
-        Send enquiry
+      <Button.Root type="submit" loading={sending || brief === "reading"} disabled={preview || !ready}
+        aria-describedby={preview ? previewHint : undefined} className="w-fit">
+        {text.sendEnquiry}
       </Button.Root>
 
-      {status === "error" && message && <Notice.Root tone="error">{message}</Notice.Root>}
+      {!preview && <noscript>{noScriptHelp(site.email)}</noscript>}
+      {!preview && !ready && (
+        <StalledHelp>{stalledHelp(site.email)}</StalledHelp>
+      )}
+
+      {status === "error" && message && <Notice.Root tone="error">{platformMessage(message)}</Notice.Root>}
     </form>
   );
 }

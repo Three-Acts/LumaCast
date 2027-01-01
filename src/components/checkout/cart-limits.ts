@@ -1,8 +1,11 @@
 import { isPurchasable, MAX_CART_LINES, MAX_CART_QUANTITY, type CartMutationResult, type CartPersistence, type Product } from "@three-acts/sdk/commerce";
+import { formatCount } from "../../lib/format";
+import { fill } from "../../lib/text";
+import text from "../../text/cart.json";
 
 type Stock = Pick<Product, "availability" | "inventory">;
 
-export const lineLimitMessage = `One checkout can include up to ${MAX_CART_LINES} different items. Remove an item to add another.`;
+export const lineLimitMessage = formatCount(text.limits.differentItems, MAX_CART_LINES);
 
 /** Prefer the existing local recovery notice and the member's single save action. */
 export function addRejectionMessage(
@@ -12,9 +15,9 @@ export function addRejectionMessage(
   if (reason !== "conflict") return "";
   if (saveTarget === "browser" && persistence === "conflict") return "";
   if (saveTarget === "member" && persistence !== "saved") {
-    return "We couldn’t add this item. Check the saved cart notice above before trying again.";
+    return text.limits.notAdded;
   }
-  return "Your cart changed. Review it before adding this item again.";
+  return text.limits.cartChanged;
 }
 
 export function unitLimit(product: Stock): number {
@@ -24,8 +27,8 @@ export function unitLimit(product: Stock): number {
 
 export function fullCartMessage(product: Stock): string {
   const count = unitLimit(product);
-  if (count === MAX_CART_QUANTITY) return `You’ve reached the limit of ${count} per order.`;
-  if (count === 1) return "The last available unit is in your cart.";
-  if (count === 2) return "Both available units are in your cart.";
-  return `All ${count} available units are in your cart.`;
+  if (count === MAX_CART_QUANTITY) return fill(text.limits.perOrder, { count });
+  if (count === 1) return text.limits.lastUnit;
+  if (count === 2) return text.limits.bothUnits;
+  return formatCount(text.limits.allUnits, count);
 }

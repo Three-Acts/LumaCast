@@ -1,0 +1,26 @@
+---
+import type { bookMeta } from "../../page-meta";
+import BaseLayout from "../../layouts/base-layout.astro";
+import { bookingPages } from "../../site-capabilities";
+import formsText from "../../text/forms.json";
+import ConfiguredForm from "../forms/configured.astro";
+import { Section } from "../layout/section";
+
+type Props = { meta: Awaited<ReturnType<typeof bookMeta>>; text: { eyebrow: string; title: string; lede: string } };
+const { meta, text } = Astro.props;
+const forms = bookingPages.find(({ path }) => path === meta.path)?.forms ?? [];
+---
+
+<BaseLayout seo={meta.seo}>
+  <Section.Root>
+    <Section.Container>
+      <div class="grid gap-x-gap gap-y-gap-y min-landscape:grid-cols-2">
+        <Section.Header eyebrow={text.eyebrow} title={text.title} titleAs="h1" lede={text.lede} className="mb-0 self-start desktop:mb-0" />
+        <div class="flex min-w-0 flex-col gap-gap">
+          {forms.map((id) => <ConfiguredForm id={id} />)}
+          {import.meta.env.SITE_DEMO_BOOKINGS && <p class="text-small text-ink">{formsText.booking.example}</p>}
+        </div>
+      </div>
+    </Section.Container>
+  </Section.Root>
+</BaseLayout>

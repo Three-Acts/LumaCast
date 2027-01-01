@@ -8,6 +8,9 @@ import { Breadcrumb } from "../../components/ui/breadcrumb";
 import { Card } from "../../components/ui/card";
 import { EmptyState } from "../../components/ui/empty-state";
 import { Typography } from "../../components/ui/typography";
+import { pagePath } from "../../content/routable";
+import { fill } from "../../lib/text";
+import text from "../../text/journal.json";
 
 type AuthorPageProps = {
   author: Author;
@@ -23,7 +26,7 @@ export function AuthorPage({ author, articles, categories }: AuthorPageProps) {
   return (
     <Section.Root>
       <Section.Container className="max-w-article">
-        <Breadcrumb.Root items={[{ label: "Journal", href: "/blog" }, { label: author.name }]} className="mb-2xl" />
+        <Breadcrumb.Root items={[{ label: text.breadcrumb, href: "/blog" }, { label: author.name }]} className="mb-2xl" />
         <div className="flex flex-col gap-xl border border-line-strong rounded-card bg-surface p-xl min-landscape:flex-row min-landscape:items-start min-landscape:gap-2xl desktop:p-2xl">
           <Avatar.Root name={author.name} portrait={author.avatar} size="lg" />
           <div className="flex flex-col gap-sm">
@@ -38,7 +41,7 @@ export function AuthorPage({ author, articles, categories }: AuthorPageProps) {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="focus-ring text-small text-ink underline decoration-hairline underline-offset-md hover:no-underline"
+                      className="link-text text-small text-ink"
                     >
                       {link.label}
                     </a>
@@ -51,21 +54,21 @@ export function AuthorPage({ author, articles, categories }: AuthorPageProps) {
       </Section.Container>
 
       <Section.Container className="mt-4xl desktop:mt-5xl">
-        <Section.Header title={`Articles by ${author.name}`} />
+        <Section.Header title={fill(text.author.articlesTitle, { author: author.name })} />
         {articles.length > 0 ? (
           <Grid.Root cols={3}>
             {articles.map((article) => (
               <Card.Article
                 key={article.slug}
                 title={article.title}
-                href={`/blog/${article.slug}`}
+                href={pagePath("/blog", article.slug)}
                 image={article.coverImage}
                 meta={articleMetaLine(article, categories)}
               />
             ))}
           </Grid.Root>
         ) : (
-          <EmptyState.Root title="No articles yet" description={`${author.name} hasn't published anything on the journal yet.`} />
+          <EmptyState.Root title={text.emptyTitle} description={fill(text.author.emptyDescription, { author: author.name })} />
         )}
       </Section.Container>
     </Section.Root>

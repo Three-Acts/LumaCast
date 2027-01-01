@@ -14,6 +14,8 @@ import { Prose } from "../../components/ui/prose";
 import { Typography } from "../../components/ui/typography";
 import { journalImageRecord } from "../../content/journal";
 import { mediaUrl, projectMediaUrl } from "../../lib/media";
+import { pagePath } from "../../content/routable";
+import text from "../../text/journal.json";
 
 type BlogPostPageProps = {
   article: Article;
@@ -37,9 +39,9 @@ export function BlogPostPage({ article, author, category, categories, related, s
   const cover = article.coverImage;
   const record = journalImageRecord(cover);
   const hasCover = record ? projectMediaUrl(record, cover?.src) : mediaUrl(cover?.src);
-  const breadcrumbItems: BreadcrumbItem[] = [{ label: "Journal", href: "/blog" }];
+  const breadcrumbItems: BreadcrumbItem[] = [{ label: text.breadcrumb, href: "/blog" }];
   if (category) {
-    breadcrumbItems.push({ label: category.name, href: `/blog/category/${category.slug}` });
+    breadcrumbItems.push({ label: category.name, href: pagePath("/blog/category", category.slug) });
   }
   breadcrumbItems.push({ label: article.title });
 
@@ -49,7 +51,7 @@ export function BlogPostPage({ article, author, category, categories, related, s
         <Section.Container className="max-w-article">
           <Breadcrumb.Root items={breadcrumbItems} className="mb-2xl" />
           <header className="flex flex-col gap-xl">
-            {category && <Badge.Root variant="outline">{category.name}</Badge.Root>}
+            {category && <Badge.Root variant="outline" className="self-start">{category.name}</Badge.Root>}
             <Typography.Display as="h1" className="max-w-article">
               {article.title}
             </Typography.Display>
@@ -105,13 +107,13 @@ export function BlogPostPage({ article, author, category, categories, related, s
       {related.length > 0 && (
         <Section.Root>
           <Section.Container>
-            <Section.Header eyebrow="Keep reading" title="More from the journal" />
+            <Section.Header eyebrow={text.article.relatedEyebrow} title={text.article.relatedTitle} />
             <Grid.Root cols={3}>
               {related.map((relatedArticle) => (
                 <Card.Article
                   key={relatedArticle.slug}
                   title={relatedArticle.title}
-                  href={`/blog/${relatedArticle.slug}`}
+                  href={pagePath("/blog", relatedArticle.slug)}
                   image={relatedArticle.coverImage}
                   meta={articleMetaLine(relatedArticle, categories)}
                 />

@@ -2354,7 +2354,7 @@
           "schemaMarkup": "[\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Organization\",\n    \"@id\": \"https://threeacts.dev/#organization\",\n    \"name\": \"Three Acts\",\n    \"url\": \"https://threeacts.dev\",\n    \"logo\": \"https://threeacts.dev/brand/three-acts-logo.png\",\n    \"email\": \"hello@threeacts.dev\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Cape Town\",\n      \"addressRegion\": \"Western Cape\",\n      \"addressCountry\": \"ZA\"\n    },\n    \"sameAs\": [\n      \"https://github.com/three-acts\"\n    ]\n  },\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"WebSite\",\n    \"@id\": \"https://threeacts.dev/#website\",\n    \"name\": \"Three Acts\",\n    \"url\": \"https://threeacts.dev\",\n    \"inLanguage\": \"en-US\",\n    \"publisher\": {\n      \"@id\": \"https://threeacts.dev/#organization\"\n    },\n    \"potentialAction\": {\n      \"@type\": \"SearchAction\",\n      \"target\": \"https://threeacts.dev/shop?q={search_term_string}\",\n      \"query-input\": \"required name=search_term_string\"\n    }\n  }\n]",
           "analyticsProvider": "ga4",
           "analyticsId": "G-7Q2K4M1XPL",
-          "analyticsConsent": true
+          "analyticsTracking": "ask"
         }
       }
     ],

@@ -31,7 +31,7 @@ export function InfoPage({ eyebrow, title, lede, sections, children }: InfoPageP
   return (
     <Section.Root>
       <Section.Container className="max-w-wide">
-        <Section.Header eyebrow={eyebrow} title={title} lede={lede} />
+        <Section.Header eyebrow={eyebrow} title={title} titleAs="h1" lede={lede} />
         {children}
         <div className="flex flex-col">
           {sections.map((section) => (
@@ -39,7 +39,7 @@ export function InfoPage({ eyebrow, title, lede, sections, children }: InfoPageP
               key={section.heading}
               className="grid gap-md border-t border-line-strong py-2xl min-landscape:grid-cols-aside min-landscape:gap-x-gap"
             >
-              <h3 className="text-h3 font-medium text-ink">{section.heading}</h3>
+              <h2 className="text-h3 font-medium text-ink">{section.heading}</h2>
               <Prose.Root body={section.body} />
             </section>
           ))}

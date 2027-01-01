@@ -1,11 +1,15 @@
 import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
 import { validateSubmission } from "@three-acts/sdk/forms";
 import { useFormSubmission } from "@three-acts/sdk/forms/react";
-import { recordFormConversion } from "../../lib/analytics-events";
+import { recordFormSubmit } from "../../lib/analytics-events";
 import { apiFetch } from "../../lib/public-api-client";
+import { platformMessage } from "../../lib/platform-message";
+import { useReadyForm } from "../../lib/use-ready";
+import text from "../../text/newsletter.json";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Notice } from "../ui/notice";
+import { StalledHelp } from "../ui/stalled-help";
 
 /**
  * Footer newsletter signup — `form: "newsletter"` needs no `name`/`message`
@@ -17,9 +21,14 @@ export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
-  const emailId = useId();
   const preview = import.meta.env?.SITE_READ_ONLY;
-  const previewHint = preview ? `${emailId}-preview` : undefined;
+  const { form, ready } = useReadyForm((value, checked) => {
+    setEmail(value("email"));
+    setWebsite(value("website"));
+    setConsent(checked("consent"));
+  });
+  const previewId = useId();
+  const previewHint = preview ? previewId : undefined;
   const input = useRef<HTMLInputElement>(null);
   const [submittedEmail, setSubmittedEmail] = useState("");
   const invalid = errors.email && (email === submittedEmail || !validateSubmission({ form: "newsletter", email }).ok);
@@ -34,26 +43,20 @@ export function NewsletterForm() {
     setSubmittedEmail(email);
     const ok = await submit({ form: "newsletter", formRevision: "newsletter-v1", email, consent, website });
     if (ok) {
-      recordFormConversion("newsletter_signup_requested", website);
+      recordFormSubmit("newsletter", website);
       setEmail("");
       setConsent(false);
     }
   }
 
   if (status === "success") {
-    return <Notice.Root tone="success">We received your signup request.</Notice.Root>;
+    return <Notice.Sent>{text.sent}</Notice.Sent>;
   }
 
   return (
-    <form aria-label="Newsletter signup" onSubmit={handleSubmit} noValidate className="flex flex-col gap-sm">
-      <p className="text-body font-medium text-ink">Newsletter</p>
-      {preview && <p id={previewHint} className="text-small text-ink">Signup is disabled in this read-only preview.</p>}
-      <div className="flex flex-col gap-sm min-portrait:flex-row">
-        <label className="sr-only" htmlFor={emailId}>
-          Email address
-        </label>
-        <input
-          id={emailId}
+    <form aria-label={text.label} data-form="newsletter" ref={form} method="post" onSubmit={handleSubmit} noValidate className="flex flex-col gap-sm">
+      <Field.Root label={<>{text.title}<span className="sr-only"> {text.email}</span></>} error={invalid ? text.emailInvalid : undefined}>
+        <Field.Input
           ref={input}
           autoComplete="email"
           readOnly={status === "submitting"}
@@ -62,40 +65,36 @@ export function NewsletterForm() {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          placeholder="you@example.com"
-          aria-invalid={invalid || undefined}
-          aria-describedby={invalid ? `${emailId}-error` : undefined}
-          className="focus-ring min-h-control min-w-0 flex-1 rounded-control border border-line-strong bg-surface px-sm text-body text-ink"
+          placeholder={text.emailPlaceholder}
         />
-        {/* Honeypot: real visitors never see or fill this in. A bot that fills every input tips itself off to the API. */}
-        <input
-          type="text"
-          name="website"
-          value={website}
-          onChange={(event) => setWebsite(event.target.value)}
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className="sr-only"
-        />
-        <Button.Root type="submit" variant="primary" loading={status === "submitting"} disabled={preview}
-          aria-describedby={previewHint} className="w-fit disabled:hover:bg-ink disabled:hover:text-surface">
-          Request signup
-        </Button.Root>
-      </div>
+      </Field.Root>
+      {/* Honeypot: real visitors never see or fill this in. A bot that fills every input tips itself off to the API. */}
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={(event) => setWebsite(event.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="sr-only"
+      />
       <Field.Checkbox
-        label="Also send me occasional product updates and release news (optional)."
+        label={text.consent}
         disabled={status === "submitting"}
+        name="consent"
         checked={consent}
         onChange={(event) => setConsent(event.target.checked)}
       />
-      {invalid && (
-        <p id={`${emailId}-error`} role="alert" className="text-small text-ink">
-          Enter a valid email address.
-        </p>
-      )}
-      {status === "error" && message && <Notice.Root tone="error">{message}</Notice.Root>}
-      {errors.form && <Notice.Root tone="error">{errors.form}</Notice.Root>}
+      {preview && <p id={previewHint} className="text-small text-ink">{text.previewNote}</p>}
+      <Button.Root type="submit" variant="primary" loading={status === "submitting"} disabled={preview || !ready}
+        aria-describedby={previewHint} className="w-fit">
+        {text.submit}
+      </Button.Root>
+      {!preview && <noscript>{text.noScript}</noscript>}
+      {!preview && !ready && <StalledHelp tight>{text.stalled}</StalledHelp>}
+      {status === "error" && message && <Notice.Root tone="error">{platformMessage(message)}</Notice.Root>}
+      {errors.form && <Notice.Root tone="error">{platformMessage(errors.form)}</Notice.Root>}
     </form>
   );
 }

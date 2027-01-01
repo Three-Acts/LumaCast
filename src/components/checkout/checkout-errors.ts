@@ -1,39 +1,53 @@
+import common from "../../text/common.json";
+import text from "../../text/checkout.json";
 import type { Address, Details } from "./checkout-details";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export type FormErrors = Record<string, string>;
 
-export function checkoutLabels(delivery: boolean): Record<string, string> {
+const labels = { ...common.fields, ...text.fields, deliveryAddress: common.deliveryAddress, billingAddress: common.billingAddress };
+
+/** What each field is called in `labels` and in `text.rejected`. */
+function fieldNames(delivery: boolean): Record<string, keyof typeof text.rejected> {
   return {
-    "customer.name": "Full name",
-    "customer.email": "Email",
-    "shipping.name": delivery ? "Recipient name" : "Billing name",
-    "shipping.address": delivery ? "Delivery address" : "Address",
-    "shipping.city": delivery ? "Delivery city" : "City",
-    "shipping.postalCode": delivery ? "Delivery postal code" : "Postal code",
-    "shipping.country": delivery ? "Delivery country" : "Country",
-    "billing.name": "Billing name",
-    "billing.address": "Billing address",
-    "billing.city": "Billing city",
-    "billing.postalCode": "Billing postal code",
-    "billing.country": "Billing country",
-    paymentMethod: "Payment method"
+    "customer.name": "fullName",
+    "customer.email": "email",
+    "shipping.name": delivery ? "recipientName" : "billingName",
+    "shipping.address": delivery ? "deliveryAddress" : "address",
+    "shipping.city": delivery ? "deliveryCity" : "city",
+    "shipping.postalCode": delivery ? "deliveryPostalCode" : "postalCode",
+    "shipping.country": delivery ? "deliveryCountry" : "country",
+    "billing.name": "billingName",
+    "billing.address": "billingAddress",
+    "billing.city": "billingCity",
+    "billing.postalCode": "billingPostalCode",
+    "billing.country": "billingCountry",
+    paymentMethod: "paymentMethod"
   };
+}
+
+export function checkoutLabels(delivery: boolean): Record<string, string> {
+  return Object.fromEntries(Object.entries(fieldNames(delivery)).map(([field, name]) => [field, labels[name]]));
+}
+
+/** For a field that only the API turned down. */
+export function rejectedField(field: string, delivery: boolean): string {
+  return text.rejected[fieldNames(delivery)[field]];
 }
 
 export function validateDetails(details: Details, delivery: boolean): FormErrors {
   const errors: FormErrors = {};
-  if (!details.name.trim()) errors["customer.name"] = "Enter your full name.";
-  if (!details.email.trim()) errors["customer.email"] = "Enter your email address.";
-  else if (!EMAIL_PATTERN.test(details.email.trim())) errors["customer.email"] = "Enter a valid email address.";
+  if (!details.name.trim()) errors["customer.name"] = text.missing.fullName;
+  if (!details.email.trim()) errors["customer.email"] = text.missing.email;
+  else if (!EMAIL_PATTERN.test(details.email.trim())) errors["customer.email"] = text.missing.validEmail;
 
   function validateAddress(value: Address, prefix: "billing" | "shipping") {
     if (!value.name.trim()) errors[`${prefix}.name`] = delivery && prefix === "shipping"
-      ? "Enter the recipient’s name." : "Enter a billing name.";
-    if (!value.address.trim()) errors[`${prefix}.address`] = "Enter a street address.";
-    if (!value.city.trim()) errors[`${prefix}.city`] = "Enter a city.";
-    if (!value.postalCode.trim()) errors[`${prefix}.postalCode`] = "Enter a postal code.";
-    if (!value.country) errors[`${prefix}.country`] = "Choose a country.";
+      ? text.missing.recipientName : text.missing.billingName;
+    if (!value.address.trim()) errors[`${prefix}.address`] = text.missing.address;
+    if (!value.city.trim()) errors[`${prefix}.city`] = text.missing.city;
+    if (!value.postalCode.trim()) errors[`${prefix}.postalCode`] = text.missing.postalCode;
+    if (!value.country) errors[`${prefix}.country`] = text.missing.country;
   }
 
   validateAddress(details.shipping, "shipping");

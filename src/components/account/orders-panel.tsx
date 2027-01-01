@@ -1,5 +1,9 @@
 import type { Order, OrderPaymentStatus, OrderStatus } from "@three-acts/sdk/commerce";
-import { formatDate, formatMoney } from "../../lib/format";
+import { formatCount, formatDate, formatMoney, formatPrice } from "../../lib/format";
+import { fill, rich } from "../../lib/text";
+import accountText from "../../text/account.json";
+import common from "../../text/common.json";
+import { isCollected } from "../checkout/checkout-details";
 import { OrderAmounts } from "../checkout/order-summary";
 import { OrderStatusBadge, PaymentStatusBadge } from "../checkout/status-badge";
 import { Badge, type BadgeTone } from "../ui/badge";
@@ -9,6 +13,8 @@ import { Notice } from "../ui/notice";
 import { LicenceCentre } from "./licence-centre";
 import { OrderRefund } from "./order-refund";
 
+const text = accountText.orders;
+
 const STATUS_TONE: Record<OrderStatus, BadgeTone> = {
   pending: "warning",
   paid: "success",
@@ -16,15 +22,6 @@ const STATUS_TONE: Record<OrderStatus, BadgeTone> = {
   shipped: "accent",
   refunded: "neutral",
   cancelled: "danger"
-};
-
-const STATUS_LABEL: Record<OrderStatus, string> = {
-  pending: "Pending",
-  paid: "Paid",
-  fulfilled: "Fulfilled",
-  shipped: "Shipped",
-  refunded: "Refunded",
-  cancelled: "Cancelled"
 };
 
 type PaymentWithoutRefund = Exclude<OrderPaymentStatus, "partially_refunded" | "refunded">;
@@ -37,10 +34,8 @@ const PAYMENT_TONE: Record<PaymentWithoutRefund, BadgeTone> = {
 };
 
 const PAYMENT_LABEL: Record<PaymentWithoutRefund, string> = {
-  awaiting: "Payment awaiting",
-  authorized: "Payment authorized",
-  paid: "Payment received",
-  failed: "Payment failed"
+  ...text.payment,
+  failed: common.status.paymentFailed
 };
 
 function OrderBadges({ order }: { order: Order }) {
@@ -53,7 +48,7 @@ function OrderBadges({ order }: { order: Order }) {
   return (
     <>
       {showStatus && (
-        <Badge.Root tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</Badge.Root>
+        <Badge.Root tone={STATUS_TONE[status]}>{common.status[status]}</Badge.Root>
       )}
       {refunded ? (
         <OrderRefund order={order} />
@@ -74,29 +69,29 @@ export function OrdersPanel({ history, onRetry }: OrdersPanelProps) {
   const orders = history.status === "loaded" ? history.orders : null;
   return (
     <div className="flex flex-col gap-xl">
-      <h2 className="text-h3 font-medium text-ink">Your purchases</h2>
+      <h2 className="text-h3 font-medium text-ink">{text.title}</h2>
 
       {import.meta.env?.PUBLIC_LICENCE_PILOT === "1" && import.meta.env.SITE_COMMERCE && orders && (
         <LicenceCentre orders={orders} />
       )}
 
-      {history.status === "loading" && <p role="status" className="text-body text-ink">Loading your orders…</p>}
+      {history.status === "loading" && <p role="status" className="text-body text-ink">{text.loading}</p>}
       {history.status === "error" && (
         <Notice.Root tone="error">
-          We couldn’t load your orders.
-          <Button.Root onClick={onRetry} className="ml-sm" size="sm" variant="secondary">
-            Retry
+          {text.loadError}
+          <Button.Root onClick={onRetry} className="ms-sm" size="sm" variant="secondary">
+            {common.actions.retry}
           </Button.Root>
         </Notice.Root>
       )}
 
       {orders !== null && orders.length === 0 && (
         <EmptyState.Root
-          title="No orders yet"
-          description="Orders linked to this account will show up here with their items and status."
+          title={text.emptyTitle}
+          description={text.emptyDescription}
           action={import.meta.env?.SITE_COMMERCE ? (
             <Button.Link href="/shop" size="sm">
-              Shop the template
+              {text.shopLink}
             </Button.Link>
           ) : undefined}
         />
@@ -111,13 +106,15 @@ export function OrdersPanel({ history, onRetry }: OrdersPanelProps) {
                   <div className="flex flex-col gap-2xs">
                     <span className="break-all font-medium text-ink">{order.orderNumber}</span>
                     <span className="text-small text-ink">
-                      {formatDate(order.placedAt)} · {order.itemCount} item{order.itemCount === 1 ? "" : "s"}
+                      {formatCount(text.placed, order.itemCount, { date: formatDate(order.placedAt) })}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-xs">
                     <OrderBadges order={order} />
                     <span className="inline-flex items-center gap-xs text-body font-medium text-ink">
-                      {order.refundedTotal ? "Original " : ""}{formatMoney(order.total, order.currency)}
+                      {order.refundedTotal
+                        ? fill(text.originalAmount, { amount: formatMoney(order.total, order.currency) })
+                        : formatMoney(order.total, order.currency)}
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 20 20"
@@ -131,16 +128,17 @@ export function OrdersPanel({ history, onRetry }: OrdersPanelProps) {
                 <div className="border-t border-line px-lg py-md">
                   {order.trackingNumber && (
                     <p className="mb-sm wrap-anywhere text-small text-ink">
-                      Tracking number: <span className="font-medium">{order.trackingNumber}</span>
+                      {rich(text.tracking, { number: () => <span className="font-medium">{order.trackingNumber}</span> })}
                     </p>
                   )}
+                  {isCollected(order) && <p className="mb-sm text-small text-ink">{common.collection}</p>}
                   <ul className="flex flex-col gap-xs">
                     {order.items.map((item) => (
                       <li key={item.slug} className="flex items-center justify-between gap-md text-body text-ink">
                         <span className="wrap-anywhere">
                           {item.title} <span className="whitespace-nowrap">× {item.quantity}</span>
                         </span>
-                        <span className="shrink-0">{formatMoney(item.lineTotal, item.currency)}</span>
+                        <span className="shrink-0">{formatPrice(item.lineTotal, item.currency)}</span>
                       </li>
                     ))}
                   </ul>
@@ -149,7 +147,7 @@ export function OrdersPanel({ history, onRetry }: OrdersPanelProps) {
                       <OrderAmounts
                         breakdown={order}
                         discountCode={order.discountCode}
-                        totalLabel={order.refundedTotal ? "Original total" : "Total"}
+                        totalLabel={order.refundedTotal ? common.totals.original : common.totals.total}
                       />
                     </div>
                   )}

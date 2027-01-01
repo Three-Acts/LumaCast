@@ -1,14 +1,16 @@
 import { useCart } from "@three-acts/sdk/commerce/react";
 import { cn } from "../../lib/class-names";
 import { AppProviders } from "../../lib/providers";
+import { currentPage, localPath } from "../../lib/locale";
+import { header } from "../../text/common.json";
 
-const LINK_CLASS = "focus-ring inline-flex items-center gap-xs text-body text-ink hover:underline";
+const LINK_CLASS = "link-plain link-mark inline-flex items-center gap-xs whitespace-nowrap text-body text-ink";
 
-function CartButtonInner() {
+function CartButtonInner({ path }: { path: string }) {
   const { itemCount } = useCart();
   return (
-    <a href="/cart" className={LINK_CLASS}>
-      Cart
+    <a href={localPath("/cart")} aria-current={currentPage("/cart", path)} className={LINK_CLASS}>
+      {header.cart}
       {itemCount > 0 && (
         <span
           className={cn("inline-flex min-w-lg items-center justify-center rounded-control border border-ink bg-ink px-2xs text-small leading-none text-surface")}
@@ -27,10 +29,10 @@ function CartButtonInner() {
  * reads the store's zero-item server snapshot, so this renders a plain
  * "Cart" link with no badge — the correct zero-JS fallback.
  */
-export function CartButton() {
+export function CartButton({ path }: { path: string }) {
   return (
     <AppProviders>
-      <CartButtonInner />
+      <CartButtonInner path={path} />
     </AppProviders>
   );
 }

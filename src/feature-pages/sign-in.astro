@@ -3,7 +3,12 @@ import BaseLayout from "../layouts/base-layout.astro";
 import SignInForm from "../components/islands/sign-in-form";
 import { Section } from "../components/layout/section";
 import { Typography } from "../components/ui/typography";
+import { loadSiteName } from "../content/loaders";
+import { fill } from "../lib/text";
 import { signInMeta } from "../page-meta/builders";
+import text from "../text/sign-in.json";
+
+const siteName = await loadSiteName();
 ---
 
 <BaseLayout seo={signInMeta.seo}>
@@ -11,9 +16,10 @@ import { signInMeta } from "../page-meta/builders";
     <Section.Container>
       <div class="mx-auto flex w-full max-w-narrow flex-col gap-xl rounded-card border border-line-strong bg-surface p-2xl">
         <Typography.Title as="h1" className="text-center">
-          Sign in to your Three Acts account
+          {fill(text.title, { siteName })}
         </Typography.Title>
-        <SignInForm client:load />
+        <SignInForm siteName={siteName} client:load />
+        <noscript><p class="text-center text-body text-ink">{text.noScript}</p></noscript>
       </div>
     </Section.Container>
   </Section.Root>

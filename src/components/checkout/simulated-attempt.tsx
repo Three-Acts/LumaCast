@@ -9,6 +9,11 @@ import { Notice } from "../ui/notice";
 import { readGuestReceipt, writeGuestReceipt } from "./last-order";
 import { isPaymentAttemptId } from "./payment-attempt";
 import { isPurchaseSnapshot, reconcilePurchase, retryPurchase, snapshotPurchase, type PurchaseSnapshot } from "./purchased-lines";
+import { localPath } from "../../lib/locale";
+import { platformMessage } from "../../lib/platform-message";
+import { fill } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/order.json";
 
 type Retry = () => Promise<void>;
 type ReviewChange = (error: unknown) => boolean;
@@ -109,7 +114,7 @@ export function useCheckoutRecovery(userId: string | undefined) {
         const cart = await (retrying ? retryPurchase : reconcilePurchase)(binding.snapshot, owner);
         if (!active()) return;
         if (cart === "updated" && receipt) {
-          window.location.assign(receipt);
+          window.location.assign(localPath(receipt));
           return;
         }
         show({
@@ -140,7 +145,7 @@ export function useCheckoutRecovery(userId: string | undefined) {
       if (outcome.kind === "confirmed") show(outcome);
       else if (isUncertainSubmission(error)) show({ ...outcome, repeated: true });
       else if (outcome.reviewChange?.(error)) setState(undefined);
-      else show({ kind: "rejected", message: error instanceof Error ? error.message : "Review your order and try again." });
+      else show({ kind: "rejected", message: error instanceof Error ? error.message : text.unconfirmed.rejected });
     } finally {
       running.current = false;
       setBusy(false);
@@ -151,45 +156,45 @@ export function useCheckoutRecovery(userId: string | undefined) {
     <div ref={notice} tabIndex={-1} className="focus-ring flex flex-col gap-md">
       {outcome.kind === "rejected" && (
         <Notice.Root tone="error">
-          {outcome.message}
+          {platformMessage(outcome.message)}
           <div className="mt-xs flex flex-wrap gap-md">
-            <a href="/cart" className="focus-ring font-medium underline underline-offset-sm">Review cart</a>
-            <button type="button" className="focus-ring font-medium underline underline-offset-sm" onClick={() => setState(undefined)}>Dismiss</button>
+            <a href={localPath("/cart")} className="link-text font-medium">{common.actions.reviewCart}</a>
+            <button type="button" className="link-text font-medium" onClick={() => setState(undefined)}>{common.actions.dismiss}</button>
           </div>
         </Notice.Root>
       )}
       {outcome.kind === "uncertain" && (
         <>
-          <Notice.Root title={outcome.repeated ? "We still can’t confirm your order" : "We couldn’t confirm your order"}>
-            {outcome.total && <p className="mb-xs font-medium">Original total {outcome.total}</p>}
-            Retry with the original details, even if your cart has changed. Keep this tab open until you have an order number.
+          <Notice.Root title={outcome.repeated ? text.unconfirmed.repeatedTitle : text.unconfirmed.title}>
+            {outcome.total && <p className="mb-xs font-medium">{fill(text.unconfirmed.originalTotal, { total: outcome.total })}</p>}
+            {text.unconfirmed.note}
           </Notice.Root>
           <div className="flex flex-wrap gap-sm">
             <Button.Root type="button" onClick={retry} loading={busy}>
-              {outcome.mode === "hosted" ? "Retry the same payment" : "Retry the same order"}
+              {outcome.mode === "hosted" ? text.unconfirmed.retryPayment : text.unconfirmed.retryOrder}
             </Button.Root>
-            <Button.Link href="/contact#order-help" target="_blank" rel="noopener" variant="secondary">Contact support</Button.Link>
+            <Button.Link href="/contact#order-help" target="_blank" rel="noopener" variant="secondary">{common.actions.contactSupport}</Button.Link>
           </div>
         </>
       )}
       {outcome.kind === "confirmed" && (
         <>
-          <Notice.Root tone="success" title={`Order ${outcome.orderNumber} confirmed`}>
-            Keep this reference for your records. You don’t need to place the order again.
+          <Notice.Root tone="success" title={fill(text.orderConfirmed, { number: outcome.orderNumber })}>
+            {text.placed.note}
             <p className="mt-xs">
-              {outcome.awaitingEft ? "Awaiting EFT · Demo. No bank transfer is required." : "Demo order. Payment was simulated."}
+              {outcome.awaitingEft ? text.placed.awaitingEft : common.demoPayment}
             </p>
           </Notice.Root>
-          {outcome.cart === "saving" ? <p role="status">Updating your cart…</p> : outcome.cart && (
+          {outcome.cart === "saving" ? <p role="status">{common.cart.updating}</p> : outcome.cart && (
             <Notice.Root>{outcome.cart === "retry"
-              ? "We couldn’t finish saving your cart. Retry the cart update to remove purchased items."
-              : "Your cart changed while you checked out. Review any items left in it."}</Notice.Root>
+              ? text.placed.cartFailed
+              : text.placed.cartReview}</Notice.Root>
           )}
           <div className="flex flex-wrap gap-sm">
-            {outcome.retry && <Button.Root type="button" onClick={retry} loading={busy}>Retry cart update</Button.Root>}
-            {outcome.cart && outcome.cart !== "saving" && <Button.Link href="/cart" variant="secondary">Review cart</Button.Link>}
-            {outcome.receipt && <Button.Link href={outcome.receipt} variant="secondary">View order</Button.Link>}
-            {!outcome.receipt && !outcome.cart && <Button.Link href="/shop" variant="secondary">Continue shopping</Button.Link>}
+            {outcome.retry && <Button.Root type="button" onClick={retry} loading={busy}>{common.cart.retryUpdate}</Button.Root>}
+            {outcome.cart && outcome.cart !== "saving" && <Button.Link href="/cart" variant="secondary">{common.actions.reviewCart}</Button.Link>}
+            {outcome.receipt && <Button.Link href={outcome.receipt} variant="secondary">{text.placed.viewOrder}</Button.Link>}
+            {!outcome.receipt && !outcome.cart && <Button.Link href="/shop" variant="secondary">{common.actions.continueShopping}</Button.Link>}
           </div>
         </>
       )}

@@ -1,11 +1,16 @@
 import { useState, type SubmitEvent } from "react";
 import type { UpdateAccountRequest } from "@three-acts/sdk/auth";
 import type { Customer } from "@three-acts/sdk/commerce";
+import { platformMessage } from "../../lib/platform-message";
+import { fill } from "../../lib/text";
+import accountText from "../../text/account.json";
+import common from "../../text/common.json";
 import { countryChoice, SHIPPING_COUNTRIES } from "../checkout/countries";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Notice } from "../ui/notice";
-import { EMAIL_PREFERENCE_LABEL } from "./email-preference";
+
+const text = accountText.profile;
 
 type ProfileFormState = {
   name: string;
@@ -41,7 +46,7 @@ function toFormState(customer: Customer): ProfileFormState {
 
 function describeError(error: unknown): string {
   if (error instanceof Error) return error.message;
-  return "Something went wrong. Please try again.";
+  return text.saveError;
 }
 
 type ProfilePanelProps = {
@@ -90,14 +95,14 @@ export function ProfilePanel({ email, customer, onSave }: ProfilePanelProps) {
   return (
     <div className="border border-line-strong rounded-card bg-surface p-xl desktop:p-2xl">
       {!customer ? (
-        <p className="text-body text-ink">Loading your profile…</p>
+        <p className="text-body text-ink">{text.loading}</p>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex max-w-narrow flex-col gap-xl">
           <div className="flex flex-col gap-lg">
-            <Field.Root label="Email" hint="Contact us to change the email on your account.">
+            <Field.Root label={common.fields.email} hint={text.emailHint}>
               <Field.Input type="email" value={email} readOnly aria-readonly="true" className="cursor-not-allowed opacity-disabled" />
             </Field.Root>
-            <Field.Root label="Full name" required>
+            <Field.Root label={common.fields.fullName} required>
               <Field.Input
                 name="name"
                 autoComplete="name"
@@ -106,7 +111,7 @@ export function ProfilePanel({ email, customer, onSave }: ProfilePanelProps) {
                 onChange={(event) => update("name", event.target.value)}
               />
             </Field.Root>
-            <Field.Root label="Phone">
+            <Field.Root label={common.fields.phone}>
               <Field.Input
                 type="tel"
                 name="phone"
@@ -118,8 +123,8 @@ export function ProfilePanel({ email, customer, onSave }: ProfilePanelProps) {
           </div>
 
           <div className="flex flex-col gap-lg border-t border-line pt-xl">
-            <h2 className="text-h3 font-medium text-ink">Billing address</h2>
-            <Field.Root label="Address">
+            <h2 className="text-h3 font-medium text-ink">{common.billingAddress}</h2>
+            <Field.Root label={common.fields.address}>
               <Field.Textarea
                 name="address"
                 autoComplete="street-address"
@@ -129,7 +134,7 @@ export function ProfilePanel({ email, customer, onSave }: ProfilePanelProps) {
               />
             </Field.Root>
             <div className="grid gap-lg min-portrait:grid-cols-1 min-landscape:grid-cols-2">
-              <Field.Root label="City">
+              <Field.Root label={common.fields.city}>
                 <Field.Input
                   name="city"
                   autoComplete="address-level2"
@@ -137,7 +142,7 @@ export function ProfilePanel({ email, customer, onSave }: ProfilePanelProps) {
                   onChange={(event) => update("city", event.target.value)}
                 />
               </Field.Root>
-              <Field.Root label="Postal code">
+              <Field.Root label={common.fields.postalCode}>
                 <Field.Input
                   name="postal-code"
                   autoComplete="postal-code"
@@ -146,16 +151,16 @@ export function ProfilePanel({ email, customer, onSave }: ProfilePanelProps) {
                 />
               </Field.Root>
             </div>
-            <Field.Root label="Country">
+            <Field.Root label={common.fields.country}>
               <Field.Select
                 name="country"
                 autoComplete="country"
                 value={form.country}
                 onChange={(event) => update("country", event.target.value)}
               >
-                <option value="">Select a country</option>
+                <option value="">{text.chooseCountry}</option>
                 {form.country && !countryChoice(form.country) && (
-                  <option value={form.country} disabled>{form.country} (unavailable at checkout)</option>
+                  <option value={form.country} disabled>{fill(text.unavailableCountry, { country: form.country })}</option>
                 )}
                 {SHIPPING_COUNTRIES.map(({ code, name }) => (
                   <option key={code} value={code}>{name}</option>
@@ -165,16 +170,16 @@ export function ProfilePanel({ email, customer, onSave }: ProfilePanelProps) {
           </div>
 
           <Field.Checkbox
-            label={EMAIL_PREFERENCE_LABEL}
+            label={common.emailPreference}
             checked={form.marketingOptIn}
             onChange={(event) => update("marketingOptIn", event.target.checked)}
           />
 
-          {error && <Notice.Root tone="error">{error}</Notice.Root>}
-          {saved && !hasEdits && <Notice.Root tone="success">Your profile has been updated.</Notice.Root>}
+          {error && <Notice.Root tone="error">{platformMessage(error)}</Notice.Root>}
+          {saved && !hasEdits && <Notice.Root tone="success">{text.saved}</Notice.Root>}
 
           <Button.Root type="submit" loading={saving !== null} disabled={!hasEdits} focusableWhenDisabled className="w-fit">
-            Save changes
+            {text.save}
           </Button.Root>
         </form>
       )}

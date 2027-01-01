@@ -4,6 +4,8 @@ import { Section } from "../layout/section";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
+import { pagePath } from "../../content/routable";
+import text from "../../text/home.json";
 
 type FeaturedProductsSectionProps = {
   /** Already selected/ordered by the caller — featured products first, up to 6. */
@@ -11,8 +13,7 @@ type FeaturedProductsSectionProps = {
 };
 
 const AVAILABILITY_LABEL: Partial<Record<Product["availability"], string>> = {
-  low_stock: "Low stock",
-  preorder: "Pre-order"
+  preorder: text.featured.preorder
 };
 
 /** "Featured pieces" — a grid of featured (then most-recent) live products. */
@@ -25,12 +26,12 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
     <Section.Root>
       <Section.Container>
         <Section.Header
-          eyebrow="Featured"
-          title="Featured pieces"
-          lede="A rotating edit of what's live in the shop right now."
+          eyebrow={text.featured.eyebrow}
+          title={text.featured.title}
+          lede={text.featured.lede}
           action={
             <Button.Link href="/shop" variant="ghost" icon="arrow">
-              Shop all
+              {text.featured.shopLink}
             </Button.Link>
           }
         />
@@ -41,12 +42,12 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
               <Card.Product
                 key={product.slug}
                 title={product.title}
-                href={`/shop/${product.slug}`}
+                href={pagePath("/shop", product.slug)}
                 image={product.images[0]!}
                 price={product.price}
                 compareAtPrice={product.compareAtPrice}
                 currency={product.currency}
-                meta={availabilityLabel && <Badge.Root tone="warning">{availabilityLabel}</Badge.Root>}
+                meta={availabilityLabel && <Badge.Root variant="solid">{availabilityLabel}</Badge.Root>}
               />
             );
           })}

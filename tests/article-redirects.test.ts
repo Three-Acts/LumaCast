@@ -45,3 +45,13 @@ test("a failed build can retry the same revision only when both files match", as
   await writeFile(next, '<link rel="canonical" href="https://studio.example/blog/studio">');
   await verify();
 });
+
+test("a redirect from an address with a query reaches the build beside the others", async () => {
+  const rule = (sourcePath: string, targetUrl: string) => ({ sourcePath, targetUrl, statusCode: 301 as const, permanent: true });
+  const { rules } = await buildRedirects({}, defaultDemoCapabilities, site, {
+    ...snapshot, redirects: [rule("old", "/about"), rule("café", "/about"), rule("news/index.php?p=1", "about"), rule("?p=2", "https://other.example/x"), rule("?p=3", "")]
+  });
+  assert.deepEqual(rules.map(({ sourcePath, targetUrl }) => [sourcePath, targetUrl]), [
+    ["/blog/notes", "/blog/studio"], ["/old", "/about"], ["/caf%C3%A9", "/about"], ["news/index.php?p=1", "/news/about"], ["?p=2", "https://other.example/x"]
+  ]);
+});

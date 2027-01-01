@@ -4,6 +4,8 @@ import { Section } from "../../components/layout/section";
 import { ProductGrid, sortProductsForGrid } from "../../components/shop/product-grid";
 import { Breadcrumb } from "../../components/ui/breadcrumb";
 import { Button } from "../../components/ui/button";
+import { fill } from "../../lib/text";
+import text from "../../text/shop.json";
 
 export type ShopCategoryPageProps = {
   category: ProductCategory;
@@ -18,16 +20,16 @@ export function ShopCategoryPage({ category, products, children }: ShopCategoryP
   return (
     <Section.Root>
       <Section.Container>
-        <Breadcrumb.Root items={[{ label: "Shop", href: "/shop" }, { label: category.name }]} className="mb-2xl" />
-        <Section.Header eyebrow="Shop" title={category.name} lede={category.description} />
+        <Breadcrumb.Root items={[{ label: text.breadcrumb, href: "/shop" }, { label: category.name }]} className="mb-2xl" />
+        <Section.Header eyebrow={text.eyebrow} titleAs="h1" title={category.name} lede={category.description} />
         {children}
-        {children && sorted.length > 0 && <h3 className="mb-xl mt-4xl text-h3 text-ink">More in {category.name}</h3>}
+        {children && sorted.length > 0 && <h2 className="mb-xl mt-4xl text-h3 text-ink">{fill(text.category.moreTitle, { category: category.name })}</h2>}
         {(!children || sorted.length > 0) && (
           <ProductGrid
             products={sorted}
-            emptyTitle="No pieces in this category yet"
-            emptyDescription="Check back soon, or browse the full shop."
-            emptyAction={<Button.Link href="/shop">Browse all pieces</Button.Link>}
+            emptyTitle={text.category.emptyTitle}
+            emptyDescription={text.category.emptyDescription}
+            emptyAction={<Button.Link href="/shop">{text.category.shopLink}</Button.Link>}
           />
         )}
       </Section.Container>

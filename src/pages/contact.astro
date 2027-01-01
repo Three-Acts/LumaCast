@@ -3,6 +3,7 @@ import ContactDetails from "../components/info/contact-details";
 import { Section } from "../components/layout/section";
 import BaseLayout from "../layouts/base-layout.astro";
 import { site } from "../site";
+import text from "../text/contact.json";
 import { contactMeta } from "../page-meta";
 
 const formId = import.meta.env.PUBLIC_CONTACT_FORM_ID?.trim();
@@ -22,9 +23,10 @@ const meta = await contactMeta();
       <div class="grid gap-x-gap gap-y-gap-y min-landscape:grid-cols-2">
         <div class="flex flex-col">
           <Section.Header
-            eyebrow="Contact"
-            title="Get in touch"
-            lede={`Questions about the template, a licence or an order? ${site.replies.contact}`.trim()}
+            eyebrow={text.eyebrow}
+            title={text.title}
+            titleAs="h1"
+            lede={`${text.lede} ${site.replies.contact}`.trim()}
           />
           <ContactDetails orderHelp={import.meta.env.SITE_COMMERCE} />
         </div>

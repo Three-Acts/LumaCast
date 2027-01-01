@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Give useful feedback",
+    "description": "Practise turning a general comment into a specific observation and a next step."
+  },
+  "eyebrow": "Training",
+  "materials": {
+    "lesson": {
+      "title": "Practice lesson",
+      "audience": "Member access required",
+      "open": "Read lesson",
+      "signIn": "Sign in to read",
+      "opening": "Opening the lesson…",
+      "restricted": "This account can’t open this lesson. If your access changed, try again."
+    },
+    "guide": {
+      "title": "Exercise sheet",
+      "audience": "Separate download permission · Text file",
+      "open": "Download sheet",
+      "signIn": "Sign in to download",
+      "opening": "Preparing the sheet…",
+      "restricted": "This account can’t download this sheet. If your access changed, try again."
+    }
+  },
+  "closeLesson": "Close lesson",
+  "downloaded": "Download started. Look for {file} in your downloads.",
+  "notOnSite": "Training is unavailable on this site.",
+  "unavailable": "Training is temporarily unavailable. Try again in a moment.",
+  "accessError": "We couldn’t check your access. Check your connection and try again.",
+  "signedInAs": "Signed in as {name}"
+}

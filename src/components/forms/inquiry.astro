@@ -1,5 +1,6 @@
 ---
+import { loadSiteName } from "../../content/loaders";
 import InquiryForm from "../islands/inquiry-form";
 ---
 
-<InquiryForm client:visible allowBrief={import.meta.env.PUBLIC_INQUIRY_BRIEFS === "1"} />
+<InquiryForm siteName={await loadSiteName()} client:idle allowBrief={import.meta.env.PUBLIC_INQUIRY_BRIEFS === "1"} />

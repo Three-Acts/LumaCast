@@ -1,7 +1,7 @@
 ---
 import type { Article, ArticleCategory, Author } from "@three-acts/sdk/content";
 import { extractShopSlugs } from "../../components/blog/extract-shop-slugs";
-import { loadArticleCategories, loadArticles, loadAuthors, loadProducts, relatedArticles } from "../../content/loaders";
+import { loadArticleCategories, loadSiteName, loadArticles, loadAuthors, loadProducts, relatedArticles } from "../../content/loaders";
 import BaseLayout from "../../layouts/base-layout.astro";
 import { articleMeta } from "../../page-meta";
 import { BlogPostPage } from "../../views/blog/blog-post-page";
@@ -22,7 +22,7 @@ export async function getStaticPaths() {
 type Props = { article: Article; author?: Author; category?: ArticleCategory };
 
 const { article, author, category } = Astro.props;
-const meta = articleMeta(article, author);
+const meta = articleMeta(article, author, await loadSiteName());
 
 const [allArticles, categories, products] = await Promise.all([loadArticles(), loadArticleCategories(), siteCapabilities.commerce ? loadProducts() : []]);
 const related = relatedArticles(article, allArticles, 3);

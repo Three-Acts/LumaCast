@@ -1,4 +1,5 @@
 ---
+import text from "../../../text/luma.json";
 import Shell from "../../Shell.astro";
 import Contents from "../../Contents.astro";
 import Article from "../../Article.astro";
@@ -33,9 +34,9 @@ const icons = [
   <Search client:load />
   <div class="guide-layout">
     <button class="topics-toggle" aria-expanded="false" aria-controls="topics">
-      All topics
+      {text.docs.topics}
     </button>
-    <nav id="topics" aria-label="Documentation">
+    <nav id="topics" aria-label={text.docs.label}>
       {[...groups].map(([label, items], n) => (
         <div>
           <strong>
@@ -57,13 +58,13 @@ const icons = [
       <h1>{title}</h1>
       <p class="lede">{summary}</p>
       <Article {body} />
-      <nav class="pager" aria-label="Reading order">
+      <nav class="pager" aria-label={text.docs.order}>
         {[guides[i - 1], guides[i + 1]].map((g, n) =>
           g ? (
             <a href={guidePath(g)}>
               <Media icon name={n ? "right" : "left"} />
               <span>
-                <small>{n ? "Next" : "Previous"}</small>
+                <small>{n ? text.docs.next : text.docs.previous}</small>
                 {g.title}
               </span>
             </a>

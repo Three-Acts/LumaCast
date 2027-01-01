@@ -65,7 +65,7 @@
    * size and space carry the hierarchy. Tracking is a touch tight everywhere.
    * Change sizes here, never in components.
    * --------------------------------------------------------------------- */
-  --text-display: 3.5rem; /* 56px — hero h1 and the closing CTA (refs: 56 / 60) */
+  --text-display: clamp(2.5rem, 1.5rem + 4vw, 3.5rem); /* 40px on a phone, 56px from 800px — hero h1 and the closing CTA (refs: 56 / 60) */
   --text-display--line-height: 1.1;
   --text-h2: 2.5rem; /* 40px — section headings (refs: 37.5 / 40) */
   --text-h2--line-height: 1.15;
@@ -81,10 +81,12 @@
   --tracking-ui: -0.01em; /* a touch tight, as both references */
   --tracking-eyebrow: 0.08em;
 
-  /* Text decoration — links and ghost buttons. */
-  --text-decoration-thickness-hairline: 1px; /* decoration-hairline */
-  --text-underline-offset-sm: 2px; /* underline-offset-sm — inline links */
-  --text-underline-offset-md: 4px; /* underline-offset-md — ghost buttons, nav */
+  /* States — how links, buttons and cards answer. See "The shared states" in styles.css. */
+  --state-ease: cubic-bezier(0.2, 0, 0, 1);
+  --state-rule: 1px; /* a text link's hairline at rest, and the line a card gains */
+  --state-mark: 0.5rem; /* 8px — the square beside the current page */
+  --state-gap: 3px; /* between an edge and a line that stands apart from it */
+  --state-keyline: inset 0 0 0 var(--state-gap) var(--color-ink), inset 0 0 0 calc(var(--state-gap) + var(--state-rule)) var(--color-surface); /* the white line inside a filled button */
 
   /* ---------------------------------------------------------------------
    * Spacing scale — every padding, margin, gap, inset and small fixed size
@@ -118,7 +120,7 @@
   --spacing-band: 12.5rem; /* py-band — 200px, the fixed closing CTA band */
 
   /* Component dimensions. */
-  --page-min-width: 20rem; /* 320px — narrowest supported viewport (body min-width in styles.css) */
+  --page-min-width: 320px; /* px, so larger text settings don't force sideways scroll — narrowest supported viewport (body min-width in styles.css) */
   --spacing-header: 4.5rem; /* h-header — 72px nav height */
   --spacing-menu-height: calc(100dvh - var(--spacing-header)); /* Keep the final action reachable on short screens. */
   --spacing-logo: 2.25rem; /* h-logo — 36px wordmark height */
@@ -154,8 +156,11 @@
   --radius-media: 0; /* rounded-media — avatars, thumbnails, gallery images */
 
   /* Borders — plain `border` is the 1px hairline; these are the heavier rules. */
-  --border-width-thick: 2px; /* border-thick — selected / invalid controls, blockquote rule */
-  --border-width-heavy: 4px; /* border-l-heavy — notice accent rule */
+  --border-width-thick: 2px; /* border-s-thick — blockquote rule */
+  --border-width-heavy: 4px; /* border-s-heavy — notice accent rule */
+
+  /* The tick in a checkbox, drawn in white on its black fill. */
+  --background-image-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.5 5.75 10 11 4' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E"); /* bg-tick */
 
   /* Focus ring — black, 2px, offset, keyboard only (see .focus-ring in styles.css). */
   --color-focus-ring: var(--color-black);

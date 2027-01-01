@@ -108,3 +108,11 @@ test("45-minute expiry, expired reuse, another tab, payment or sign-in cannot re
     assert.equal(tab.sessionStorage.raw(), "");
   }
 });
+
+test("a collected order sends one address, the billing one, with the collection method", () => {
+  const collected = checkoutDetails({ name: "Buyer", billing, shipping: { address: "Office" } }, { ...destination, delivery: false });
+  const contact = checkoutContact(collected, false, undefined, true);
+  assert.deepEqual(contact.shipping, { ...billing, method: "collection" });
+  assert.equal("billing" in contact, false);
+  assert.equal(checkoutContact(collected, true).shipping.method, "domestic");
+});

@@ -1,10 +1,11 @@
 import { isPurchasable, isSellingPrice, type Order, type OrderLineItem, type Product } from "@three-acts/sdk/commerce";
+import text from "../../text/account.json";
 
 // Only the standalone sample offers have an unambiguous upgrade path.
 const tiers = [
-  { name: "Single-Site", slug: "single-site-license", sku: "TA-LIC-SINGLE", scope: "One production site" },
-  { name: "Agency", slug: "agency-license", sku: "TA-LIC-AGENCY", scope: "Unlimited client sites for one agency" },
-  { name: "Unlimited", slug: "unlimited-license", sku: "TA-LIC-UNLIMITED", scope: "Unlimited sites, brands and team seats" }
+  { slug: "single-site-license", sku: "TA-LIC-SINGLE", ...text.licenceTiers.single },
+  { slug: "agency-license", sku: "TA-LIC-AGENCY", ...text.licenceTiers.agency },
+  { slug: "unlimited-license", sku: "TA-LIC-UNLIMITED", ...text.licenceTiers.unlimited }
 ] as const;
 
 type Tier = (typeof tiers)[number];
@@ -50,15 +51,15 @@ function paidCredit(order: Order, item: OrderLineItem) {
 export function sampleLicence(orders: readonly Order[], now = Date.now()): Licence | LicenceReview | undefined {
   const matches = orders.filter((order) => order.items.some(mentionsLicence));
   if (!matches.length) return;
-  if (matches.length !== 1) return { reason: "Several orders include licences. We need to check which one applies." };
+  if (matches.length !== 1) return { reason: text.licence.reviews.severalOrders };
   const [order] = matches;
   const { orderNumber, status, paymentStatus, refundedTotal } = order;
   if (status === "cancelled" || status === "refunded" || paymentStatus === "refunded" ||
       paymentStatus === "partially_refunded" || (refundedTotal !== undefined && refundedTotal !== 0)) {
-    return { orderNumber, reason: "A cancellation or refund affects this order. We need to check your coverage." };
+    return { orderNumber, reason: text.licence.reviews.refunded };
   }
   if (status !== "fulfilled" || paymentStatus !== "paid") {
-    return { orderNumber, reason: "Coverage can be checked after payment and fulfilment." };
+    return { orderNumber, reason: text.licence.reviews.unpaid };
   }
 
   const [item] = order.items;
@@ -69,7 +70,7 @@ export function sampleLicence(orders: readonly Order[], now = Date.now()): Licen
   const incomplete = orders.some((entry) => !entry.items.length ||
     entry.itemCount !== entry.items.reduce((sum, line) => sum + line.quantity, 0));
   if (!orderNumber.trim() || !tier || !updatesEnd || !creditCents || incomplete) {
-    return { orderNumber, reason: "We need to check your coverage and upgrade options manually." };
+    return { orderNumber, reason: text.licence.reviews.unclear };
   }
   return { tier, orderNumber, updatesEnd, updatesEnded: updatesEnd.getTime() <= now, creditCents };
 }

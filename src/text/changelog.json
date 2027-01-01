@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Changelog",
+    "description": "Recent releases and what changed in each one."
+  },
+  "eyebrow": "Changelog",
+  "title": "Changelog",
+  "lede": "What shipped, and when.",
+  "emptyTitle": "Coming soon",
+  "emptyDescription": "Release notes appear here once the first one is published."
+}

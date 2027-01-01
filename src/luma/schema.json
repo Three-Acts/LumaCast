@@ -56,7 +56,7 @@
       { "key": "position", "label": "Platform order", "type": "number", "required": true },
       { "key": "requirements", "label": "Requirements", "type": "text", "required": true },
       { "key": "file", "label": "GitHub installer filename", "type": "text", "required": true },
-      { "key": "size", "label": "Size in MB", "type": "number", "required": true },
+      { "key": "size", "label": "Size in MB", "type": "number" },
       { "key": "alternate", "label": "Alternate filename", "type": "text" },
       { "key": "otherSize", "label": "Alternate size in MB", "type": "number" }
     ]

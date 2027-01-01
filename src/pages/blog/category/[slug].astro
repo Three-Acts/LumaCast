@@ -1,6 +1,6 @@
 ---
 import type { ArticleCategory } from "@three-acts/sdk/content";
-import { loadArticleCategories, loadArticles } from "../../../content/loaders";
+import { loadArticleCategories, loadSiteName, loadArticles } from "../../../content/loaders";
 import BaseLayout from "../../../layouts/base-layout.astro";
 import { blogCategoryMeta } from "../../../page-meta";
 import { BlogCategoryPage } from "../../../views/blog/blog-category-page";
@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 type Props = { category: ArticleCategory };
 
 const { category } = Astro.props;
-const meta = blogCategoryMeta(category);
+const meta = blogCategoryMeta(category, await loadSiteName());
 
 const [articles, categories] = await Promise.all([loadArticles(), loadArticleCategories()]);
 const categoryArticles = articles.filter((article) => article.categorySlug === category.slug);

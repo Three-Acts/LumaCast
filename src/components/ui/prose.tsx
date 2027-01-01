@@ -3,8 +3,9 @@ import { Fragment, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "../../lib/class-names";
 import { isExternalHref, isSafeHref, parseArticleBody, type ArticleInline } from "@three-acts/sdk/content";
 import { isSiteLinkEnabled } from "../../site-capabilities";
+import { localPath } from "../../lib/locale";
 
-const linkClass = "text-ink underline decoration-hairline underline-offset-sm hover:no-underline";
+const linkClass = "link-text text-ink";
 
 /** Inline formatting from the shared body AST. Text is always a React text node, never HTML. */
 function renderInline(nodes: readonly ArticleInline[], keyPrefix: string): ReactNode[] {
@@ -25,7 +26,7 @@ function renderInline(nodes: readonly ArticleInline[], keyPrefix: string): React
       case "link":
         // The parser already drops unsafe hrefs; the renderer checks again so no AST can produce one.
         return isSafeHref(node.href) && isSiteLinkEnabled(node.href, undefined, import.meta.env?.SITE) ? (
-          <a key={key} href={node.href} className={linkClass} {...(isExternalHref(node.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          <a key={key} href={localPath(node.href)} className={linkClass} {...(isExternalHref(node.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
             {renderInline(node.children, key)}
           </a>
         ) : (
@@ -78,7 +79,7 @@ function Root({ body, className, ...props }: ProseProps) {
         if (block.type === "ul" || block.type === "ol") {
           const List = block.type === "ul" ? "ul" : "ol";
           return (
-            <List key={key} className={block.type === "ul" ? "flex list-disc flex-col gap-xs pl-lg marker:text-ink" : "flex list-decimal flex-col gap-xs pl-lg marker:text-ink"}>
+            <List key={key} className={block.type === "ul" ? "flex list-disc flex-col gap-xs ps-lg marker:text-ink" : "flex list-decimal flex-col gap-xs ps-lg marker:text-ink"}>
               {block.items.map((item, itemIndex) => (
                 <li key={itemIndex}>{renderInline(item, `${key}-${itemIndex}`)}</li>
               ))}
@@ -87,7 +88,7 @@ function Root({ body, className, ...props }: ProseProps) {
         }
         if (block.type === "quote") {
           return (
-            <blockquote key={key} className="flex flex-col gap-sm border-l-thick border-line-strong pl-lg">
+            <blockquote key={key} className="flex flex-col gap-sm border-s-thick border-line-strong ps-lg">
               {block.paragraphs.map((paragraph, paragraphIndex) => (
                 <p key={paragraphIndex}>{renderInline(paragraph, `${key}-${paragraphIndex}`)}</p>
               ))}

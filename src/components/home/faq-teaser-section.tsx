@@ -1,7 +1,9 @@
 import type { Faq } from "@three-acts/sdk/content";
 import { Section } from "../layout/section";
 import { Button } from "../ui/button";
+import { Disclosure } from "../ui/disclosure";
 import { Prose } from "../ui/prose";
+import text from "../../text/home.json";
 
 type FaqTeaserSectionProps = {
   /** Already selected by the caller — general/shipping FAQs, up to 4. */
@@ -19,27 +21,19 @@ export function FaqTeaserSection({ faqs }: FaqTeaserSectionProps) {
       <Section.Container className="max-w-article">
         <Section.Header
           align="center"
-          eyebrow="Good to know"
-          title="Common questions"
+          eyebrow={text.faq.eyebrow}
+          title={text.faq.title}
           action={
             <Button.Link href="/faq" variant="ghost" icon="arrow">
-              See all FAQs
+              {text.faq.link}
             </Button.Link>
           }
         />
-        <div className="flex flex-col border-t border-line">
+        <div className="border-b border-line-strong">
           {faqs.map((faq) => (
-            <details key={faq.id} className="group border-b border-line py-lg">
-              <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-md text-body font-medium text-ink [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <span aria-hidden="true" className="shrink-0 text-h3 leading-none text-ink">
-                  +
-                </span>
-              </summary>
-              <div className="mt-md">
-                <Prose.Root body={faq.answer} />
-              </div>
-            </details>
+            <Disclosure key={faq.id} title={faq.question}>
+              <Prose.Root body={faq.answer} />
+            </Disclosure>
           ))}
         </div>
       </Section.Container>

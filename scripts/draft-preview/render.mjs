@@ -1,5 +1,6 @@
+import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,7 +12,9 @@ import loadDirective from "@astrojs/runtime/client/load.prebuilt.js";
 import mediaDirective from "@astrojs/runtime/client/media.prebuilt.js";
 import onlyDirective from "@astrojs/runtime/client/only.prebuilt.js";
 import visibleDirective from "@astrojs/runtime/client/visible.prebuilt.js";
-import { sortTestimonials, toTestimonial } from "@three-acts/sdk/content";
+import { sortTestimonials, toSiteSettings, toTestimonial } from "@three-acts/sdk/content";
+import { detailRoutes } from "../../src/content/detail-routes.ts";
+import { localPath, pagePathname } from "../../src/lib/locale.ts";
 import { FAQ_TOPICS } from "../../src/views/faq/topics.ts";
 import { pickFeaturedTestimonials } from "../../src/views/home/select.ts";
 
@@ -26,20 +29,17 @@ const runtimeScripts = [loadDirective, idleDirective, mediaDirective, onlyDirect
 
 await initModuleLexer();
 
-// These are the routes owned by this particular website. Client sites can change
-// them alongside getStaticPaths, without changing Source or the platform API.
-const detailRoutes = new Map([
-  ["custom-guides", "/docs/"],
-  ["articles", "/blog/"],
-  ["authors", "/authors/"],
-  ["article-categories", "/blog/category/"],
-  ["products", "/shop/"],
-  ["product-categories", "/shop/category/"]
-]);
+// Match the API's safe preview segments, including dotted release names,
+// while excluding hidden paths and dot-segment traversal.
+function pageSegment(value) {
+  return typeof value === "string" && /^[\w~-][\w.~-]{0,254}$/.test(value);
+}
 
 function pagePath(value) {
   if (value === "/") return "/";
-  return typeof value === "string" && /^\/[\w-]+(?:\/[\w-]+)*\/?$/.test(value) ? value.replace(/\/$/, "") : null;
+  if (typeof value !== "string" || !value.startsWith("/") || value.length > 512) return null;
+  const path = value.replace(/\/$/, "");
+  return path.slice(1).split("/").every(pageSegment) ? path : null;
 }
 
 // Omit both sides of a collision, even on case-insensitive filesystems. Choosing
@@ -59,8 +59,7 @@ function routedCollections(collections) {
   const result = { ...collections };
   for (const id of detailRoutes.keys()) {
     if (!Object.hasOwn(collections, id)) continue;
-    result[id] = uniqueRoutes(collections[id], ({ slug }) =>
-      typeof slug === "string" && /^[\w-]{1,255}$/.test(slug) ? slug : null);
+    result[id] = uniqueRoutes(collections[id], ({ slug }) => pageSegment(slug) ? slug : null);
   }
   if (collections["page-settings"]) {
     result["page-settings"] = uniqueRoutes(collections["page-settings"], values => pagePath(values.pagePath))
@@ -90,14 +89,16 @@ function pageRecords(paths, collections, settingsPages) {
   return records;
 }
 
-function selectedPage({ path, target }, collections, settingsPages) {
+function selectedPage({ path, target, collections: original }, collections, settingsPages) {
   if (path !== undefined) return pagePath(path);
   if (!target) return "/";
   const { collectionId, recordId } = target;
   const rows = collections[collectionId];
-  if (!Array.isArray(rows)) return null;
+  if (!Array.isArray(original[collectionId]) || !original[collectionId].some(row => row.id === recordId)) return null;
   const values = rows.find(row => row.id === recordId)?.values;
-  if (!values) return null;
+  // Invalid or ambiguous slugs are excluded from routed collections. Never
+  // guess a detail page or open a different record that shares the slug.
+  if (!values) return collectionId === "page-settings" ? null : "/";
   if (collectionId === "page-settings") {
     // During preflight this is only a candidate. After the build require its
     // exact owner in the local manifest and a generated HTML file.
@@ -110,14 +111,25 @@ function selectedPage({ path, target }, collections, settingsPages) {
   if (collectionId === "custom-releases") return "/whats-new";
   if (collectionId === "custom-downloads") return "/download";
   if (collectionId === "site-settings") return rows[0]?.id === recordId ? "/" : null;
-  if (collectionId === "faqs") return FAQ_TOPICS.some(topic => topic.value === values.topic) ? "/faq" : null;
+  if (collectionId === "faqs") return FAQ_TOPICS.some(topic => topic.value === values.topic) ? "/faq" : "/";
   if (collectionId === "testimonials") {
     // Match about.astro's actual selection rather than previewing an unrelated quote.
     const shown = pickFeaturedTestimonials(sortTestimonials(rows.map(toTestimonial)), 3, 4);
-    return shown.some(item => item.id === recordId) ? "/about" : null;
+    return shown.some(item => item.id === recordId) ? "/about" : "/";
   }
   const prefix = detailRoutes.get(collectionId);
-  return prefix ? prefix + values.slug : null;
+  return prefix ? prefix + values.slug : "/";
+}
+
+function siteLanguages({ collections }) {
+  const [settings] = collections["site-settings"] ?? [];
+  return settings ? toSiteSettings(settings).languages : [];
+}
+
+// An address names its own language. A record opens in the one Source asked for.
+function previewLanguage(input, languages = siteLanguages(input)) {
+  const { path, locale } = input;
+  return languages.find((language) => path === undefined ? language === locale : pagePathname(path, language) !== path) ?? "";
 }
 
 export function pageFor(input, settingsPages = new Set()) {
@@ -130,7 +142,7 @@ async function generatedPages(output) {
   for (const entry of entries) {
     if (entry.name !== "index.html" || !entry.isFile()) continue;
     const path = entry.parentPath.slice(output.length).replaceAll("\\", "/") || "/";
-    if (path !== "/" && !/^\/[\w-]+(?:\/[\w-]+)*$/.test(path)) continue;
+    if (!pagePath(path)) continue;
     pages.set(path, join(entry.parentPath, entry.name));
   }
   return pages;
@@ -138,7 +150,7 @@ async function generatedPages(output) {
 
 /** Discover settings in the same private build as the document. Never read a
  * production manifest, which may have a different set of routes or features. */
-export async function previewIndex(output, config, input) {
+export async function previewIndex(output, config, input, capturePages) {
   const pages = await generatedPages(output);
   const manifest = join(output, "three-acts-pages.json");
   if ((await stat(manifest)).size > 256 * 1024) throw new Error("Preview page index exceeds the route limit.");
@@ -151,10 +163,15 @@ export async function previewIndex(output, config, input) {
     settings.add(route.path);
   }
   const paths = [...pages.keys()].sort();
-  const records = pageRecords(paths, input.collections, settings);
+  const collections = routedCollections(input.collections);
+  const records = pageRecords(paths, collections, settings);
   const owners = new Set(records.filter(record => record.collectionId === "page-settings").map(record => record.path));
-  const path = selectedPage(input, input.collections, owners);
-  if (!path || !pages.has(path)) return null;
+  const requested = selectedPage(input, collections, owners);
+  if (!requested) return null;
+  const landingOnItem = input.path === undefined && input.target && input.target.collectionId !== "page-settings";
+  const path = landingOnItem && !pages.has(requested) ? "/" : requested;
+  if (!pages.has(path)) return null;
+  await capturePages?.(pages);
   return { file: pages.get(path), path, paths, pageRecords: records };
 }
 
@@ -223,27 +240,116 @@ async function collectRuntimeModules(output) {
   return modules;
 }
 
+// Local Source previews can follow links without rebuilding the entire site.
+// The server owns just one bounded, short-lived in-memory snapshot. Match the
+// complete input except the route, and always rebuild on open or refresh.
+export function navigationRenderer() {
+  let cached;
+  let expiry;
+  return async (input, config, signal) => {
+    const { path, navigation, ...snapshot } = input;
+    const key = createHash("sha256").update(JSON.stringify({ ...snapshot, locale: previewLanguage(input) })).digest("hex");
+    if (navigation === true && cached?.key === key && cached.docs.has(path)) {
+      return { ...cached.page, path, html: cached.docs.get(path) };
+    }
+    clearTimeout(expiry);
+    cached = undefined;
+    const docs = new Map();
+    const page = await render(input, config, signal, async (pages) => {
+      let remaining = 24 * 1024 * 1024;
+      for (const [route, file] of pages) {
+        signal?.throwIfAborted();
+        const size = (await stat(file)).size;
+        if (size > 2 * 1024 * 1024 || size > remaining) continue;
+        remaining -= size;
+        docs.set(route, await readFile(file, "utf8"));
+      }
+    });
+    if (page) {
+      cached = { key, docs, page };
+      expiry = setTimeout(() => { cached = undefined; }, 120_000).unref();
+    }
+    return page;
+  };
+}
+
+// Each render works in a private copy of the site that holds unpublished
+// content. Its name carries the renderer's process ID, so a later start can
+// tell an abandoned copy from one that is still in use.
+const renderPrefix = "three-acts-render-";
+const activeRenders = new Set();
+
+function running(pid) {
+  if (!(pid > 0)) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error.code === "EPERM";
+  }
+}
+
+async function abandoned(directory, name) {
+  const [, owner] = /^three-acts-render-(\d+)-[A-Za-z0-9]{6}$/.exec(name) ?? [];
+  const path = join(directory, name);
+  const info = await lstat(path);
+  if (!info.isDirectory() || activeRenders.has(path) || process.getuid && info.uid !== process.getuid()) return false;
+  if (owner) {
+    // A killed renderer can leave its Astro build running for a few seconds.
+    const builder = await readFile(join(path, ".builder-pid"), "utf8").catch(() => "");
+    return (Number(owner) === process.pid || !running(Number(owner))) && !running(Number(builder));
+  }
+  // Copies from before names carried an ID. No render lasts an hour.
+  return /^three-acts-render-[A-Za-z0-9]{6}$/.test(name) && Date.now() - info.mtimeMs > 3_600_000 &&
+    Boolean(await stat(join(path, ".draft-content.json")).catch(() => null));
+}
+
+/** Remove copies left behind by a renderer that was killed mid-build. */
+export async function sweepRenders(directory = tmpdir()) {
+  for (const name of await readdir(directory)) {
+    if (!name.startsWith(renderPrefix)) continue;
+    const path = join(directory, name);
+    try {
+      if (await abandoned(directory, name)) await rm(path, { recursive: true, force: true });
+    } catch {
+      // Another process removed it, or it cannot be read. Leave it.
+    }
+  }
+}
+
 /** A fresh build also resets the SDK and loader caches and discovers new slugs. */
-export async function render(input, config, signal) {
+export async function render(request, config, signal, capturePages) {
+  const languages = siteLanguages(request);
+  const language = previewLanguage(request, languages);
+  // Everything below works with a page's own address. Only the result carries its language.
+  const address = (page) => localPath(page, language);
+  const input = request.path === undefined ? request : { ...request, path: pagePathname(request.path, language) };
   const collections = routedCollections(input.collections);
   if (!selectedPage(input, collections)) return null;
-  return withDraftBuild({ ...input, collections }, config, signal, async output => {
-    const index = await previewIndex(output, config, { ...input, collections });
+  return withDraftBuild({ ...input, collections, language, languages }, config, signal, async (output) => {
+    const index = await previewIndex(output, config, input, capturePages &&
+      ((pages) => capturePages(new Map([...pages].map(([page, file]) => [address(page), file])))));
     if (!index) return null;
     const { file, path, paths, pageRecords } = index;
     if ((await stat(file)).size > 2 * 1024 * 1024) throw new Error("Page exceeds preview size limit.");
     if (runtimeScripts.length > maxRuntimeScripts || runtimeScripts.some(script => typeof script !== "string" || script.length > maxRuntimeScriptLength)) {
       throw new Error("Preview hydration scripts exceed the size limit.");
     }
-    const runtime = { modules: await collectRuntimeModules(output), scripts: [...runtimeScripts] };
-    return { path, html: await readFile(file, "utf8"), runtime, paths, pageRecords, mediaOrigin: config.mediaOrigin };
+    const runtime = {
+      modules: await collectRuntimeModules(output),
+      scripts: [...runtimeScripts]
+    };
+    return {
+      path: address(path), html: await readFile(file, "utf8"), runtime, paths: paths.map(address),
+      pageRecords: pageRecords.map((record) => ({ ...record, path: address(record.path) })), mediaOrigin: config.mediaOrigin
+    };
   });
 }
 
 /** The callback can read the private build only until it resolves. */
-export async function withDraftBuild(input, config, signal, inspect) {
-  const { collections } = input;
-  const cwd = await mkdtemp(join(tmpdir(), "three-acts-render-"));
+export async function withDraftBuild({ language = "", languages = [], collections, ...input }, config, signal, inspect) {
+  const cwd = await mkdtemp(join(tmpdir(), `${renderPrefix}${process.pid}-`));
+  activeRenders.add(cwd);
   try {
     // Only copy trusted website source. Never reuse the deployable dist directory,
     // inherit a production .env file or pass the renderer credential to Astro.
@@ -261,26 +367,22 @@ export async function withDraftBuild(input, config, signal, inspect) {
     for (const name of await readdir(modules)) {
       if (!name.startsWith(".")) await symlink(join(modules, name), join(cwd, "node_modules", name), "dir");
     }
-    // Keep the selected working copy separate from its published FAQ. A
-    // translation or another route must still resolve against the live value.
-    const baseline = input.faqBaseline;
-    if (input.target?.collectionId === "faqs" && baseline?.id === input.target.recordId && baseline?.publishStatus === "published") {
-      collections["preview-faq-baseline"] = [baseline];
-    }
     await writeFile(join(cwd, ".draft-content.json"), JSON.stringify(collections), { mode: 0o600 });
-    await run(process.execPath, ["node_modules/astro/bin/astro.mjs", "build", "--silent"], {
+    const build = run(process.execPath, ["node_modules/astro/bin/astro.mjs", "build", "--silent"], {
       cwd, signal, timeout: 18000, killSignal: "SIGKILL", maxBuffer: 1024 * 1024,
       env: {
         PATH: process.env.PATH, HOME: cwd, ASTRO_TELEMETRY_DISABLED: "1",
         CONTENT_SOURCE: "draft", THREE_ACTS_DRAFT_WORKER: "1",
-        PUBLIC_WORKSPACE: config.workspace, PUBLIC_SITE: config.site,
-        PUBLIC_MEDIA_ORIGIN: config.mediaOrigin ?? "", VITE_SITE_URL: config.siteUrl ?? "",
+        PUBLIC_WORKSPACE: config.workspace, PUBLIC_SITE: config.site, SITE_LANGUAGE: language, SITE_LANGUAGES: languages.join(" "),
         DRAFT_FAQ_ID: input.target?.collectionId === "faqs" ? input.target.recordId : "",
+        PUBLIC_MEDIA_ORIGIN: config.mediaOrigin ?? "", VITE_SITE_URL: config.siteUrl ?? "",
         SITE_FEATURES: input.features.filter((name) => name !== "analytics").join(",")
       }
     });
+    await Promise.all([build, writeFile(join(cwd, ".builder-pid"), String(build.child.pid ?? ""))]);
     return await inspect(join(cwd, "dist"));
   } finally {
     await rm(cwd, { recursive: true, force: true });
+    activeRenders.delete(cwd);
   }
 }

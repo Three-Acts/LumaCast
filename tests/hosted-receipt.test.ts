@@ -4,6 +4,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { HostedCheckoutResponse } from "@three-acts/sdk/commerce";
 import { HostedReceipt } from "../src/components/checkout/hosted-receipt";
+import { PaymentEnded } from "../src/components/checkout/payment-receipt";
+import { Price } from "../src/components/ui/price";
 import { ContactDetails } from "../src/components/info/contact-details";
 
 type Payment = HostedCheckoutResponse["payment"];
@@ -33,6 +35,24 @@ test("a guest can save just the bound receipt, including a later refund and net 
   }
 });
 
+test("an item priced at zero reads Free on the page and in the saved receipt, and totals stay amounts", () => {
+  const items = [{ title: "Sample", quantity: 1, lineTotal: 0 }, { title: "Setup", quantity: 1, lineTotal: 4 }];
+  const html = render({ ...payment, receipt: { ...receipt, items, subtotal: 4, discountTotal: 4, total: 0 } });
+  assert.match(html, /Sample × 1<\/span><span[^>]*>Free<\/span>/);
+  assert.match(html, /Setup × 1<\/span><span[^>]*>\$4\.00<\/span>/);
+  assert.match(html, /<dt>Total paid<\/dt><dd[^>]*>\$0\.00<\/dd>/);
+  assert.match(decodeURIComponent(html), /Sample × 1 {2}Free\n/);
+  assert.match(renderToStaticMarkup(createElement(Price.Root, { amount: 0, currency: "ZAR" })), />Free</);
+});
+
+test("a collected order says so on the page and in the saved receipt", () => {
+  const collected = { ...receipt, collection: true };
+  const html = render({ ...payment, receipt: collected });
+  assert.match(html, /Collection\..*where and when to collect/);
+  assert.match(decodeURIComponent(html), /where and when to collect[^]*where and when to collect/);
+  assert.doesNotMatch(render(payment), /where and when to collect/);
+});
+
 test("missing receipt, order reference or proof never offers a saved purchase", () => {
   assert.equal(render({ ...payment, receipt: undefined }), "");
   assert.match(render({ ...payment, receipt: null }), /Check receipt again/);
@@ -42,6 +62,15 @@ test("missing receipt, order reference or proof never offers a saved purchase", 
   const summary = render({ ...payment, receipt: undefined, refund: { refundedTotal: 12, total: 12, currency: "USD" } });
   assert.match(summary, /Refunded/);
   assert.doesNotMatch(summary, /Save receipt/);
+});
+
+test("a payment that failed or expired asks a charged shopper to contact support before paying again", () => {
+  for (const [status, title] of [["failed", "Payment failed"], ["expired", "Your time to pay ran out"]] as const) {
+    const html = renderToStaticMarkup(createElement(PaymentEnded, { status }));
+    assert.ok(html.includes(title));
+    assert.match(html, /href="\/checkout"[^>]*>Return to checkout<\/a> to try again\./);
+    assert.match(html, /If you were charged, <a href="\/contact#order-help"[^>]*>contact support<\/a> before paying again\./);
+  }
 });
 
 test("guest recovery guidance is available from the commerce contact page without payment state", () => {

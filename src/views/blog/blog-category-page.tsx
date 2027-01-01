@@ -7,6 +7,10 @@ import { Breadcrumb } from "../../components/ui/breadcrumb";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { EmptyState } from "../../components/ui/empty-state";
+import { pagePath } from "../../content/routable";
+import { inSentence } from "../../lib/format";
+import { fill } from "../../lib/text";
+import text from "../../text/journal.json";
 
 type BlogCategoryPageProps = {
   category: ArticleCategory;
@@ -25,8 +29,8 @@ export function BlogCategoryPage({ category, articles, categories, counts, total
   return (
     <Section.Root>
       <Section.Container>
-        <Breadcrumb.Root items={[{ label: "Journal", href: "/blog" }, { label: category.name }]} className="mb-2xl" />
-        <Section.Header eyebrow="Journal" title={category.name} lede={category.description || undefined} />
+        <Breadcrumb.Root items={[{ label: text.breadcrumb, href: "/blog" }, { label: category.name }]} className="mb-2xl" />
+        <Section.Header eyebrow={text.eyebrow} titleAs="h1" title={category.name} lede={category.description || undefined} />
         <CategoryNav
           categories={categories}
           counts={counts}
@@ -41,7 +45,7 @@ export function BlogCategoryPage({ category, articles, categories, counts, total
               <Card.Article
                 key={article.slug}
                 title={article.title}
-                href={`/blog/${article.slug}`}
+                href={pagePath("/blog", article.slug)}
                 image={article.coverImage}
                 meta={articleMetaLine(article, categories, { includeCategory: false })}
               />
@@ -49,11 +53,11 @@ export function BlogCategoryPage({ category, articles, categories, counts, total
           </Grid.Root>
         ) : (
           <EmptyState.Root
-            title={`No ${category.name.toLowerCase()} articles yet`}
-            description="Check back soon — new articles are on the way."
+            title={fill(text.emptyCategoryTitle, { category: inSentence(category.name) })}
+            description={text.emptyDescription}
             action={
               <Button.Link href="/blog" variant="secondary">
-                Browse the journal
+                {text.journalLink}
               </Button.Link>
             }
           />

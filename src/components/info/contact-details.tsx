@@ -1,4 +1,6 @@
 import { site } from "../../site";
+import common from "../../text/common.json";
+import text from "../../text/contact.json";
 
 /**
  * The bordered "get in touch" module for `/contact`'s left column: email,
@@ -9,23 +11,20 @@ export function ContactDetails({ orderHelp = false }: { orderHelp?: boolean }) {
   return (
     <div className="flex flex-col gap-2xl border border-line-strong rounded-card bg-surface p-xl desktop:p-2xl">
       <div className="flex flex-col gap-xs">
-        <h2 className="text-small uppercase tracking-eyebrow text-ink">Email</h2>
-        <a href={`mailto:${site.email}`} className="focus-ring w-fit text-body text-ink hover:underline">
+        <h2 className="text-small uppercase tracking-eyebrow text-ink">{common.fields.email}</h2>
+        <a href={`mailto:${site.email}`} className="link-plain w-fit text-body text-ink">
           {site.email}
         </a>
         {orderHelp && (
           <section className="mt-md flex flex-col gap-2xs text-ink" id="order-help">
-            <h3 className="text-body font-medium">Lost your guest order number?</h3>
-            <p className="text-small">
-              Email us from your checkout address with the payment date, amount and currency.
-              Check with us before paying again. Please leave out card and bank details.
-            </p>
+            <h3 className="text-body font-medium">{text.orderHelp.title}</h3>
+            <p className="text-small">{text.orderHelp.body}</p>
           </section>
         )}
       </div>
 
       <div className="flex flex-col gap-xs border-t border-line pt-xl">
-        <h2 className="text-small uppercase tracking-eyebrow text-ink">Support hours</h2>
+        <h2 className="text-small uppercase tracking-eyebrow text-ink">{text.hoursTitle}</h2>
         <dl className="flex flex-col gap-2xs">
           {site.hours.map((entry) => (
             <div key={entry.days} className="flex flex-wrap justify-between gap-md text-body text-ink">
@@ -37,7 +36,7 @@ export function ContactDetails({ orderHelp = false }: { orderHelp?: boolean }) {
       </div>
 
       <div className="flex flex-col gap-xs border-t border-line pt-xl">
-        <h2 className="text-small uppercase tracking-eyebrow text-ink">Address</h2>
+        <h2 className="text-small uppercase tracking-eyebrow text-ink">{common.fields.address}</h2>
         <address className="not-italic text-body text-ink">
           {site.address.street}
           <br />
@@ -48,7 +47,7 @@ export function ContactDetails({ orderHelp = false }: { orderHelp?: boolean }) {
       </div>
 
       <div className="flex flex-col gap-xs border-t border-line pt-xl">
-        <h2 className="text-small uppercase tracking-eyebrow text-ink">Elsewhere</h2>
+        <h2 className="text-small uppercase tracking-eyebrow text-ink">{text.socialTitle}</h2>
         <ul className="flex flex-wrap gap-md">
           {site.social.map((link) => (
             <li key={link.label}>
@@ -56,7 +55,7 @@ export function ContactDetails({ orderHelp = false }: { orderHelp?: boolean }) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring text-body text-ink hover:underline"
+                className="link-plain text-body text-ink"
               >
                 {link.label}
               </a>

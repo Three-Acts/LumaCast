@@ -56,6 +56,10 @@ export async function captureHomepage(output) {
     });
     const jpeg = await page.screenshot({ type: "jpeg", quality: 85, animations: "disabled", timeout: 10000 });
     await writeFile(join(root, "three-acts-thumbnail.jpg"), jpeg);
+    // The Astro hook packaged the Vercel output before this postbuild step.
+    await writeFile(join(root, "../.vercel/output/static/three-acts-thumbnail.jpg"), jpeg).catch(error => {
+      if (error.code !== "ENOENT") throw error;
+    });
     console.log("Captured the desktop homepage thumbnail.");
   } finally {
     await browser.close();

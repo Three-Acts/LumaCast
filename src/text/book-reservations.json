@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "title": "Reserve a table",
+    "description": "Reserve a table at {siteName}."
+  },
+  "eyebrow": "Reservations",
+  "title": "Reserve a table",
+  "lede": "Tell us how many you are, then choose a day and a time."
+}

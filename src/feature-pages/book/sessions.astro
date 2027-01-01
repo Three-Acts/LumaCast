@@ -1,0 +1,7 @@
+---
+import BookingPage from "../../components/bookings/booking-page.astro";
+import { bookMeta } from "../../page-meta";
+import text from "../../text/book-sessions.json";
+---
+
+<BookingPage meta={await bookMeta("/book/sessions")} text={text} />

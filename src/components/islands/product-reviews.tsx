@@ -2,8 +2,11 @@ import { useEffect, useRef, useState, useSyncExternalStore, type SubmitEvent } f
 import { shopApiPaths, type ProductReview, type SubmitReviewRequest } from "@three-acts/sdk/commerce";
 import { ApiRequestError } from "@three-acts/sdk";
 import { apiFetch } from "../../lib/api-client";
+import { platformMessage } from "../../lib/platform-message";
 import { formatDate } from "../../lib/format";
 import { sessionStore } from "../../lib/session-store";
+import common from "../../text/common.json";
+import text from "../../text/reviews.json";
 import { Section } from "../layout/section";
 import { readReviewReceipt, RECEIPT_LIFETIME, reviewReceiptKey, saveReviewReceipt } from "../shop/review-receipt";
 import { Badge } from "../ui/badge";
@@ -55,15 +58,15 @@ function ReviewsSummary({ slug }: { slug: string }) {
   const { status, reviews } = useProductReviews(slug);
 
   if (status === "loading") {
-    return <p className="text-small text-ink">Loading reviews</p>;
+    return <p className="text-small text-ink">{text.summaryLoading}</p>;
   }
   if (status === "error") {
     return null;
   }
   if (reviews.length === 0) {
     return (
-      <a href="#reviews" className="focus-ring text-small text-ink underline decoration-hairline underline-offset-sm hover:no-underline">
-        No published reviews yet
+      <a href="#reviews" className="link-text text-small text-ink">
+        {text.summaryEmpty}
       </a>
     );
   }
@@ -78,11 +81,11 @@ function ReviewsSummary({ slug }: { slug: string }) {
 }
 
 const RATING_OPTIONS: Array<{ value: 1 | 2 | 3 | 4 | 5; label: string }> = [
-  { value: 5, label: "5 — Excellent" },
-  { value: 4, label: "4 — Good" },
-  { value: 3, label: "3 — Average" },
-  { value: 2, label: "2 — Poor" },
-  { value: 1, label: "1 — Terrible" }
+  { value: 5, label: text.ratings.excellent },
+  { value: 4, label: text.ratings.good },
+  { value: 3, label: text.ratings.average },
+  { value: 2, label: text.ratings.poor },
+  { value: 1, label: text.ratings.terrible }
 ];
 
 type ReviewFormValues = { title: string; customerName: string; customerEmail: string; rating: string; body: string };
@@ -124,16 +127,16 @@ function ReviewForm({ slug, receiptKey, submitting, onSubmittingChange, onSubmit
     if (request.current || !isAuthor()) return;
     const form = event.currentTarget;
     const nextErrors: Record<string, string> = {};
-    if (!values.title.trim()) nextErrors.title = "Give your review a title.";
-    else if (values.title.trim().length > 120) nextErrors.title = "Use 120 characters or fewer.";
-    if (!values.customerName.trim()) nextErrors.customerName = "Your name is required.";
-    else if (values.customerName.trim().length > 80) nextErrors.customerName = "Use 80 characters or fewer.";
+    if (!values.title.trim()) nextErrors.title = text.errors.titleMissing;
+    else if (values.title.trim().length > 120) nextErrors.title = text.errors.titleTooLong;
+    if (!values.customerName.trim()) nextErrors.customerName = text.errors.nameMissing;
+    else if (values.customerName.trim().length > 80) nextErrors.customerName = text.errors.nameTooLong;
     if (values.customerEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.customerEmail.trim())) {
-      nextErrors.customerEmail = "Enter a valid email address or leave this blank.";
+      nextErrors.customerEmail = text.errors.emailInvalid;
     }
-    if (!values.rating) nextErrors.rating = "Choose a rating.";
-    if (!values.body.trim()) nextErrors.body = "Tell us what you thought.";
-    else if (values.body.trim().length > 3000) nextErrors.body = "Use 3,000 characters or fewer.";
+    if (!values.rating) nextErrors.rating = text.errors.ratingMissing;
+    if (!values.body.trim()) nextErrors.body = text.errors.bodyMissing;
+    else if (values.body.trim().length > 3000) nextErrors.body = text.errors.bodyTooLong;
     setErrors(nextErrors);
     setFormError(null);
     if (Object.keys(nextErrors).length > 0) {
@@ -163,7 +166,7 @@ function ReviewForm({ slug, receiptKey, submitting, onSubmittingChange, onSubmit
       });
       if (isCurrent()) onSubmitted(review.id, form.contains(document.activeElement) || document.activeElement === document.body);
     } catch (thrown) {
-      if (isCurrent()) setFormError(thrown instanceof ApiRequestError ? thrown.message : "Something went wrong. Try again.");
+      if (isCurrent()) setFormError(thrown instanceof ApiRequestError ? platformMessage(thrown.message) : text.errors.failed);
     } finally {
       request.current = null;
       if (isCurrent()) onSubmittingChange(false);
@@ -172,26 +175,27 @@ function ReviewForm({ slug, receiptKey, submitting, onSubmittingChange, onSubmit
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-busy={submitting}>
-      <fieldset disabled={submitting} className="flex min-w-0 flex-col gap-lg border border-line-strong rounded-card bg-surface p-xl">
-        <Field.Root label="Review title" error={errors.title} required>
+      <div className="flex flex-col gap-lg border border-line-strong rounded-card bg-surface p-xl">
+        <Field.Root label={text.form.title} error={errors.title} required>
           <Field.Input
             value={values.title}
             onChange={(event) => set("title", event.target.value)}
-            placeholder="Sum it up in a few words"
+            placeholder={text.form.titlePlaceholder}
+            readOnly={submitting}
           />
         </Field.Root>
         <div className="grid gap-lg min-landscape:grid-cols-2">
-          <Field.Root label="Your name" error={errors.customerName} required>
-            <Field.Input value={values.customerName} onChange={(event) => set("customerName", event.target.value)} autoComplete="name" />
+          <Field.Root label={text.form.name} error={errors.customerName} required>
+            <Field.Input readOnly={submitting} value={values.customerName} onChange={(event) => set("customerName", event.target.value)} autoComplete="name" />
           </Field.Root>
-          <Field.Root label="Email" hint="Optional — never shown publicly." error={errors.customerEmail}>
-            <Field.Input type="email" value={values.customerEmail} onChange={(event) => set("customerEmail", event.target.value)} autoComplete="email" />
+          <Field.Root label={common.fields.email} hint={text.form.emailHint} error={errors.customerEmail}>
+            <Field.Input type="email" readOnly={submitting} value={values.customerEmail} onChange={(event) => set("customerEmail", event.target.value)} autoComplete="email" />
           </Field.Root>
         </div>
-        <Field.Root label="Rating" error={errors.rating} required>
-          <Field.Select value={values.rating} onChange={(event) => set("rating", event.target.value)}>
+        <Field.Root label={text.form.rating} error={errors.rating} required>
+          <Field.Select disabled={submitting} value={values.rating} onChange={(event) => set("rating", event.target.value)}>
             <option value="" disabled>
-              Select a rating
+              {text.form.ratingPlaceholder}
             </option>
             {RATING_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -200,8 +204,8 @@ function ReviewForm({ slug, receiptKey, submitting, onSubmittingChange, onSubmit
             ))}
           </Field.Select>
         </Field.Root>
-        <Field.Root label="Your review" error={errors.body} required>
-          <Field.Textarea value={values.body} onChange={(event) => set("body", event.target.value)} rows={5} />
+        <Field.Root label={text.form.body} error={errors.body} required>
+          <Field.Textarea readOnly={submitting} value={values.body} onChange={(event) => set("body", event.target.value)} rows={5} />
         </Field.Root>
         {formError && (
           <Notice.Root tone="error">
@@ -209,16 +213,16 @@ function ReviewForm({ slug, receiptKey, submitting, onSubmittingChange, onSubmit
           </Notice.Root>
         )}
         <Button.Root type="submit" loading={submitting} className="w-fit">
-          Submit review
+          {text.form.submit}
         </Button.Root>
-      </fieldset>
+      </div>
     </form>
   );
 }
 
 function ReviewsList({ reviews }: { reviews: ProductReview[] }) {
   if (reviews.length === 0) {
-    return <EmptyState.Root title="No reviews published" />;
+    return <EmptyState.Root title={text.empty} />;
   }
   return (
     <ul className="flex flex-col gap-xl">
@@ -226,7 +230,7 @@ function ReviewsList({ reviews }: { reviews: ProductReview[] }) {
         <li key={review.id} className="wrap-anywhere border-b border-line pb-xl last:border-none last:pb-0">
           <div className="flex flex-wrap items-center gap-sm">
             <Rating.Root value={review.rating} size="sm" />
-            {review.verifiedPurchase && <Badge.Root tone="success">Verified purchase</Badge.Root>}
+            {review.verifiedPurchase && <Badge.Root tone="success">{text.verified}</Badge.Root>}
           </div>
           <p className="mt-sm text-body font-medium text-ink">{review.title}</p>
           <p className="mt-xs text-body text-ink">{review.body}</p>
@@ -272,7 +276,7 @@ function ReviewWriter({ slug, receiptKey, reviews, loading }: ReviewWriterProps)
   return (
     <>
       <Section.Header
-        title="Reviews"
+        title={text.title}
         action={
           <Button.Root
             ref={toggle}
@@ -283,7 +287,7 @@ function ReviewWriter({ slug, receiptKey, reviews, loading }: ReviewWriterProps)
             onClick={() => setShowForm((current) => !current)}
             aria-expanded={showForm}
           >
-            {showForm ? "Cancel" : showReceipt ? "Write another review" : "Write a review"}
+            {showForm ? text.cancel : showReceipt ? text.writeAnother : text.write}
           </Button.Root>
         }
       />
@@ -291,7 +295,7 @@ function ReviewWriter({ slug, receiptKey, reviews, loading }: ReviewWriterProps)
       {showReceipt && (
         <Notice.Root tone="success" className="mb-2xl">
           <span ref={confirmation} tabIndex={-1} className="focus-ring">
-            {fresh ? "Thanks. Your review is awaiting approval." : "You submitted a review for approval."}
+            {fresh ? text.submitted : text.submittedEarlier}
           </span>
           <Button.Root
             variant="ghost"
@@ -302,7 +306,7 @@ function ReviewWriter({ slug, receiptKey, reviews, loading }: ReviewWriterProps)
               toggle.current?.focus();
             }}
           >
-            Dismiss
+            {common.actions.dismiss}
           </Button.Root>
         </Notice.Root>
       )}
@@ -333,12 +337,12 @@ function ReviewsFull({ slug }: { slug: string }) {
     <div id="reviews" className="scroll-mt-6xl">
       <ReviewWriter key={receiptKey} slug={slug} receiptKey={receiptKey} reviews={reviews} loading={status === "loading"} />
       <div ref={list} className="focus-ring mt-2xl" tabIndex={-1}>
-        {status === "loading" && <p role="status" className="text-small text-ink">Loading reviews…</p>}
+        {status === "loading" && <p role="status" className="text-small text-ink">{text.loading}</p>}
         {status === "error" && (
           <Notice.Root tone="error">
-            We couldn’t load reviews.
+            {text.loadFailed}
             <Button.Root
-              className="ml-sm"
+              className="ms-sm"
               variant="secondary"
               size="sm"
               onClick={() => {
@@ -346,7 +350,7 @@ function ReviewsFull({ slug }: { slug: string }) {
                 retry();
               }}
             >
-              Retry
+              {common.actions.retry}
             </Button.Root>
           </Notice.Root>
         )}
@@ -372,8 +376,8 @@ export function ProductReviews({ slug, variant = "full" }: ProductReviewsProps) 
   if (import.meta.env?.SITE_READ_ONLY) {
     return variant === "summary" ? null : (
       <div id="reviews" className="scroll-mt-6xl">
-        <Section.Header title="Reviews" />
-        <p className="text-body text-ink">Customer reviews are unavailable in preview.</p>
+        <Section.Header title={text.title} />
+        <p className="text-body text-ink">{text.preview}</p>
       </div>
     );
   }

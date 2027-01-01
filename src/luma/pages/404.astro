@@ -1,13 +1,14 @@
 ---
+import text from "../../text/luma.json";
 import Shell from "../Shell.astro";
 import Actions from "../Actions.astro";
 ---
 
-<Shell title="Page not found" summary="Find LumaCast downloads and documentation." kind="missing">
+<Shell title={text.missing.title} summary={text.missing.summary} kind="missing">
   <div class="hero wrap">
-    <h1 class="shine">Page not found</h1>
+    <h1 class="shine">{text.missing.title}</h1>
     <p>
-      Check the address or <a href="/">return home</a>.
+      {text.missing.help} <a href="/">{text.missing.home}</a>.
     </p>
     <Actions />
   </div>

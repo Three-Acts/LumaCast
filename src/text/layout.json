@@ -1,0 +1,65 @@
+{
+  "defaultDescription": "Run slides, stage screens and a live stream from one computer with LumaCast.",
+  "address": {
+    "street": "Woodstock Exchange, 66 Albert Road",
+    "locality": "Woodstock, Cape Town",
+    "postalCode": "7925",
+    "region": "Western Cape",
+    "country": "South Africa"
+  },
+  "hours": {
+    "weekdays": {
+      "days": "Monday – Friday",
+      "hours": "9:00 – 17:00 SAST"
+    },
+    "weekends": {
+      "days": "Weekends",
+      "hours": "Email only"
+    }
+  },
+  "links": {
+    "shop": "Shop",
+    "journal": "Journal",
+    "docs": "Docs",
+    "about": "About",
+    "faq": "FAQ",
+    "agencies": "Agencies",
+    "contact": "Contact",
+    "book": "Book",
+    "changelog": "Changelog",
+    "careers": "Careers",
+    "licenses": "Licences",
+    "refunds": "Refunds",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "everything": "Everything",
+    "apps": "Apps",
+    "packages": "Packages",
+    "modules": "Modules",
+    "themes": "Themes",
+    "integrations": "Integrations",
+    "services": "Services",
+    "bundles": "Bundles",
+    "allPosts": "All posts",
+    "guides": "Guides",
+    "architecture": "Architecture",
+    "releaseNotes": "Release notes"
+  },
+  "footerGroups": {
+    "shop": "Shop",
+    "journal": "Journal",
+    "company": "Company",
+    "help": "Help"
+  },
+  "skipToContent": "Skip to content",
+  "primaryNavigation": "Primary",
+  "mobileNavigation": "Mobile",
+  "menu": "Menu",
+  "language": "Language",
+  "languageNow": "Language:",
+  "copyright": "© {year} {siteName}. All rights reserved.",
+  "replies": {
+    "contact": "",
+    "agency": ""
+  }
+}

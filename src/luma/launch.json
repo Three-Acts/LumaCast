@@ -72,31 +72,89 @@
       "title": "macOS",
       "position": 1,
       "requirements": "macOS 13 or newer, Apple silicon",
-      "file": "LumaCast-0.3.3-mac.dmg",
-      "size": 917,
-      "alternate": "LumaCast-0.3.3-arm64-mac.zip",
-      "otherSize": 921
+      "file": "LumaCast-0.6.6-mac.dmg",
+      "alternate": "LumaCast-0.6.6-arm64-mac.zip"
     },
     {
       "slug": "windows",
       "title": "Windows",
       "position": 2,
       "requirements": "Windows 10 or newer, 64-bit",
-      "file": "LumaCast-0.3.3-win.exe",
-      "size": 798
+      "file": "LumaCast-0.6.6-win.exe"
     },
     {
       "slug": "linux",
       "title": "Linux",
       "position": 3,
       "requirements": "64-bit Linux",
-      "file": "LumaCast-0.3.3-linux.AppImage",
-      "size": 337,
-      "alternate": "LumaCast-0.3.3-linux.deb",
-      "otherSize": 435
+      "file": "LumaCast-0.6.6-linux.AppImage",
+      "alternate": "LumaCast-0.6.6-linux.deb"
     }
   ],
   "releases": [
+    {
+      "slug": "cast-0-6-6",
+      "title": "A steadier live stream",
+      "version": "0.6.6",
+      "released": "2026-12-30",
+      "changes": "The stream is encoded once, straight from the finished picture.\nLumaCast keeps the computer awake while it is live.\nPreview and Program stay side by side.\nHardware encoders get time to start before another is tried."
+    },
+    {
+      "slug": "cast-0-6-5",
+      "title": "Recordings open in Recast",
+      "version": "0.6.5",
+      "released": "2026-12-30",
+      "changes": "Open a saved recording or replay in Recast from its notification.\nEvery output keeps moving while the window is minimised.\nA video plays on until the one that replaces it has started.\nObservability lists what streams, recordings and automations did."
+    },
+    {
+      "slug": "cast-0-6-4",
+      "title": "Know when you are live",
+      "version": "0.6.4",
+      "released": "2026-12-30",
+      "changes": "See when a stream is really live, and for how long.\nGo live as soon as you press Play, whatever the start time.\nVideos keep playing past damaged spots.\nThe status bar names the output that drops frames."
+    },
+    {
+      "slug": "cast-0-6-3",
+      "title": "Carry on without a host",
+      "version": "0.6.3",
+      "released": "2026-12-29",
+      "changes": "Continue a session when its host lets nobody back in.\nTwo hosts of the same session can meet again."
+    },
+    {
+      "slug": "cast-0-6-2",
+      "title": "Streams that recover",
+      "version": "0.6.2",
+      "released": "2026-12-29",
+      "changes": "A YouTube stream stays open through an outage and has its own End button.\nA stream that falls behind restarts, and its sound stays whole.\nErrors say what failed and why.\nPresentations work in the Linux package."
+    },
+    {
+      "slug": "cast-0-6-1",
+      "title": "Online videos in Stream",
+      "version": "0.6.1",
+      "released": "2026-12-27",
+      "changes": "Add an online video as a source.\nSee pictures of NDI sources and cameras in Add Source.\nTransition keys work anywhere on the Stream page.\nNotifications pile up instead of filling a column."
+    },
+    {
+      "slug": "cast-0-6-0",
+      "title": "Edit scenes off air",
+      "version": "0.6.0",
+      "released": "2026-12-27",
+      "changes": "Edit a scene in Preview, or in its own window with Studio mode off.\nCreate and edit YouTube streams and Zoom meetings from their channels.\nInvite people on the network into a session from the title bar.\nAn automation is undone when you leave its slide or item."
+    },
+    {
+      "slug": "cast-0-5-0",
+      "title": "More automations, faster canvases",
+      "version": "0.5.0",
+      "released": "2026-12-24",
+      "changes": "Start automations from a time, a timer, media or Stream, and let them control Stream.\nCrop a picture by double-clicking it.\nStream’s canvas has the same editing tools as Show’s.\nProgram reaches displays at 60 fps with less delay.\nPresentations import faster, and large media libraries keep their thumbnails."
+    },
+    {
+      "slug": "cast-0-4-0",
+      "title": "Sessions and a new assistant",
+      "version": "0.4.0",
+      "released": "2026-12-23",
+      "changes": "Run one show from several computers on the same network.\nSync slides to markers in audio and video.\nOpen the assistant from the status bar and approve its steps in the chat.\nSet each assistant action to Allow, Ask or Block.\nUse a ChatGPT plan through the Codex app."
+    },
     {
       "slug": "cast-0-3-3",
       "title": "Zoom spotlight and rename in place",

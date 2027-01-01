@@ -216,7 +216,7 @@ test("a stale marker does not hold another tab open, and a stale binding cannot 
   await assert.rejects(startBoundCheckout(async () => { throw new ApiRequestError("timeout", "timeout", "Timeout"); }, request, attempt));
   bindPaymentAttempt(undefined, attempt, attemptId);
   assert.ok(outstandingMarker());
-  now += 45 * 60_000;
+  now += 35 * 60_000;
   assert.equal(outstandingMarker(), undefined);
   assert.equal(readPaymentAttempt(undefined, attemptId)?.attemptId, attemptId);
   now += 7 * 24 * 60 * 60_000;

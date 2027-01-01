@@ -1,12 +1,19 @@
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { AuthProvider, useAuth } from "@three-acts/sdk/auth/react";
+import { cn } from "../../lib/class-names";
+import { localPath } from "../../lib/locale";
 import { authClient } from "../../lib/session";
-import { EMAIL_PREFERENCE_LABEL } from "../account/email-preference";
+import { platformMessage } from "../../lib/platform-message";
+import { rich } from "../../lib/text";
+import { invalidFields, useFieldErrors } from "../../lib/use-ready";
+import common from "../../text/common.json";
+import text from "../../text/sign-up.json";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Notice } from "../ui/notice";
 
 /** The exact message `@three-acts/sdk/auth`'s client produces for a 409 (see `packages/auth/src/client.ts`'s `friendlyMessage`) — used to add a "sign in instead" link on top of the generic error notice. */
+// Not visitor text: the SDK writes this message, and it is only compared here.
 const EMAIL_TAKEN_MESSAGE = "An account with this email already exists.";
 
 function SignUpFormInner() {
@@ -16,41 +23,35 @@ function SignUpFormInner() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [marketingOptIn, setMarketingOptIn] = useState(false);
-  const [formError, setFormError] = useState<string | null>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const [found, setFound] = useState<Record<string, string>>({});
+  const { errors, onEdit } = useFieldErrors(form, found, { password: "confirm-password" });
 
   useEffect(() => {
     if (status === "authenticated" && user) {
-      window.location.assign("/account");
+      window.location.assign(localPath("/account"));
     }
   }, [status, user]);
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     clearError();
-    setFormError(null);
-
-    if (password.length < 8) {
-      setFormError("Password must be at least 8 characters.");
-      return;
-    }
-    if (password !== confirmPassword) {
-      setFormError("Passwords do not match.");
-      return;
-    }
-
+    const invalid = {
+      ...invalidFields(event.currentTarget, { name: common.missing.fullName, email: common.missing.email }),
+      ...(password.length < 8 && { password: common.missing.newPassword }),
+      ...(password !== confirmPassword && { "confirm-password": text.passwordMismatch })
+    };
+    setFound(invalid);
+    if (Object.keys(invalid).length) return;
     await signUp({ name, email, password, marketingOptIn });
   }
 
-  if (status !== "anonymous") {
-    return null;
-  }
-
-  const displayError = formError ?? error;
-  const emailTaken = !formError && error === EMAIL_TAKEN_MESSAGE;
+  // The built HTML and the session check keep the form's space, unseen, so nothing below it moves.
+  const waiting = status !== "anonymous";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-lg">
-      <Field.Root label="Full name" required>
+    <form ref={form} method="post" onSubmit={handleSubmit} onChange={onEdit} noValidate className={cn("flex flex-col gap-lg", waiting && "invisible noscript:hidden")}>
+      <Field.Root label={common.fields.fullName} error={errors.name} required>
         <Field.Input
           name="name"
           autoComplete="name"
@@ -59,7 +60,7 @@ function SignUpFormInner() {
           onChange={(event) => setName(event.target.value)}
         />
       </Field.Root>
-      <Field.Root label="Email" required>
+      <Field.Root label={common.fields.email} error={errors.email} required>
         <Field.Input
           type="email"
           name="email"
@@ -69,7 +70,7 @@ function SignUpFormInner() {
           onChange={(event) => setEmail(event.target.value)}
         />
       </Field.Root>
-      <Field.Root label="Password" required hint="At least 8 characters.">
+      <Field.Root label={common.fields.password} error={errors.password} required hint={text.passwordHint}>
         <Field.Input
           type="password"
           name="password"
@@ -80,7 +81,7 @@ function SignUpFormInner() {
           onChange={(event) => setPassword(event.target.value)}
         />
       </Field.Root>
-      <Field.Root label="Confirm password" required>
+      <Field.Root label={common.fields.confirmPassword} error={errors["confirm-password"]} required>
         <Field.Input
           type="password"
           name="confirm-password"
@@ -91,38 +92,36 @@ function SignUpFormInner() {
         />
       </Field.Root>
       <Field.Checkbox
-        label={EMAIL_PREFERENCE_LABEL}
+        label={common.emailPreference}
         checked={marketingOptIn}
         onChange={(event) => setMarketingOptIn(event.target.checked)}
       />
 
-      {displayError && (
+      {error && (
         <Notice.Root tone="error">
-          {emailTaken ? "This address is already on file." : displayError}
-          {emailTaken && (
-            <>
-              {" "}
-              <a href="/sign-in" className="focus-ring text-ink underline decoration-hairline underline-offset-sm hover:no-underline">
-                Sign in
+          {error === EMAIL_TAKEN_MESSAGE ? rich(text.emailTaken, {
+            signIn: (words) => (
+              <a href={localPath("/sign-in")} className="link-text text-ink">
+                {words}
               </a>
-              {" "}or{" "}
-              <a href="/contact" className="focus-ring text-ink underline decoration-hairline underline-offset-sm hover:no-underline">
-                ask us for an activation link
+            ),
+            contact: (words) => (
+              <a href={localPath("/contact")} className="link-text text-ink">
+                {words}
               </a>
-              {" "}if you haven’t set a password yet. Guest orders stay separate.
-            </>
-          )}
+            )
+          }) : platformMessage(error)}
         </Notice.Root>
       )}
 
-      <Button.Root type="submit" loading={isLoading} className="w-full">
-        Create account
+      <Button.Root type="submit" disabled={waiting} loading={isLoading} className="w-full">
+        {text.submit}
       </Button.Root>
 
       <p className="text-center text-small text-ink">
-        Already have an account?{" "}
-        <a href="/sign-in" className="focus-ring text-ink underline decoration-hairline underline-offset-sm hover:no-underline">
-          Sign in
+        {text.haveAccount}{" "}
+        <a href={localPath("/sign-in")} className="link-text text-ink">
+          {common.actions.signIn}
         </a>
       </p>
     </form>

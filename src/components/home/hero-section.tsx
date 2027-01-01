@@ -1,5 +1,5 @@
-import { site } from "../../site";
 import { siteCapabilities } from "../../site-capabilities";
+import text from "../../text/home.json";
 import { Section } from "../layout/section";
 import { Button } from "../ui/button";
 import { Image } from "../ui/image";
@@ -14,22 +14,20 @@ type HeroSectionProps = {
  * composition: a centred display headline + lede + one primary button, then
  * a full-width `aspect-hero` photo below, both inside the page container
  * (edge to edge of the viewport this is not — only full-bleed bands are).
- * Not wrapped in Section.Root — it owns its own `pt-6xl`/`pb-2xl` rhythm.
+ * Not wrapped in Section.Root: it owns its spacing. The section below brings its own on desktop only.
  */
 export function HeroSection({ coverImage }: HeroSectionProps) {
   return (
-    <div className="pb-2xl pt-6xl">
+    <div className="pb-6xl pt-6xl desktop:pb-2xl">
       <Section.Container>
         <div className="mx-auto max-w-measure text-center">
-          <Typography.Display>{site.name}</Typography.Display>
+          <Typography.Display>{text.hero.title}</Typography.Display>
           <Typography.Lede className="mx-auto mt-xl max-w-narrow">
-            {siteCapabilities.commerce
-              ? "A static Astro site with a storefront, journal, forms and accounts. Connect it to your workspace in the shared CMS when you’re ready to publish."
-              : "Build and publish a static Astro site with a journal and contact forms. Manage published content in Three Acts Source."}
+            {siteCapabilities.commerce ? text.hero.shopLede : text.hero.contentLede}
           </Typography.Lede>
           <div className="mt-xl">
             <Button.Link href={siteCapabilities.commerce ? "/shop" : "/docs"} size="lg" icon="arrow">
-              {siteCapabilities.commerce ? "Shop the template" : "Read the docs"}
+              {siteCapabilities.commerce ? text.hero.shopLink : text.hero.docsLink}
             </Button.Link>
           </div>
         </div>

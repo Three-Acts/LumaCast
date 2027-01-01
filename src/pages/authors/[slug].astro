@@ -1,6 +1,6 @@
 ---
 import type { Author } from "@three-acts/sdk/content";
-import { loadArticleCategories, loadArticles, loadAuthors } from "../../content/loaders";
+import { loadArticleCategories, loadSiteName, loadArticles, loadAuthors } from "../../content/loaders";
 import BaseLayout from "../../layouts/base-layout.astro";
 import { authorMeta } from "../../page-meta";
 import { AuthorPage } from "../../views/blog/author-page";
@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 type Props = { author: Author };
 
 const { author } = Astro.props;
-const meta = authorMeta(author);
+const meta = authorMeta(author, await loadSiteName());
 
 const [articles, categories] = await Promise.all([loadArticles(), loadArticleCategories()]);
 const authorArticles = articles.filter((article) => article.authorSlug === author.slug);

@@ -1,0 +1,73 @@
+{
+  "brand": "LumaCast",
+  "shell": {
+    "skip": "Skip to content",
+    "searchDocs": "Search docs",
+    "main": "Main",
+    "darkMode": "Dark mode",
+    "toggleDarkMode": "Toggle dark mode",
+    "menu": "Navigation menu",
+    "footer": "Footer"
+  },
+  "actions": {
+    "download": "Download LumaCast",
+    "docs": "Read the docs"
+  },
+  "contents": {
+    "title": "On this page",
+    "report": "Report a bug ↗"
+  },
+  "search": {
+    "title": "Search documentation",
+    "field": "Search docs",
+    "close": "Close",
+    "failed": "Couldn’t load search. Reopen to retry or browse All topics.",
+    "loading": "Loading guides…",
+    "one": "{count} guide",
+    "other": "{count} guides",
+    "none": "No matches. Try a shorter phrase."
+  },
+  "missing": {
+    "title": "Page not found",
+    "summary": "Find LumaCast downloads and documentation.",
+    "help": "Check the address or",
+    "home": "return home"
+  },
+  "policy": {
+    "kind": "Product guide",
+    "product": "LumaCast for desktop"
+  },
+  "docs": {
+    "topics": "All topics",
+    "label": "Documentation",
+    "order": "Reading order",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "download": {
+    "button": "Download LumaCast",
+    "buttonFor": "Download LumaCast for {platform}",
+    "size": "{size} MB",
+    "notes": "Release notes →",
+    "read": "Read before installing",
+    "goodToKnow": "Good to know",
+    "docs": "Read the docs →"
+  },
+  "home": {
+    "platforms": "macOS, Windows and Linux",
+    "studioAlt": "LumaCast Stream workspace with a live camera, countdown preview, audio mixer and scene thumbnails",
+    "whatsNew": "What’s new",
+    "workspaceAlt": "{name} workspace",
+    "tour": "Product tour",
+    "workspaces": "Workspaces",
+    "pause": "Pause tour",
+    "play": "Play tour",
+    "details": "Want the details?",
+    "explore": "Explore all features in the docs"
+  },
+  "releases": {
+    "all": "All releases on GitHub",
+    "latest": "Latest",
+    "zoomAlt": "Zoom channel and Program output in Stream"
+  }
+}

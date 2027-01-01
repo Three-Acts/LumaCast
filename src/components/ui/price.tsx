@@ -1,7 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { HTMLAttributes } from "react";
 import { cn } from "../../lib/class-names";
-import { formatMoney } from "../../lib/format";
+import { formatMoney, formatPrice } from "../../lib/format";
+import { fill } from "../../lib/text";
+import text from "../../text/ui.json";
 import { Badge } from "./badge";
 
 type PriceProps = HTMLAttributes<HTMLDivElement> & {
@@ -27,11 +29,11 @@ function Root({ amount, compareAtPrice, currency = "USD", locale, className, ...
 
   return (
     <div className={cn("flex flex-wrap items-baseline gap-xs text-body text-ink", className)} {...props}>
-      <span>{formatMoney(amount, currency, locale)}</span>
+      <span className="whitespace-nowrap">{formatPrice(amount, currency, locale)}</span>
       {onSale && (
         <>
-          <span className="text-small line-through">{formatMoney(compareAtPrice, currency, locale)}</span>
-          <Badge.Root variant="outline">Save {savePercent}%</Badge.Root>
+          <span className="whitespace-nowrap text-small line-through">{formatMoney(compareAtPrice, currency, locale)}</span>
+          <Badge.Root variant="outline">{fill(text.savePercent, { percent: savePercent })}</Badge.Root>
         </>
       )}
     </div>

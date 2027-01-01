@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useCart } from "@three-acts/sdk/commerce/react";
 import { Notice } from "../ui/notice";
+import text from "../../text/cart.json";
+import common from "../../text/common.json";
 
 /** Member saves have their own recovery action at the signed-in cart boundary. */
 export function CartSaveNotice() {
@@ -36,14 +38,12 @@ function BrowserCartSaveNotice() {
   }
 
   return (
-    <Notice.Root tone="error" title={conflict ? "Another tab changed your cart" : "This browser could not save your cart"}>
-      {conflict
-        ? "Use the saved cart to discard conflicting edits on this page. Then review your items."
-        : "Leaving this page may lose your changes. Try saving again before you continue."}{" "}
-      <button type="button" onClick={retry} disabled={saving} className="focus-ring font-medium underline underline-offset-sm">
-        {saving ? "Checking…" : conflict ? "Use saved cart" : "Retry save"}
+    <Notice.Root tone="error" title={conflict ? text.save.otherTabTitle : text.save.failedTitle}>
+      {conflict ? text.save.otherTab : text.save.failed}{" "}
+      <button type="button" onClick={retry} disabled={saving} className="link-text font-medium">
+        {saving ? text.save.checking : conflict ? common.cart.useSaved : text.save.retry}
       </button>
-      {failed && <p>Storage is still unavailable. Check your browser’s storage settings.</p>}
+      {failed && <p>{text.save.stillFailed}</p>}
     </Notice.Root>
   );
 }

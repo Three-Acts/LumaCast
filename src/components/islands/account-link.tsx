@@ -1,22 +1,25 @@
 import { AuthProvider, useAuth } from "@three-acts/sdk/auth/react";
 import { authClient } from "../../lib/session";
+import { currentPage, localPath } from "../../lib/locale";
+import { fill } from "../../lib/text";
+import { actions, header } from "../../text/common.json";
 
-const LINK_CLASS = "focus-ring text-body text-ink hover:underline";
+const LINK_CLASS = "link-plain link-mark whitespace-nowrap text-body text-ink";
 
-function AccountLinkInner() {
+function AccountLinkInner({ path }: { path: string }) {
   const { user, status } = useAuth();
 
   if (status === "authenticated" && user) {
     return (
-      <a href="/account" className={LINK_CLASS} aria-label={`Account (${user.name})`}>
-        Account
+      <a href={localPath("/account")} aria-current={currentPage("/account", path)} className={LINK_CLASS} aria-label={fill(header.accountFor, { name: user.name })}>
+        {header.account}
       </a>
     );
   }
 
   return (
-    <a href="/sign-in" className={LINK_CLASS}>
-      Sign in
+    <a href={localPath("/sign-in")} aria-current={currentPage("/sign-in", path)} className={LINK_CLASS}>
+      {actions.signIn}
     </a>
   );
 }
@@ -28,10 +31,10 @@ function AccountLinkInner() {
  * the client-side session restore resolves, which this treats the same as
  * `"anonymous"` — so the zero-JS/pre-hydration fallback is "Sign in".
  */
-export function AccountLink() {
+export function AccountLink({ path }: { path: string }) {
   return (
     <AuthProvider client={authClient}>
-      <AccountLinkInner />
+      <AccountLinkInner path={path} />
     </AuthProvider>
   );
 }

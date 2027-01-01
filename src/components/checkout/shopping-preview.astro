@@ -1,4 +1,9 @@
+---
+import { localPath } from "../../lib/locale";
+import text from "../../text/cart.json";
+import common from "../../text/common.json";
+---
 <div class="flex flex-col items-start gap-sm text-body text-ink">
-  <p>Shopping is disabled in preview.</p>
-  <a class="focus-ring font-medium underline underline-offset-sm" href="/shop">Browse products</a>
+  <p>{common.previewShopping}</p>
+  <a class="link-text font-medium" href={localPath("/shop")}>{text.preview.browseProducts}</a>
 </div>

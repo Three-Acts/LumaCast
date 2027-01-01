@@ -4,10 +4,10 @@ The demo sells a template. Its commercial terms and service hours belong to that
 
 | Where | What to check |
 | --- | --- |
-| `/contact`, `/agencies`, `/refunds` | Set the email, hours and optional response sentences in `src/site.ts`. Use `replies.contact` for general support and `replies.agency` for applications. Leave an entry empty to omit a target. Compare introductions, form confirmations and email links with forms disabled. Review refund eligibility separately. |
+| `/contact`, `/agencies`, `/refunds` | Set the email in `src/site.ts`, and the hours and optional response sentences in `src/text/layout.json`. Use `replies.contact` for general support and `replies.agency` for applications. Leave an entry empty to omit a target. Compare introductions, form confirmations and email links with forms disabled. Review refund eligibility separately. |
 | Newsletter and `/cart` | Submit a test signup. Check confirmation, consent and any offers against active discounts, then try a returning customer. The demo’s WELCOME10 is a general merchandise discount. Remove sample promotions before opening the shop. |
 | `/licenses`, product pages, `/agencies`, `/faq` and `/terms` | Compare each tier’s scope, update term, continued use, support and upgrade path. Check that product details use the published description and that optional announcements also make sense on service pages. Test the invitation and missing-access instructions. Order history shows status and items. The template does not deliver repository invitations. |
-| `/checkout`, `/faq`, payment listings and guides | Compare payment copy with the methods in the site’s quote. A sample PayFast listing does not install an adapter. |
+| `/checkout`, `/faq`, payment listings and guides | Compare payment copy with the methods in the site’s quote. A sample PayFast listing does not turn PayFast on. The website’s provider is chosen in `src/payments.ts`. [Take payments](payments.md) |
 
 Repeat with a second brand, different hours, a two-day response target and no welcome promotion. Check the built page metadata as well as visible text. Record any stale claims and the time it took to find them.
 

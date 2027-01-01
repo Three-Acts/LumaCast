@@ -21,6 +21,8 @@ function escapeLinkUrl(value: string) {
  */
 export const GET: APIRoute = async () => {
   const [pages, settings] = await Promise.all([getSitemapPages(), loadSiteSettings()]);
+  // Like sitemap.xml, omit the built file entirely when discovery is off.
+  if (settings.hideLlmsTxt || pages.length === 0) return new Response(null, { status: 404 });
   const name = settings.siteName || site.name;
   const description = settings.defaultMetaDescription || site.description;
 

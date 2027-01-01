@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "title": "About",
+    "description": "Who builds {siteName}, why it exists, and how the template is put together."
+  },
+  "eyebrow": "About",
+  "title": "A website template with a shared CMS",
+  "lede": "Three Acts connects a static Astro site to its client workspace in the shared CMS.",
+  "storyTitle": "The short version",
+  "story": {
+    "why": "We built Three Acts after the same brief showed up for the fourth time: a marketing site, somewhere non-technical for an editor to make changes, and no budget to rebuild the plumbing from scratch each time. Three Acts is that shape, built once and left open to configure rather than rewrite.",
+    "static": "The public site renders to static HTML by default. React only ships where a page actually needs it — cart, checkout, sign-in, a form — as an isolated island, not a framework wrapped around every route.",
+    "registry": "Every collection, field and constraint is declared once in the collection registry. The editor, the API's validation and the generated Postgres schema all read the same file, so the three never drift apart.",
+    "secrets": "Neither the public site nor the editorial app ever holds a database credential or a payment key. Every write and every auth call goes through the API app — the one place secrets live, and the one place to audit.",
+    "fork": "A client fork edits the registry, the seed data, the shop config and the theme tokens — not the plumbing underneath. Swap the backend, keep the site."
+  },
+  "values": {
+    "static": {
+      "title": "Static-first",
+      "description": "Every route pre-renders to HTML; islands hydrate only what needs to be interactive."
+    },
+    "registry": {
+      "title": "One registry",
+      "description": "Collections, fields and constraints declared once, shared by the editor, the API and the schema."
+    },
+    "backend": {
+      "title": "Swap the backend",
+      "description": "File-backed storage today, Postgres or Supabase tomorrow — the same interface either way."
+    },
+    "api": {
+      "title": "Everything through the API",
+      "description": "Every browser write and every auth call goes through one app. No app holds a provider credential."
+    },
+    "fork": {
+      "title": "Fork in an afternoon",
+      "description": "Rename the brand, edit the registry, swap the seed data — the plumbing stays put."
+    },
+    "wireframe": {
+      "title": "Wireframe design system",
+      "description": "Black, white and one gray. Hierarchy comes from size and space, not colour."
+    }
+  },
+  "processEyebrow": "Process",
+  "processTitle": "How a client site ships",
+  "steps": {
+    "fork": {
+      "title": "Fork",
+      "description": "Create a repo from the GitHub template. Update the brand in site.ts and the design tokens in theme.css."
+    },
+    "connect": {
+      "title": "Connect a workspace",
+      "description": "Set the workspace slug and API origin for the client site."
+    },
+    "seed": {
+      "title": "Seed and design",
+      "description": "Replace the example seed data, swap in the client's real copy and imagery, and adjust the theme tokens to the client's brand."
+    },
+    "media": {
+      "title": "Connect media",
+      "description": "Use the Cloudflare delivery origin and upload the client’s media through the CMS."
+    },
+    "deploy": {
+      "title": "Deploy",
+      "description": "Deploy the site and give its workspace a deploy hook for publishing."
+    }
+  },
+  "teamTitle": "The team",
+  "teamLabel": "Team",
+  "testimonialsEyebrow": "Agencies",
+  "testimonialsTitle": "What agencies say",
+  "agencyTitle": "Talk to us about an agency licence",
+  "agencyLink": "See agency licensing"
+}

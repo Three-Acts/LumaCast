@@ -39,7 +39,8 @@ export function inlineTokens(text: string) {
   });
 }
 
-const initial = { ...launch, pages, guides };
+type Download = (typeof launch.downloads)[number] & { size?: number; otherSize?: number };
+const initial = { ...launch, downloads: launch.downloads as Download[], pages, guides };
 type Data = typeof initial;
 export const keys = Object.keys(initial) as (keyof Data)[];
 export type Input = Record<string, Record<string, unknown>[]>;
@@ -119,7 +120,7 @@ export function prepare(input: Input, revision?: string) {
   const latest = releases[0]!;
   for (const installer of content.downloads) {
     if (!["mac", "windows", "linux"].includes(installer.slug)) throw new Error("Unknown platform");
-    if (installer.size <= 0 || (installer.alternate && !(installer.otherSize && installer.otherSize > 0)))
+    if ([installer.size, installer.otherSize].some((size) => size != null && size <= 0))
       throw new Error("Check download sizes for " + installer.slug);
     for (const file of [installer.file, installer.alternate].filter(Boolean)) {
       if (

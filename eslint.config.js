@@ -5,11 +5,11 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/dist-ssr/**", "**/.astro/**"] },
+  { ignores: ["**/dist/**", "**/dist-ssr/**", "**/.astro/**", "**/.vercel/output/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx}", "src/**/*.js"],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.browser
@@ -33,7 +33,7 @@ export default tseslint.config(
     }
   },
   {
-    files: ["vercel.ts"],
+    files: ["vercel.ts", "api/**/*.ts"],
     languageOptions: {
       globals: globals.node
     }

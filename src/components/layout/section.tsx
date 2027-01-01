@@ -35,6 +35,8 @@ type HeaderProps = HTMLAttributes<HTMLDivElement> & {
   className?: string;
   eyebrow?: ReactNode;
   title: ReactNode;
+  /** `h1` when this header names the page. Every page has exactly one. */
+  titleAs?: "h1" | "h2";
   lede?: ReactNode;
   /** A button/link rendered beside (or below, when centered) the title — "View all", "Sort by". */
   action?: ReactNode;
@@ -42,20 +44,20 @@ type HeaderProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 /** A section's heading block: eyebrow + title + optional lede, with an optional action slot. Use once at the top of a Section.Container. */
-function Header({ eyebrow, title, lede, action, align = "left", className, ...props }: HeaderProps) {
+function Header({ eyebrow, title, titleAs, lede, action, align = "left", className, ...props }: HeaderProps) {
   const centered = align === "center";
   return (
     <div
       className={cn(
         "mb-4xl flex flex-col gap-xl desktop:mb-6xl",
-        centered ? "items-center text-center" : "items-start text-left min-landscape:flex-row min-landscape:items-end min-landscape:justify-between",
+        centered ? "items-center text-center" : "items-start text-start min-landscape:flex-row min-landscape:items-end min-landscape:justify-between",
         className
       )}
       {...props}
     >
       <div className={cn("flex max-w-article flex-col gap-md", centered && "items-center")}>
         {eyebrow && <Typography.Eyebrow className={centered ? "justify-center" : undefined}>{eyebrow}</Typography.Eyebrow>}
-        <Typography.Title>{title}</Typography.Title>
+        <Typography.Title as={titleAs}>{title}</Typography.Title>
         {lede && <Typography.Lede className={centered ? "mx-auto" : undefined}>{lede}</Typography.Lede>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

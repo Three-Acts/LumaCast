@@ -1,6 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { CSSProperties, HTMLAttributes } from "react";
 import { cn } from "../../lib/class-names";
+import { fill } from "../../lib/text";
+import text from "../../text/ui.json";
 
 const STAR_PATH = "M10,1 L12.12,7.09 L18.56,7.22 L13.42,11.11 L15.29,17.28 L10,13.6 L4.71,17.28 L6.58,11.11 L1.44,7.22 L7.88,7.09 Z";
 
@@ -41,7 +43,7 @@ function Root({ value, count, size = "md", className, ...props }: RootProps) {
 
   return (
     <div className={cn("inline-flex items-center gap-xs", className)} {...props}>
-      <span className="flex items-center gap-3xs" role="img" aria-label={`${clamped} out of 5 stars`}>
+      <span className="flex items-center gap-3xs" role="img" aria-label={fill(text.rating, { value: clamped })}>
         {Array.from({ length: 5 }, (_, index) => (
           <Star key={index} fill={Math.max(0, Math.min(1, clamped - index))} sizePx={sizePx} />
         ))}

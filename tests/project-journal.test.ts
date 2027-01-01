@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { journalFooter, journalImageRecord } from "../src/content/journal";
+import { categoryFooter, journalFooter, journalImageRecord } from "../src/content/journal";
 import { startPublicationCheck } from "../src/content/publication";
 import { loadBuildSiteProfile } from "../src/content/site-profile";
 import { createSiteContent } from "../src/content/source";
@@ -70,4 +70,23 @@ test("disabling the journal invalidates an in-progress build even with identical
   const finish = await startPublicationCheck({ ...env, JOURNAL_SOURCE_SITE: "news" }, []);
   sharedContent.journal = undefined;
   await assert.rejects(finish(new URL("https://unused.example.test/")), /shared journal changed/);
+});
+
+test("footer category links are to categories that exist", () => {
+  const all = { label: "Everything", href: "/shop" };
+  const slot = (label: string, slug: string) => ({ label, href: `/shop/category/${slug}` });
+  const groups = [
+    { title: "Shop", links: [all, slot("Apps", "apps"), slot("Licences", "licenses"), slot("Bundles", "bundles")] },
+    { title: "Topics", links: [slot("Guides", "guides")] }
+  ];
+  const footer = (names: [string, string][]) => categoryFooter(groups, {
+    "/shop/category": names.map(([name, slug]) => ({ name, slug })), "/blog/category": []
+  });
+
+  // The template's own names stay while their categories do.
+  assert.deepEqual(footer([["Apps", "apps"], ["Licenses", "licenses"], ["Bundles", "bundles"], ["Guides", "guides"]]), groups);
+  // A renamed category takes the place of the one that went, and no slot points at nothing.
+  assert.deepEqual(footer([["Apps", "apps"], ["Café tools", "café"]])[0]!.links, [all, slot("Apps", "apps"), slot("Café tools", "caf%C3%A9")]);
+  // With no categories, a column holding nothing else is left out.
+  assert.deepEqual(footer([]), [{ title: "Shop", links: [all] }]);
 });

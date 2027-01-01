@@ -2,4 +2,17 @@
 import NewsletterForm from "../islands/newsletter-form";
 ---
 
-<NewsletterForm client:visible />
+{/* The form's script waits until it is scrolled to. So does the message for when that script never arrives. */}
+<div data-awaits-view>
+  <NewsletterForm client:visible />
+</div>
+<script is:inline>
+  {
+    const holder = document.currentScript.previousElementSibling;
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      holder.dataset.seen = "";
+      observer.disconnect();
+    }).observe(holder);
+  }
+</script>

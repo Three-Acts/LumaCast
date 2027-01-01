@@ -1,7 +1,7 @@
 ---
 import type { Product, ProductCategory } from "@three-acts/sdk/commerce";
 import BaseLayout from "../../../layouts/base-layout.astro";
-import { loadProductCategories, loadProducts } from "../../../content/loaders";
+import { loadProductCategories, loadProducts, loadSiteName } from "../../../content/loaders";
 import { loadProductOptions, productComparisons, remainingCategoryProducts } from "../../../content/product-options";
 import { ProductOptions } from "../../../components/islands/product-options";
 import { productCategoryMeta } from "../../../page-meta";
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 type Props = { category: ProductCategory; products: Product[] };
 
 const { category, products } = Astro.props;
-const meta = productCategoryMeta(category);
+const meta = productCategoryMeta(category, await loadSiteName());
 const comparison = productComparisons.find((group) => group.category === category.slug);
 const options = comparison ? await loadProductOptions(comparison, await loadProducts()) : [];
 ---

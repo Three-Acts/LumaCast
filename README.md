@@ -2,7 +2,7 @@
 
 [Website](https://lumacast-tawny.vercel.app) · [Source](https://source.threeacts.dev/workspaces/three-acts/lumacast) · [Vercel](https://vercel.com/craig-chihururu/lumacast) · [Web checks](https://github.com/Three-Acts/LumaCast/actions/workflows/ci.yml)
 
-The LumaCast website is a static Astro site with a React documentation search. The site's pages, theme and editorial model are in `src/luma`. Astro selects this directory for workspace `three-acts` and site `lumacast`. Other site profiles use the Three Acts Web routes in `src/pages` for platform tests.
+The LumaCast website is a static Astro site with a React documentation search. The site's pages, theme and editorial model are in `src/luma`, and its own words are in `src/text/luma.json`. Astro selects this directory for workspace `three-acts` and site `lumacast`. Other site profiles use the Three Acts Web routes in `src/pages` for platform tests.
 
 ## Run locally
 
@@ -32,8 +32,8 @@ Open the [LumaCast project](https://source.threeacts.dev/workspaces/three-acts/l
 | Pages and sections | Keep existing slugs. Edit the homepage, reusable calls to action, page introductions and policy information. |
 | Product tour | Keep `show`, `stream` and `automations`. Enter four captions per workspace in screenshot order, one per line. The first sentence is bold. |
 | Navigation | Use a site path without a trailing slash. Set display order and toggle header visibility. The download link has a dedicated header button. |
-| Release notes | Use a Cast version such as `0.3.3`, a date in `YYYY-MM-DD` and one change per line. The newest release determines the installer tag. |
-| Installers | Enter exact [release filenames](https://github.com/IT-PSAPE/LumaCast/releases), sizes in MB and requirements. Update installers and release notes together. Check the signing notice and install guide with each release. |
+| Release notes | Use a Cast version such as `0.6.6`, a date in `YYYY-MM-DD` and one change per line. The newest release determines the installer tag. |
+| Installers | Enter exact [release filenames](https://github.com/IT-PSAPE/LumaCast/releases), requirements and, if known, sizes in MB. Every installer must be from the newest release. Update installers and release notes together. Check the signing notice and install guide with each release. |
 
 In guides and information pages, start each paragraph on a new line. Use `## Heading` for a linked section, `> Note` for an aside, backticks for keys and `[Download](/download)` for links. Links can point to a site path or a path under the product GitHub repository. Place `!canvas|Image description` on its own line to add a figure. Images include `canvas`, `tools`, `layers`, `zoom` and each tour slug followed by 1 through 4.
 
@@ -53,11 +53,13 @@ GitHub Actions runs lint, type checking, tests and a production build independen
 
 A rebuild cannot publish a draft. The optional verified publishing workflow in Source requires additional configuration on the API. Keep the public values in `.env.example` and Vercel aligned when changing domains and update the API verification origin.
 
+The parts shared with the website template are explained in `docs`, such as [languages](docs/languages.md), [analytics](docs/analytics.md) and [draft previews](docs/draft-preview.md).
+
 For page metadata, choose **Pages → Refresh routes** in Source after deploying. The site exports route defaults in `three-acts-pages.json`. Review indexing and any overrides before publishing.
 
 ## Install and upgrade
 
-The installer verifies the SDK in `vendor/` against the SHA-256 in `platform-release.json` before installing from the lockfile. Update the archive, manifest and lockfile together when upgrading. The signed-in GitHub CLI can download a new release locally. [SDK release instructions](https://github.com/Three-Acts/three-acts-sdk)
+The installer verifies the SDK in `vendor/` against the SHA-256 in `platform-release.json` before installing from the lockfile. Update the archive, manifest and lockfile together when upgrading. The signed-in GitHub CLI can download a new release locally. [SDK release instructions](https://github.com/Three-Acts/three-acts-platform/blob/main/packages/sdk/README.md#develop-and-release)
 
 ## Verify
 
@@ -66,6 +68,7 @@ npm run lint
 npm run typecheck
 npm test
 THREE_ACTS_RELEASE=1 npm run build
+npm run check:layout
 npm run preview
 ```
 

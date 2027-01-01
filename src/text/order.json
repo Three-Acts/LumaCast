@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "Order status",
+    "description": "Check the status of your order or payment."
+  },
+  "previewTitle": "Order confirmation",
+  "loading": "Loading your order…",
+  "order": "Order {number}",
+  "confirmedTitle": "Order confirmed",
+  "orderConfirmed": "Order {number} confirmed",
+  "thanks": "Thank you, {name}.",
+  "demoUnpaid": "Demo order. No payment is required.",
+  "itemsTitle": "Items",
+  "itemQuantity": "Qty {quantity} × {price}",
+  "collectionNote": "We’ll contact you when your order is ready, with where and when to collect.",
+  "keepNumberTitle": "Keep your order number",
+  "keepNumberNote": "<link>Create an account</link> to see future purchases made while signed in. Guest orders stay separate.",
+  "notFound": {
+    "title": "We couldn't find that order",
+    "note": "Check the link you followed, or <link>keep shopping</link>.",
+    "accountNote": "Signed-in shoppers can also check their <link>order history</link>."
+  },
+  "status": {
+    "awaitingPayment": "Awaiting payment",
+    "awaitingEft": "Awaiting EFT",
+    "authorized": "Authorized",
+    "failed": "Failed",
+    "demo": "{status} · Demo"
+  },
+  "receipt": {
+    "title": "Receipt",
+    "totalPaid": "Total paid",
+    "originalPayment": "Original payment",
+    "amountReturned": "Amount returned",
+    "netPaid": "Net paid",
+    "save": "Save receipt",
+    "fileName": "receipt-{number}.txt",
+    "loadFailed": "We couldn’t load the itemised receipt.",
+    "checkAgain": "Check receipt again"
+  },
+  "paid": {
+    "replacedTitle": "This earlier payment went through",
+    "replacedNote": "We left your cart unchanged. Check any other payments and <link>contact support</link> if you paid twice.",
+    "cartFailedTitle": "We couldn’t update your cart",
+    "cartFailedNote": "Your order is confirmed. Review your cart before paying again.",
+    "cartReviewTitle": "Check the items still in your cart",
+    "cartReviewNote": "We kept items we couldn’t match with certainty. Do you still want them?",
+    "stillInCart": "Still in your cart",
+    "viewOrder": "View order details",
+    "viewPayment": "View payment",
+    "buyAgain": "Buy again",
+    "checkingProducts": "Checking products…",
+    "productGone": "{product} is no longer available."
+  },
+  "ended": {
+    "expiredTitle": "Your time to pay ran out",
+    "retry": "No order was made, and your items are no longer held. <link>Return to checkout</link> to try again.",
+    "charged": "If you were charged, <link>contact support</link> before paying again."
+  },
+  "checking": {
+    "loading": "Checking payment status…",
+    "failedTitle": "We couldn’t check your payment",
+    "uncertainTitle": "We’re checking whether your payment started",
+    "pendingTitle": "Payment confirmation pending",
+    "previousTitle": "Check your previous payment",
+    "pendingNote": "If you already paid, wait for confirmation. Otherwise you can return to the payment page.",
+    "waitNote": "Please don’t pay again. Check the status here or contact support.",
+    "replacedTitle": "You replaced this checkout",
+    "replacedNote": "This earlier session could still be open. Check your payments before paying again.",
+    "lastChecked": "Last checked at <time/>.",
+    "now": "Checking now…",
+    "automatic": "We’ll check again automatically.",
+    "stopped": "Automatic checks have stopped.",
+    "checkAgain": "Check again",
+    "returnToPayment": "Return to payment"
+  },
+  "replace": {
+    "title": "Start a different checkout",
+    "note": "The previous payment could still go through. A new checkout won’t cancel it. Check that you haven’t paid before continuing.",
+    "confirm": "I’ve checked, start a new checkout",
+    "failed": "We couldn’t save your choice. Check this payment before trying again."
+  },
+  "help": {
+    "title": "Check your payment before trying again",
+    "sameTab": "Return to the tab where you started checkout. If you paid while signed in, use the same account there.",
+    "contact": "For help, contact us from your checkout email with the payment date, amount and currency. Don’t send card details.",
+    "signIn": "Sign in to check payment"
+  },
+  "earlierPayment": {
+    "title": "A payment may have started",
+    "note": "We couldn’t recover the payment link. Check your email or contact support before paying again.",
+    "otherTabTitle": "A payment may have started in another tab",
+    "otherTabNote": "Check the original tab or your email before paying again.",
+    "continue": "I’ve checked, continue to checkout"
+  },
+  "saveReference": {
+    "title": "This browser couldn’t save your payment reference",
+    "confirmed": "Order {number} is confirmed.",
+    "note": "Keep this tab open and allow session storage. Retrying saves this reference without starting another payment.",
+    "failed": "Still unable to save. Contact support with this reference before paying again.",
+    "retry": "Retry saving reference"
+  },
+  "unavailable": {
+    "title": "Online payment is currently unavailable",
+    "cartSaved": "Your cart is saved.",
+    "cartNotSaved": "Please review your cart.",
+    "contact": "Contact the store"
+  },
+  "unconfirmed": {
+    "title": "We couldn’t confirm your order",
+    "repeatedTitle": "We still can’t confirm your order",
+    "originalTotal": "Original total {total}",
+    "note": "Retry with the original details, even if your cart has changed. Keep this tab open until you have an order number.",
+    "retryPayment": "Retry the same payment",
+    "retryOrder": "Retry the same order",
+    "rejected": "Review your order and try again."
+  },
+  "placed": {
+    "note": "Keep this reference for your records. You don’t need to place the order again.",
+    "awaitingEft": "Awaiting EFT · Demo. No bank transfer is required.",
+    "cartFailed": "We couldn’t finish saving your cart. Retry the cart update to remove purchased items.",
+    "cartReview": "Your cart changed while you checked out. Review any items left in it.",
+    "viewOrder": "View order"
+  },
+  "paymentErrors": {
+    "storageNeeded": "Enable session storage in this browser to continue to payment and verify your order on return.",
+    "uncertain": "Please don’t pay again. Contact support to check whether your payment started.",
+    "detailsChanged": "Your details changed. Check your previous payment before trying again.",
+    "reference": "The payment service returned an invalid payment reference."
+  }
+}

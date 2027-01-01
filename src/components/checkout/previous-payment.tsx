@@ -4,6 +4,10 @@ import { useCart } from "@three-acts/sdk/commerce/react";
 import { Button } from "../ui/button";
 import { Notice } from "../ui/notice";
 import { usePreviousPayment } from "./use-previous-payment";
+import { localPath } from "../../lib/locale";
+import { fill } from "../../lib/text";
+import common from "../../text/common.json";
+import text from "../../text/order.json";
 
 export type PendingBinding = { attemptId: string; orderNumber?: string; retry: () => Promise<void> };
 
@@ -26,14 +30,14 @@ export function PaymentBindingRecovery({ binding }: { binding: PendingBinding })
   }
   return (
     <div className="focus-ring" ref={notice} tabIndex={-1}>
-      <Notice.Root title="This browser couldn’t save your payment reference">
-        {binding.orderNumber && <p className="wrap-anywhere font-medium">Order {binding.orderNumber} is confirmed.</p>}
-        <p>Keep this tab open and allow session storage. Retrying saves this reference without starting another payment.</p>
-        <p className="mt-xs">Payment reference <span className="block select-all wrap-anywhere font-mono text-small">{binding.attemptId}</span></p>
-        {failed && <p className="mt-xs">Still unable to save. Contact support with this reference before paying again.</p>}
+      <Notice.Root title={text.saveReference.title}>
+        {binding.orderNumber && <p className="wrap-anywhere font-medium">{fill(text.saveReference.confirmed, { number: binding.orderNumber })}</p>}
+        <p>{text.saveReference.note}</p>
+        <p className="mt-xs">{common.paymentReference} <span className="block select-all wrap-anywhere font-mono text-small">{binding.attemptId}</span></p>
+        {failed && <p className="mt-xs">{text.saveReference.failed}</p>}
         <div className="mt-sm flex flex-wrap items-center gap-md">
-          <Button.Root type="button" loading={saving} onClick={retry}>Retry saving reference</Button.Root>
-          <a className="focus-ring font-medium underline underline-offset-sm" href="/contact#order-help" target="_blank" rel="noopener">Contact support</a>
+          <Button.Root type="button" loading={saving} onClick={retry}>{text.saveReference.retry}</Button.Root>
+          <a className="link-text font-medium" href={localPath("/contact#order-help")} target="_blank" rel="noopener">{common.actions.contactSupport}</a>
         </div>
       </Notice.Root>
     </div>
@@ -43,9 +47,9 @@ export function PaymentBindingRecovery({ binding }: { binding: PendingBinding })
 export function PaymentUnavailable() {
   const { persistence } = useCart();
   return (
-    <Notice.Root title="Online payment is currently unavailable">
-      {persistence === "saved" ? "Your cart is saved. " : "Please review your cart. "}
-      <a href="/contact" className="focus-ring font-medium underline underline-offset-sm">Contact the store</a>
+    <Notice.Root title={text.unavailable.title}>
+      {persistence === "saved" ? text.unavailable.cartSaved : text.unavailable.cartNotSaved}{" "}
+      <a href={localPath("/contact")} className="link-text font-medium">{text.unavailable.contact}</a>
     </Notice.Root>
   );
 }

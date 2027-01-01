@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Your account",
+    "description": "Manage your account and order history.",
+    "profileDescription": "Manage your profile and account details."
+  },
+  "eyebrow": "Account",
+  "title": "Your account",
+  "draft": "Customer accounts are private.",
+  "draftLink": "Preview the sign-in page",
+  "noScript": "Your account needs JavaScript. Turn it on, then reload this page.",
+  "signingOut": "Signing out…",
+  "sessionEndedTitle": "Sign in to continue",
+  "sessionEnded": "Your session ended. Sign in with the same account to return to your changes. Switching accounts discards them.",
+  "cartUnsaved": "Your latest cart changes may be lost if you sign out.",
+  "cartSaved": "Cart saved. You’re still signed in.",
+  "saveCartAgain": "Try saving again",
+  "staySignedIn": "Stay signed in",
+  "signOutAnyway": "Sign out anyway",
+  "sections": "Account sections",
+  "tabs": {
+    "profile": "Profile",
+    "orders": "Orders"
+  },
+  "profile": {
+    "loading": "Loading your profile…",
+    "loadError": "We couldn’t load your profile.",
+    "emailHint": "Contact us to change the email on your account.",
+    "chooseCountry": "Select a country",
+    "unavailableCountry": "{country} (unavailable at checkout)",
+    "save": "Save changes",
+    "saved": "Your profile has been updated.",
+    "saveError": "Something went wrong. Please try again.",
+    "sessionChanged": "Your session changed. Try again.",
+    "sessionChangedInSave": "Your session changed. Check your profile before trying again."
+  },
+  "orders": {
+    "title": "Your purchases",
+    "loading": "Loading your orders…",
+    "loadError": "We couldn’t load your orders.",
+    "emptyTitle": "No orders yet",
+    "emptyDescription": "Orders linked to this account will show up here with their items and status.",
+    "shopLink": "Shop the template",
+    "placed": {
+      "one": "{date} · {count} item",
+      "other": "{date} · {count} items"
+    },
+    "payment": {
+      "awaiting": "Payment awaiting",
+      "authorized": "Payment authorized",
+      "paid": "Payment received"
+    },
+    "demo": "{status} · Demo",
+    "refundedAmounts": "{returned} returned · {paid} net paid",
+    "originalAmount": "Original {amount}",
+    "tracking": "Tracking number: <number/>"
+  },
+  "licence": {
+    "label": "Licence",
+    "title": "{tier} licence",
+    "helpTitle": "Licence help",
+    "order": "Order {orderNumber}",
+    "noRenewal": "No renewal needed for continued use.",
+    "updatesUntil": "Updates until <date/>",
+    "updatesEnded": "Included updates ended <date/>",
+    "renewalLink": "Ask about renewal",
+    "prioritySupport": "Includes one year of priority support.",
+    "estimate": "Estimate an upgrade",
+    "retryPrices": "Retry prices",
+    "refreshPrices": "Refresh prices",
+    "checkingPrices": "Checking upgrade prices…",
+    "pricesError": "We couldn’t check upgrade prices. Try again or contact support.",
+    "noPrices": "No upgrade prices are available.",
+    "credit": "Estimated credit of {credit} based on what you paid. Email support to confirm eligibility and price.",
+    "difference": "{amount} estimated",
+    "listPrice": "List price {price}",
+    "upgradeLink": "Request {tier} upgrade",
+    "helpWithNumber": "<link>Contact support</link> with your order number for help.",
+    "helpWithDetails": "<link>Contact support</link> with your order details for help.",
+    "emailSubject": "Licence enquiry",
+    "renewalEmail": "How can I renew updates for this licence?",
+    "upgradeEmail": "Can I upgrade my {currentTier} licence to {newTier}? Please confirm the estimated {credit} credit and {difference} difference.",
+    "reviews": {
+      "severalOrders": "Several orders include licences. We need to check which one applies.",
+      "refunded": "A cancellation or refund affects this order. We need to check your coverage.",
+      "unpaid": "Coverage can be checked after payment and fulfilment.",
+      "unclear": "We need to check your coverage and upgrade options manually."
+    }
+  },
+  "licenceTiers": {
+    "single": {
+      "name": "Single-Site",
+      "scope": "One production site."
+    },
+    "agency": {
+      "name": "Agency",
+      "scope": "Unlimited client sites for one agency."
+    },
+    "unlimited": {
+      "name": "Unlimited",
+      "scope": "Unlimited sites, brands and team seats."
+    }
+  }
+}
