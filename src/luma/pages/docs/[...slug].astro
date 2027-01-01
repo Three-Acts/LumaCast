@@ -71,7 +71,11 @@ const icons = [
     </script>
     <article>
       <div class="crumb">
-        <a href={guidePath(groups.get(section)![0]!)}>{section}</a> <span>/</span> {title}
+        <a href={guidePath(groups.get(section)![0]!)}>{section}</a> 
+        <svg viewBox="0 0 14 14" aria-hidden="true">
+          <path d="m5.2 2.6 4.4 4.4-4.4 4.4" />
+        </svg>
+        {title}
       </div>
       <h1>{title}</h1>
       <p class="lede">{summary}</p>

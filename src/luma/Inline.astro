@@ -1,7 +1,17 @@
 ---
-import { inlineTokens } from "./model";
+import { inlineTokens, shortcut } from "./model";
 const { text } = Astro.props as { text: string };
-const tokens = inlineTokens(text);
+const tokens = inlineTokens(text).map((t) => ({ ...t, keys: t.key ? shortcut(t.key) : undefined }));
 ---
 
-{tokens.map((t) => (t.href ? <a href={t.href}>{t.text}</a> : t.key ? <kbd>{t.key}</kbd> : t.text))}
+{tokens.map(({ href, text, keys }) =>
+  href ? (
+    <a href={href}>{text}</a>
+  ) : !keys ? (
+    text
+  ) : keys.mac === keys.other ? (
+    <kbd>{keys.other}</kbd>
+  ) : (
+    <><kbd class="apple">{keys.mac}</kbd><kbd class="other">{keys.other}</kbd></>
+  ),
+)}

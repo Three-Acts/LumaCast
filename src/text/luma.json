@@ -11,6 +11,10 @@
     "menu": "Navigation menu",
     "footer": "Footer"
   },
+  "keys": {
+    "mod": "Ctrl",
+    "mac": { "Alt": "⌥", "Shift": "⇧", "Mod": "⌘" }
+  },
   "actions": {
     "download": "Download LumaCast",
     "docs": "Read the docs"

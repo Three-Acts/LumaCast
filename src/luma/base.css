@@ -168,9 +168,12 @@ footer .wrap {
   backdrop-filter: blur(var(--size-body));
 }
 .mast a,
-footer a,
-.meta a {
+footer a {
   color: inherit;
+}
+.meta a {
+  color: var(--headline);
+  font-weight: 500;
 }
 .mast .brand {
   color: var(--headline);
@@ -205,8 +208,7 @@ nav {
   background: var(--hover);
   color: var(--headline);
 }
-footer a:hover,
-.meta a:hover {
+footer a:hover {
   color: var(--headline);
 }
 #theme,
@@ -255,7 +257,7 @@ footer a:hover,
   display: inline-flex;
   height: var(--size-button);
   gap: var(--size-control);
-  padding: 0 var(--size-lg);
+  padding: 0 var(--size-15);
   font-weight: 500;
   font-size: var(--size-md);
   letter-spacing: calc(-1 * var(--tracking-022));
@@ -289,6 +291,9 @@ footer a:hover,
 }
 .btn:active {
   transform: scale(0.98);
+}
+.meta a .glyph {
+  filter: grayscale(1);
 }
 /* An arrow leans the way its link goes. */
 .onward .glyph,
