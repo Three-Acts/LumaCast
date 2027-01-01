@@ -55,7 +55,7 @@
   --quick: 150ms;
   --page: 180ms;
   --fade: 450ms;
-  --step: 6.5s;
+  --step: 6s;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --font: "Geist Variable", "Geist Fallback", sans-serif;
   --size-hairline: 1px;

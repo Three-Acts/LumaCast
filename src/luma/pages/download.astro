@@ -37,8 +37,18 @@ const label = (file: string, size?: number) =>
           </a>
           <div>
             {d.version !== latest.version && text.download.version.replace("{version}", d.version) + " · "}
-            {label(d.file, d.size)}{" "}
-            {d.alternate && <a href={link(d.version, d.alternate)}>{label(d.alternate, d.otherSize)}</a>}
+            {label(d.file, d.size)}
+            {d.alternate && (
+              <>
+                <span />
+                <a href={link(d.version, d.alternate)}>
+                  {label(d.alternate, d.otherSize)}
+                  <svg viewBox="0 0 256 256" aria-hidden="true">
+                    <path d="M128 40v112m-40-40 40 40 40-40m48 40v56H40v-56" />
+                  </svg>
+                </a>
+              </>
+            )}
           </div>
         </div>
       ))}

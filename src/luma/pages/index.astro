@@ -94,12 +94,12 @@ const hero = page("home"),
         <div class:list={["features", !i && "on"]}>
           {lines(mode.features).map((line, j) => (
             <button aria-pressed={j === 0}>
-              <span class="dial">
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <circle cx="20" cy="20" r="19" pathLength="1" />
-                  <circle class="progress" cx="20" cy="20" r="19" pathLength="1" />
-                </svg>
+              <span class="cue">
                 <Media name={["playlist", "monitor", "timer", "stack"][j]!} icon />
+                <svg class="dial" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="9" pathLength="1" />
+                  <circle class="progress" cx="10" cy="10" r="9" pathLength="1" />
+                </svg>
               </span>
               <span>
                 <strong>
@@ -135,7 +135,7 @@ const hero = page("home"),
     mode = 0,
     turn = 0;
 
-  // The dial beside each point is the clock: the next point starts when it is full.
+  // The dial beside the current point is the clock: the next point starts when it is full.
   function run() {
     tour.toggleAttribute("data-playing", visible && !paused);
     tour.toggleAttribute("data-paused", paused);

@@ -32,17 +32,20 @@ p a:hover,
 .platforms,
 .meta {
   gap: var(--size-13);
-  font-size: var(--size-meta);
+  font-size: var(--size-15);
   line-height: var(--size-xl);
   letter-spacing: calc(-1 * var(--tracking-018));
 }
 .platforms {
+  gap: var(--size-control);
   margin-top: var(--size-17);
+  font-size: var(--size-meta);
+  font-weight: 500;
   color: var(--secondary);
 }
 .platforms .glyph {
-  width: var(--size-21);
-  height: var(--size-21);
+  width: var(--size-xl);
+  height: var(--size-xl);
 }
 .meta span,
 .platforms span {
@@ -158,7 +161,8 @@ p a:hover,
   inset: var(--size-tiny) auto var(--size-tiny) var(--size-tiny);
   width: calc((100% - 2 * var(--size-tiny)) / 3);
   border-radius: var(--size-compact);
-  background: var(--line);
+  border: var(--size-hairline) solid var(--line);
+  background: linear-gradient(#36363a, #27272b);
   box-shadow: 0 var(--size-hairline) var(--size-5) var(--shadow);
   transform: translateX(calc(var(--mode, 0) * 100%));
   transition: transform var(--fade) var(--ease);
@@ -170,7 +174,8 @@ p a:hover,
   position: relative;
   height: var(--size-2xl);
   border-radius: var(--size-compact);
-  font-size: var(--size-meta);
+  font-size: var(--size-md);
+  letter-spacing: calc(-1 * var(--tracking-022));
   font-weight: 500;
   color: var(--secondary);
   scroll-margin-top: var(--size-2xl);
@@ -271,7 +276,7 @@ p a:hover,
   align-self: start;
   display: flex;
   flex-direction: column;
-  gap: var(--size-md);
+  gap: var(--size-sm);
   color: var(--muted);
   font-size: var(--size-md);
   line-height: var(--size-xl);
@@ -288,37 +293,33 @@ p a:hover,
 .features [aria-pressed="true"] {
   color: var(--body);
 }
+.cue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-xl);
+}
+.cue .glyph {
+  width: var(--size-23);
+  height: var(--size-23);
+}
 .dial {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--size-toolbar);
-  height: var(--size-toolbar);
-}
-.dial .glyph {
-  width: var(--size-19);
-  height: var(--size-19);
-}
-.dial svg {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
+  width: var(--size-lg);
+  height: var(--size-lg);
+  opacity: 0;
   transform: rotate(-90deg);
   fill: none;
-  stroke: var(--line);
-  stroke-width: var(--size-1-5);
-}
-.features button:hover circle:first-child {
   stroke: var(--rim);
+  stroke-width: var(--size-1-6);
 }
 .dial .progress {
-  opacity: 0;
   stroke: var(--ink);
-  stroke-linecap: round;
   stroke-dasharray: 1;
 }
-[aria-pressed="true"] .progress {
+[aria-pressed="true"] .dial {
   opacity: 1;
+}
+[aria-pressed="true"] .progress {
   animation: fill var(--step) linear both paused;
 }
 [data-playing] .progress {
@@ -421,8 +422,23 @@ p a:hover,
   font-size: var(--size-meta);
   color: var(--secondary);
 }
-.installer a:not(.btn) {
-  margin-left: var(--size-meta);
+.installer > div span {
+  display: inline-block;
+  width: var(--size-hairline);
+  height: var(--size-meta);
+  margin-inline: var(--size-sm);
+  background: var(--rim);
+  vertical-align: middle;
+}
+.installer a svg {
+  width: var(--size-15);
+  margin-left: var(--size-7);
+  vertical-align: text-bottom;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .version {
   display: flex;

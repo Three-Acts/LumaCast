@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
-import { keys, launchRevision, prepare, type Input } from "../src/luma/model";
+import { keys, launchRevision, prepare, shortcut, type Input } from "../src/luma/model";
 import launch from "../src/luma/launch.json";
 import guides from "../src/luma/guides.json";
 import pages from "../src/luma/pages.json";
@@ -42,6 +42,13 @@ test("an unsafe link, a duplicate guide or mismatched release must stop the buil
   assert.throws(() => prepare({ ...initial, downloads: [launch.downloads[0]!] }), /latest release/);
 });
 
+test("shortcuts show the keys of the reader's computer", () => {
+  assert.deepEqual(shortcut("Mod+Shift+Z"), { mac: "⇧⌘ Z", other: "Ctrl Shift Z" });
+  assert.deepEqual(shortcut("Alt"), { mac: "⌥", other: "Alt" });
+  // Control stays Control on a Mac.
+  assert.equal(shortcut("Ctrl+Alt+F12").mac, "Ctrl Alt F12");
+  assert.equal(shortcut("Shift").mac, "Shift");
+});
 test("fields left empty in Source count as left out", () => {
   const downloads = launch.downloads.map((item) => ({ alternate: "", size: 0, otherSize: 0, translations: "", ...item }));
   assert.equal(prepare({ ...initial, downloads }).downloads.length, 3);

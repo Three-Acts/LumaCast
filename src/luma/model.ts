@@ -1,3 +1,4 @@
+import text from "../text/luma.json";
 import schema from "./schema.json";
 import launch from "./launch.json";
 import pages from "./pages.json";
@@ -37,6 +38,17 @@ export function inlineTokens(text: string) {
     if (part.startsWith("\x60")) return { key: part.slice(1, -1) };
     return { text: part };
   });
+}
+
+/** What a shortcut such as Mod+Shift+Z is on a Mac and elsewhere. Ctrl means Control on both. */
+export function shortcut(keys: string) {
+  const parts = keys.length > 1 ? keys.split("+") : [keys];
+  const { mod, mac } = text.keys;
+  const other = parts.map((key) => (key === "Mod" ? mod : key)).join(" ");
+  if (parts.includes("Ctrl") || keys === "Shift") return { mac: other, other };
+  const symbols = Object.entries(mac).filter(([key]) => parts.includes(key));
+  const rest = parts.filter((key) => !(key in mac));
+  return { mac: [symbols.map(([, symbol]) => symbol).join(""), ...rest].filter(Boolean).join(" "), other };
 }
 
 type Download = (typeof launch.downloads)[number] & { size?: number; otherSize?: number };

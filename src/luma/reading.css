@@ -114,6 +114,8 @@ kbd {
   display: flex;
   align-items: center;
   gap: var(--size-control);
+  font-size: var(--size-md);
+  font-weight: 600;
   line-height: var(--size-xl);
   margin-bottom: var(--size-xs);
 }
@@ -148,31 +150,34 @@ kbd {
   margin-bottom: var(--size-md);
 }
 .contents a {
-  border-left: var(--size-rule) solid var(--line);
+  border-left: var(--size-hairline) solid var(--line);
   padding: var(--size-xs) var(--size-sm) var(--size-xs) var(--size-17);
   border-radius: 0;
 }
 .contents [aria-current],
 .contents [aria-current]:hover {
   border-color: var(--accent);
+  box-shadow: inset var(--size-rule) 0 var(--accent);
   color: var(--accent);
 }
 .contents .report {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--size-xs);
   margin-top: var(--size-xl);
-  padding: var(--size-9) var(--size-sm);
-  border: var(--size-hairline) solid var(--line);
-  border-radius: var(--size-xs);
+  padding: var(--size-xl) 0 0;
+  border: 0;
+  border-top: var(--size-hairline) solid var(--line);
+  font-weight: 500;
 }
-.contents .report:hover {
-  border-color: var(--rim);
-  background: var(--hover);
+.report svg {
+  width: var(--size-19);
+  fill: currentColor;
 }
 .report .glyph {
   width: var(--size-md);
   height: var(--size-md);
+  filter: grayscale(1);
 }
 .crumb,
 .docs h1 {
@@ -180,10 +185,19 @@ kbd {
 }
 .crumb {
   display: flex;
-  gap: var(--size-13);
-  font-size: var(--size-meta);
+  align-items: center;
+  gap: var(--size-control);
+  font-size: var(--size-15);
   line-height: var(--size-brand);
   color: var(--muted);
+}
+.crumb svg {
+  flex: none;
+  width: var(--size-meta);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .crumb a {
   font-weight: 500;
@@ -244,9 +258,9 @@ kbd {
   padding: var(--size-body) var(--size-xl);
   background: var(--tint);
   border-radius: var(--size-xs);
-  font-size: var(--size-15);
+  font-size: var(--size-md);
   line-height: var(--size-25);
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 55%, var(--headline));
 }
 .article aside .glyph {
   margin-top: var(--size-focus);
@@ -297,6 +311,11 @@ kbd {
   font-size: var(--size-15);
   color: var(--secondary);
   margin-left: var(--size-sm);
+}
+.policy .intro h1 {
+  font-size: clamp(var(--size-42), 6.1vw, var(--size-intro));
+  font-weight: 500;
+  letter-spacing: calc(-1 * var(--tracking-056));
 }
 .policy small {
   margin: 0;
