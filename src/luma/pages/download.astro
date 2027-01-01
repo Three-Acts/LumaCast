@@ -45,7 +45,7 @@ const label = (file: string, size?: number) =>
     </div>
     <div class="version">
       {text.brand} {latest.version}　·　{day(latest.released)}
-      <a href="/whats-new">{text.download.notes}</a>
+      <a class="onward" href="/whats-new">{text.download.notes} <Media icon name="arrow" /></a>
     </div>
     <p class="warning">
       <a href="#good-to-know">{text.download.read}</a>
@@ -54,7 +54,7 @@ const label = (file: string, size?: number) =>
   <section class="questions wrap" id="good-to-know">
     <div>
       <h2>{text.download.goodToKnow}</h2>
-      <a href={installPath}>{text.download.docs}</a>
+      <a class="onward" href={installPath}>{text.download.docs} <Media icon name="arrow" /></a>
     </div>
     <Article {body} />
   </section>

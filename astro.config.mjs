@@ -64,6 +64,8 @@ export default defineConfig({
   // (exposed to code as `import.meta.env.SITE`).
   site,
   output: "static",
+  // Pages choose what to fetch early. Nothing is fetched by default.
+  prefetch: { prefetchAll: false },
   // Keep the platform fixture routes separate from the LumaCast editorial site.
   srcDir: env.PUBLIC_WORKSPACE === "three-acts" && env.PUBLIC_SITE === "lumacast" ? "./src/luma" : "./src",
   // Files in public/ have one address for every language.

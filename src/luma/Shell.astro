@@ -1,6 +1,6 @@
 ---
 import text from "../text/luma.json";
-import "@fontsource-variable/geist";
+import font from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "./theme.css";
 import Media from "./Media.astro";
 import { mediaUrl } from "./media-url";
@@ -34,7 +34,7 @@ const header = links.filter((l) => l.header && l.slug !== "download" && (!docs |
 const download = links.find((l) => l.header && l.slug === "download");
 const privatePage = import.meta.env.SITE_DRAFT || import.meta.env.SITE_STAGING || kind === "missing";
 if (docs && !detail && seo.canonicalPath === "/docs")
-  seo.canonicalPath = "/docs/" + (Astro.props.landingSlug ?? "canvas");
+  seo.canonicalPath = "/docs/" + Astro.props.landingSlug;
 const resolved = resolveSeo({ ...seo, noindex: privatePage, type: detail ? "article" : "website" }, settings);
 const defaults =
   !detail && kind !== "missing"
@@ -53,6 +53,9 @@ const defaults =
     <meta name="description" content={resolved.description} />
     <meta name="robots" content={resolved.robots} />
     <link rel="canonical" href={resolved.canonical} />
+    <meta name="color-scheme" content="dark light" />
+    {origin && <link rel="preconnect" href={origin} />}
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={resolved.favicon || mediaUrl("logo-light.svg", origin)} />
     <meta property="og:title" content={resolved.ogTitle} />
     <meta property="og:description" content={resolved.ogDescription} />
@@ -71,17 +74,27 @@ const defaults =
       try {
         choice = localStorage.getItem("lumacast-theme");
       } catch {}
+      function matchSource(source) {
+        const media = document.documentElement.dataset.theme === "light" ? "all" : "not all";
+        if (source.media !== media) source.media = media;
+      }
       function applyTheme() {
         const light = choice ? choice === "light" : preferred.matches;
         document.documentElement.dataset.theme = light ? "light" : "dark";
-        document
-          .querySelectorAll("picture source")
-          .forEach((source) => (source.media = light ? "all" : "not all"));
+        document.querySelectorAll("picture source").forEach(matchSource);
         document.querySelector("#theme")?.setAttribute("aria-checked", String(!light));
       }
       applyTheme();
+      document.documentElement.dataset.apple = String(/Mac|iPhone|iPad/.test(navigator.platform));
+      // Pictures get the chosen theme as they arrive, so none flashes in the other one.
+      const arriving = new MutationObserver((changes) => {
+        for (const { addedNodes } of changes)
+          for (const node of addedNodes) if (node.localName === "source") matchSource(node);
+      });
+      arriving.observe(document.documentElement, { childList: true, subtree: true });
       preferred.addEventListener("change", applyTheme);
       document.addEventListener("DOMContentLoaded", () => {
+        arriving.disconnect();
         applyTheme();
         document.querySelector("#theme").addEventListener("click", () => {
           choice = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -111,7 +124,8 @@ const defaults =
           <button class="open-search" aria-label={text.shell.searchDocs} aria-haspopup="dialog">
             <Media icon name="search" />
             <span>{text.shell.searchDocs}</span>
-            <kbd>⌘ K</kbd>
+            <kbd class="apple">{text.shell.searchKeysMac}</kbd>
+            <kbd class="other">{text.shell.searchKeys}</kbd>
           </button>
         </>
       )}
@@ -151,6 +165,19 @@ const defaults =
       </div>
     </footer>
     <script>
+      import { prefetch } from "astro:prefetch";
+      // Fetch a page when someone points at its link, so that it opens at once.
+      for (const event of ["pointerover", "focusin", "touchstart"])
+        document.addEventListener(
+          event,
+          (e) => {
+            const link = (e.target as Element).closest?.<HTMLAnchorElement>("a[href^='/']");
+            if (link && link.pathname !== location.pathname) prefetch(link.href);
+          },
+          { passive: true },
+        );
+      // Only jumps made on the page glide. Opening a link to a section goes straight there.
+      addEventListener("load", () => setTimeout(() => (document.documentElement.dataset.ready = "")));
       const menu = document.querySelector<HTMLButtonElement>(".menu")!;
       function close() {
         menu.setAttribute("aria-expanded", "false");

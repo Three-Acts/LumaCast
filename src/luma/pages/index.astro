@@ -31,8 +31,6 @@ const hero = page("home"),
     <div class="window">
       <Media
         name="studio"
-        width={1080}
-        height={675}
         eager
         alt={text.home.studioAlt}
       />
@@ -61,7 +59,7 @@ const hero = page("home"),
             <h3>{mode.title}</h3>
             <p>{mode.summary}</p>
           </div>
-          <Media name={mode.slug} width={379} height={315} alt={text.home.workspaceAlt.replace("{name}", mode.title)} />
+          <Media name={mode.slug} alt={text.home.workspaceAlt.replace("{name}", mode.title)} />
         </a>
       ))}
     </div>
@@ -76,22 +74,33 @@ const hero = page("home"),
         </button>
       ))}
     </div>
-    {modes.map((mode, i) => (
-      <div class="panel" hidden={i !== 0}>
-        <div class="stage">
-          {lines(mode.features).map((line, j) => (
-            <div hidden={j !== 0}>
-              <Media name={mode.slug + (j + 1)} width={1200} height={508} alt={line} />
-            </div>
-          ))}
-          <button class="autoplay" aria-label={text.home.pause} data-pause={text.home.pause} data-play={text.home.play}>
-            Ⅱ
-          </button>
-        </div>
-        <div class="features">
+    <div class="stage">
+      {modes.map((mode, i) =>
+        lines(mode.features).map((line, j) => (
+          <div class:list={["frame", !i && !j && "on"]} hidden={i !== 0}>
+            <Media name={mode.slug + (j + 1)} alt={line} />
+          </div>
+        )),
+      )}
+      <button class="autoplay" aria-label={text.home.pause} data-pause={text.home.pause} data-play={text.home.play}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path class="bars" d="M5.5 3.5v9M10.5 3.5v9" />
+          <path class="triangle" d="M5.5 3.5v9l7-4.5z" />
+        </svg>
+      </button>
+    </div>
+    <div class="details">
+      {modes.map((mode, i) => (
+        <div class:list={["features", !i && "on"]}>
           {lines(mode.features).map((line, j) => (
             <button aria-pressed={j === 0}>
-              <Media name={["playlist", "monitor", "timer", "stack"][j]!} icon />
+              <span class="dial">
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                  <circle cx="20" cy="20" r="19" pathLength="1" />
+                  <circle class="progress" cx="20" cy="20" r="19" pathLength="1" />
+                </svg>
+                <Media name={["playlist", "monitor", "timer", "stack"][j]!} icon />
+              </span>
               <span>
                 <strong>
                   {line.split(".")[0]}
@@ -102,8 +111,8 @@ const hero = page("home"),
             </button>
           ))}
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
     <div class="meta">
       {text.home.details}
       <span />
@@ -115,68 +124,66 @@ const hero = page("home"),
   <Callout />
 </Shell>
 <script>
-  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tabs button")];
-  const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = reduce.matches,
+  const tour = document.querySelector<HTMLElement>(".tour")!;
+  const stage = tour.querySelector<HTMLElement>(".stage")!;
+  const tabs = [...tour.querySelectorAll<HTMLButtonElement>(".tabs button")];
+  const groups = [...tour.querySelectorAll<HTMLElement>(".features")];
+  const frames = [...tour.querySelectorAll<HTMLElement>(".frame")];
+  const play = tour.querySelector<HTMLButtonElement>(".autoplay")!;
+  let paused = false,
     visible = false,
     mode = 0,
-    step = 0;
-  let timer: number;
-  function render() {
-    window.clearTimeout(timer);
-    panels.forEach((panel, i) => {
-      const active = mode === i;
-      panel.hidden = !active;
-      tabs[i]!.setAttribute("aria-pressed", String(active));
-      if (!active) return;
-      const play = panel.querySelector("button")!;
-      play.setAttribute("aria-label", (paused ? play.dataset.play : play.dataset.pause)!);
-      play.textContent = paused ? "▶" : "Ⅱ";
-      panel
-        .querySelectorAll(".stage>div")
-        .forEach((picture, j) => picture.toggleAttribute("hidden", j !== step));
-      panel
-        .querySelectorAll(".features button")
-        .forEach((button, j) => button.setAttribute("aria-pressed", String(j === step)));
-    });
-    if (!paused && visible && !document.hidden)
-      timer = window.setTimeout(() => {
-        step = (step + 1) % 4;
-        render();
-      }, 6500);
+    turn = 0;
+
+  // The dial beside each point is the clock: the next point starts when it is full.
+  function run() {
+    tour.toggleAttribute("data-playing", visible && !paused);
+    tour.toggleAttribute("data-paused", paused);
+    play.setAttribute("aria-label", (paused ? play.dataset.play : play.dataset.pause)!);
   }
-  function select(i: number, j = 0) {
+  function load(i: number) {
+    for (const frame of frames.slice(i * 4, i * 4 + 4)) {
+      frame.hidden = false;
+      frame.querySelector("img")!.loading = "eager";
+    }
+  }
+  async function show(i: number, j = 0) {
+    const mine = ++turn;
     mode = i;
-    step = j;
-    paused = true;
-    render();
+    load(i);
+    tabs.forEach((tab, n) => tab.setAttribute("aria-pressed", String(n === i)));
+    tour.style.setProperty("--mode", String(i));
+    groups.forEach((group, n) => {
+      group.classList.toggle("on", n === i);
+      group
+        .querySelectorAll("button")
+        .forEach((button, m) => button.setAttribute("aria-pressed", String(n === i && m === j)));
+    });
+    // Keep the previous picture up until the next one can be drawn.
+    const next = frames[i * 4 + j]!;
+    await next.querySelector("img")!.decode().catch(() => {});
+    if (mine === turn) frames.forEach((frame) => frame.classList.toggle("on", frame === next));
   }
   tabs.forEach((tab, i) => {
-    tab.onclick = () => select(i);
-    document.querySelectorAll(".mode-card")[i]!.addEventListener("click", () => select(i));
-    panels[i]!.querySelectorAll<HTMLButtonElement>(".features button").forEach(
-      (b, j) => (b.onclick = () => select(i, j)),
-    );
-    panels[i]!.querySelector("button")!.onclick = () => {
-      paused = !paused;
-      render();
-    };
-    if (location.hash === "#" + tab.id) select(i);
+    tab.onclick = () => show(i);
+    tab.onpointerenter = () => load(i);
+    document.querySelectorAll(".mode-card")[i]!.addEventListener("click", () => show(i));
+    groups[i]!.querySelectorAll("button").forEach((button, j) => {
+      button.onclick = () => show(i, j);
+      button.querySelector(".progress")!.addEventListener("animationend", () => show(mode, (j + 1) % 4));
+    });
+    if (location.hash === "#" + tab.id) show(i);
   });
+  play.onclick = () => {
+    paused = !paused;
+    run();
+  };
   new IntersectionObserver(
     (entries) => {
-      visible = entries[0]!.isIntersecting;
-      render();
+      visible = entries.at(-1)!.isIntersecting;
+      if (visible) load(mode);
+      run();
     },
-    { threshold: 0.35 },
-  ).observe(document.querySelector(".tour")!);
-  document.addEventListener("visibilitychange", render);
-  reduce.onchange = () => {
-    if (reduce.matches) {
-      paused = true;
-      render();
-    }
-  };
-  render();
+    { threshold: 0.4 },
+  ).observe(stage);
 </script>

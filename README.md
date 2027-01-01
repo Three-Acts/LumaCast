@@ -28,7 +28,7 @@ Open the [LumaCast project](https://source.threeacts.dev/workspaces/three-acts/l
 
 | Collection | Editing guidance |
 | --- | --- |
-| Guides | A unique slug makes a page under `/docs`. Set the sidebar group and reading order. Keep each group together. Search, contents and previous/next links rebuild automatically. The docs landing page opens Canvas. |
+| Guides | A unique slug makes a page under `/docs`. Set the sidebar group and reading order. Keep each group together. Search, contents and previous/next links rebuild automatically. The docs landing page opens the first guide. |
 | Pages and sections | Keep existing slugs. Edit the homepage, reusable calls to action, page introductions and policy information. |
 | Product tour | Keep `show`, `stream` and `automations`. Enter four captions per workspace in screenshot order, one per line. The first sentence is bold. |
 | Navigation | Use a site path without a trailing slash. Set display order and toggle header visibility. The download link has a dedicated header button. |

@@ -5,6 +5,18 @@ html {
   background: var(--canvas);
   scroll-padding-top: var(--size-2xl);
 }
+html[data-ready] {
+  scroll-behavior: smooth;
+}
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--page);
+  animation-timing-function: var(--ease);
+}
 html:has(.docs) {
   scroll-padding-top: var(--size-105);
 }
@@ -12,10 +24,12 @@ body {
   overflow-wrap: anywhere;
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   font:
-    400 var(--size-17)/1.55 "Geist Variable",
-    sans-serif;
+    400 var(--size-17)/1.55 var(--font);
   color: var(--body);
   letter-spacing: calc(-1 * var(--tracking-014));
   -webkit-font-smoothing: antialiased;
@@ -30,9 +44,21 @@ a {
   color: var(--accent);
   text-decoration: none;
 }
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: var(--underline);
+a,
+button,
+.glyph img {
+  transition:
+    color var(--quick),
+    background-color var(--quick),
+    border-color var(--quick),
+    box-shadow var(--quick),
+    filter var(--quick),
+    opacity var(--quick),
+    transform var(--quick) var(--ease);
+}
+main {
+  flex: 1 0 auto;
+  width: 100%;
 }
 button,
 input {
@@ -160,16 +186,27 @@ footer a,
 }
 .utilities,
 nav {
-  gap: var(--size-2xl);
+  gap: var(--size-tiny);
   font-size: var(--size-15);
   font-weight: 500;
   letter-spacing: calc(-1 * var(--tracking-018));
 }
 .utilities {
-  gap: var(--size-19);
+  gap: var(--size-sm);
 }
+.mast nav a,
+.doc-label {
+  padding: var(--size-compact) var(--size-sm);
+  border-radius: var(--size-xs);
+}
+.mast nav a:hover,
+.doc-label:hover,
 .mast nav [aria-current] {
-  border-bottom: var(--size-rule) solid var(--headline);
+  background: var(--hover);
+  color: var(--headline);
+}
+footer a:hover,
+.meta a:hover {
   color: var(--headline);
 }
 #theme,
@@ -182,7 +219,7 @@ nav {
 }
 #theme:hover,
 .menu:hover {
-  background: var(--line);
+  background: var(--hover);
 }
 #theme span {
   position: relative;
@@ -245,14 +282,33 @@ nav {
   box-shadow: 0 var(--size-focus) var(--size-control) var(--deep);
 }
 .btn:hover {
-  filter: brightness(1.12);
-  transform: translateY(calc(-1 * var(--size-hairline)));
+  filter: var(--btn-quiet);
 }
-[data-theme="light"] .btn:hover {
-  filter: brightness(0.93);
+.btn.primary:hover {
+  filter: var(--btn-hover);
 }
 .btn:active {
-  transform: translateY(var(--size-hairline));
+  transform: scale(0.98);
+}
+/* An arrow leans the way its link goes. */
+.onward .glyph,
+.meta a .glyph {
+  margin-left: var(--size-tiny);
+  width: var(--size-15);
+  height: var(--size-15);
+}
+:is(.onward, .meta a):hover .glyph img[src*="arrow"] {
+  transform: translateX(var(--size-focus));
+}
+.onward {
+  font-weight: 500;
+}
+.onward:hover {
+  color: var(--headline);
+}
+html[data-apple="true"] .other,
+html:not([data-apple="true"]) .apple {
+  display: none;
 }
 .mast .btn {
   height: var(--size-toolbar);
@@ -301,7 +357,13 @@ footer:before {
   top: 0;
   background-image: var(--high), var(--sky);
 }
+/* A short page ends its sky where the footer's begins. */
+.missing .sky {
+  height: auto;
+  bottom: var(--size-footer);
+}
 footer {
+  flex: none;
   position: relative;
   height: var(--size-footer);
   display: flex;
@@ -323,6 +385,7 @@ footer .wrap {
 }
 footer nav {
   gap: var(--size-xl);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -330,10 +393,18 @@ footer nav {
     transition: none !important;
     animation: none !important;
   }
+  html[data-ready] {
+    scroll-behavior: auto;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 p a,
 .article aside a,
 .installer a:not(.btn) {
-  text-decoration: underline;
-  text-underline-offset: var(--underline);
+  border-radius: var(--size-tiny);
+  font-weight: 500;
 }

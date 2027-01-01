@@ -3,6 +3,8 @@
   "shell": {
     "skip": "Skip to content",
     "searchDocs": "Search docs",
+    "searchKeys": "Ctrl K",
+    "searchKeysMac": "⌘ K",
     "main": "Main",
     "darkMode": "Dark mode",
     "toggleDarkMode": "Toggle dark mode",
@@ -15,7 +17,7 @@
   },
   "contents": {
     "title": "On this page",
-    "report": "Report a bug ↗"
+    "report": "Report a bug"
   },
   "search": {
     "title": "Search documentation",
@@ -49,10 +51,10 @@
     "buttonFor": "Download LumaCast for {platform}",
     "size": "{size} MB",
     "version": "Version {version}",
-    "notes": "Release notes →",
+    "notes": "Release notes",
     "read": "Read before installing",
     "goodToKnow": "Good to know",
-    "docs": "Read the docs →"
+    "docs": "Read the docs"
   },
   "home": {
     "platforms": "macOS, Windows and Linux",

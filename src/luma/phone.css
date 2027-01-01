@@ -42,7 +42,8 @@ body:not(.docs) {
   border: var(--size-hairline) solid var(--line);
   border-radius: var(--size-control);
   box-shadow: 0 var(--size-control) var(--size-copy) var(--deep);
-  padding: var(--size-md);
+  padding: var(--size-compact);
+  gap: var(--size-rule);
   align-items: start;
   flex-direction: column;
 }
@@ -50,7 +51,8 @@ body:not(.docs) {
   display: flex;
 }
 .mast nav a {
-  padding: var(--size-compact);
+  width: 100%;
+  padding: var(--size-9) var(--size-sm);
 }
 .home .sky,
 .download .sky,
@@ -124,17 +126,19 @@ footer nav {
   padding: var(--size-meta) 0;
   border-bottom: var(--size-hairline) solid var(--line);
 }
-.topics-toggle::after {
-  content: "+";
-  font-size: var(--size-lg);
+.topics-toggle .glyph {
+  transform: rotate(90deg);
+  transition: transform var(--page) var(--ease);
 }
-.topics-toggle[aria-expanded="true"]::after {
-  content: "−";
+.topics-toggle[aria-expanded="true"] .glyph {
+  transform: rotate(-90deg);
 }
 .topics-toggle[aria-expanded="false"] + nav {
   display: none;
 }
 #topics {
+  mask-image: none;
+  view-transition-name: none;
   position: static;
   padding-block: var(--size-brand);
   border-bottom: var(--size-hairline) solid var(--line);

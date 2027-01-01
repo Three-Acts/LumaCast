@@ -89,6 +89,8 @@ test(
           (r: { recordId: string; path: string }) => r.path === index.path && r.recordId === target.recordId,
         ),
       );
+      const landing = await readFile(join(dir, "docs/index.html"), "utf8");
+      assert.match(landing, /<h1[^>]*>Install LumaCast<\/h1>/, "the docs open on the first guide");
       for (const path of ["docs/canvas/index.html", "search.json"]) {
         const text = await readFile(join(dir, path), "utf8");
         assert.ok(text.includes(marker));

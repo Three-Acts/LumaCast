@@ -6,10 +6,20 @@ interface Props {
   alt?: string;
   icon?: boolean;
   eager?: boolean;
-  width?: number;
-  height?: number;
 }
-const { name, alt = "", icon = false, eager = false, width, height } = Astro.props;
+const { name, alt = "", icon = false, eager = false } = Astro.props;
+// The browser keeps this space free until the image arrives, so the text below stays put.
+const sizes: Record<string, [number, number]> = {
+  studio: [1080, 675],
+  canvas: [768, 486],
+  layers: [768, 212],
+  tools: [768, 138],
+  zoom: [840, 350],
+  show: [379, 315],
+  stream: [379, 315],
+  automations: [379, 315],
+};
+const [width, height] = icon ? [] : (sizes[name] ?? [1200, 508]);
 const origin = import.meta.env.PUBLIC_MEDIA_ORIGIN;
 const suffix = icon ? ".svg" : ".webp";
 ---
@@ -22,6 +32,7 @@ const suffix = icon ? ".svg" : ".webp";
     width={width}
     height={height}
     loading={icon || eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : undefined}
     decoding="async"
   />
 </picture>

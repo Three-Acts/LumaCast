@@ -44,10 +44,10 @@
 }
 .features {
   grid-template-columns: 1fr 1fr;
-  gap: var(--size-tiny) var(--size-lg);
+  gap: var(--size-xl) var(--size-lg);
 }
 .features button {
-  padding-top: var(--size-body);
+  gap: var(--size-sm);
   font-size: var(--size-meta);
   line-height: var(--size-21);
 }
