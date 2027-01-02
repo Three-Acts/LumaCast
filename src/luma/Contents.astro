@@ -5,7 +5,7 @@ import { sections, repository } from "./model";
 const { body, docs = false } = Astro.props;
 ---
 
-<nav class="contents" aria-label={text.contents.title}>
+<nav class="contents" data-link-area="on this page" aria-label={text.contents.title}>
   <strong>{text.contents.title}</strong>
   {sections(body)
     .filter((s) => s.id)

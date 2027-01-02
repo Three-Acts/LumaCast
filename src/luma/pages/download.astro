@@ -20,7 +20,7 @@ const label = (file: string, size?: number) =>
 ---
 
 <Shell {title} {summary} kind="download">
-  <section class="wrap platforms-page">
+  <section class="wrap platforms-page" data-link-area="installers">
     <h1 class="shine">{title}</h1>
     <p>{summary}</p>
     <div class="cards">
@@ -61,7 +61,7 @@ const label = (file: string, size?: number) =>
       <a href="#good-to-know">{text.download.read}</a>
     </p>
   </section>
-  <section class="questions wrap" id="good-to-know">
+  <section class="questions wrap" data-link-area="good to know" id="good-to-know">
     <div>
       <h2>{text.download.goodToKnow}</h2>
       <a class="onward" href={installPath}>{text.download.docs} <Media icon name="arrow" /></a>

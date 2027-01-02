@@ -1,0 +1,53 @@
+---
+import type { SiteAnalytics } from "@three-acts/sdk/content";
+import { fill } from "../lib/text";
+import shared from "../text/analytics.json";
+import text from "../text/luma.json";
+
+type Props = { settings: SiteAnalytics };
+const { settings } = Astro.props;
+// Tag Manager only passes the events on to Google Analytics.
+const service = { ga4: "Google Analytics", gtm: "Google Analytics", plausible: "Plausible", fathom: "Fathom" }[settings.provider];
+---
+
+<div class="analytics" data-site-analytics data-provider={settings.provider} data-analytics-id={settings.id} data-consent={settings.consent} hidden>
+  {/* The same panel asks a new visitor and lets anyone change their mind. */}
+  <details>
+    <summary>{text.analytics.title}</summary>
+    <div role="group" aria-label={text.analytics.title}>
+      <p>{fill(text.analytics.question, { service })}</p>
+      <p data-analytics-status aria-live="polite"></p>
+      <div>
+        <button type="button" class="btn" data-analytics-deny>{shared.deny}</button>
+        <button type="button" class="btn" data-analytics-grant>{shared.allow}</button>
+      </div>
+    </div>
+  </details>
+</div>
+
+<script>
+  import { setupAnalytics } from "../lib/site-analytics";
+  import { recordSiteEvent } from "../lib/analytics-events";
+  import { installerDownload } from "./downloads";
+
+  const root = document.querySelector<HTMLElement>("[data-site-analytics]")!;
+  setupAnalytics(root, { rememberVisit: false });
+
+  document.addEventListener("click", ({ target }) => {
+    const link = (target as Element).closest<HTMLAnchorElement>("a[href]");
+    const download = link && installerDownload(link.href);
+    if (download) recordSiteEvent("file_download", download);
+  });
+
+  // A new visitor's question stays until it is answered. Opened from the footer, it closes like a menu.
+  const details = root.querySelector("details")!;
+  const closes = () => details.open && !root.hasAttribute("data-asking");
+  document.addEventListener("click", ({ target }) => {
+    if (closes() && !details.contains(target as Node)) details.open = false;
+  });
+  document.addEventListener("keydown", ({ key }) => {
+    if (key !== "Escape" || !closes()) return;
+    details.open = false;
+    details.querySelector("summary")!.focus();
+  });
+</script>

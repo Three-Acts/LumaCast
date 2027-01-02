@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { recordSiteEvent } from "../lib/analytics-events";
 import text from "../text/luma.json";
 import type { Guide } from "./model";
 
@@ -10,6 +11,7 @@ export default function Search() {
   const [query, setQuery] = useState("");
   const [error, setError] = useState(false);
   const [selected, select] = useState(0);
+  const reported = useRef(false);
   const results = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const button = document.querySelector<HTMLButtonElement>(".open-search")!;
@@ -57,6 +59,12 @@ export default function Search() {
   function score(g: Result) {
     return words.filter((w) => g.title.toLowerCase().includes(w)).length;
   }
+  /** One search, once it ends: how much it found and which guide was opened, never the words. */
+  function report(guide?: string) {
+    if (reported.current || !query.trim() || !guides.length) return;
+    reported.current = true;
+    recordSiteEvent("docs_search", { search_results: matches.length, ...(guide && { guide }) });
+  }
   useEffect(() => {
     results.current?.children[selected]?.scrollIntoView({ block: "nearest" });
   }, [selected, query]);
@@ -64,6 +72,8 @@ export default function Search() {
     <dialog
       aria-label={text.search.title}
       ref={dialog}
+      data-link-area="docs search"
+      onClose={() => report()}
       onClick={(e) => {
         if (e.target === dialog.current) dialog.current?.close();
       }}
@@ -76,6 +86,7 @@ export default function Search() {
             placeholder={text.search.field}
             value={query}
             onChange={(e) => {
+              reported.current = false;
               setQuery(e.target.value);
               select(0);
             }}
@@ -108,7 +119,7 @@ export default function Search() {
           {matches.map((g, i) => {
             const start = Math.max(0, g.text.toLowerCase().indexOf(words[0] || "") - 45);
             return (
-              <a key={g.slug} href={"/docs/" + g.slug} aria-current={selected === i}>
+              <a key={g.slug} href={"/docs/" + g.slug} data-link-text={g.title} onClick={() => report(g.slug)} aria-current={selected === i}>
                 {g.section} / {g.title}
                 <small>
                   {start > 0 ? "…" : ""}

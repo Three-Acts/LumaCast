@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { keys, launchRevision, prepare, shortcut, type Input } from "../src/luma/model";
+import { installerDownload } from "../src/luma/downloads";
 import launch from "../src/luma/launch.json";
 import guides from "../src/luma/guides.json";
 import pages from "../src/luma/pages.json";
@@ -68,7 +69,7 @@ test(
     const config = {
       workspace: "three-acts",
       site: "lumacast",
-      siteUrl: "https://lumacast-tawny.vercel.app",
+      siteUrl: "https://lumacast.psape.co.za",
     };
     const marker = crypto.randomUUID();
     const collections = Object.fromEntries(
@@ -108,3 +109,13 @@ test(
     });
   },
 );
+
+test("every installer on the download page counts as a download, and other links don't", () => {
+  const base = "https://github.com/IT-PSAPE/LumaCast/releases/";
+  const found = prepare(initial).downloads.flatMap(({ slug, version, file, alternate }) =>
+    [file, alternate].filter(Boolean).map((name) => ({ slug, version, ...installerDownload(`${base}download/cast-v${version}/${name}`) })));
+  assert.equal(found.length, 5);
+  for (const { slug, version, installer_system, installer_version, app_name } of found)
+    assert.deepEqual([installer_system, installer_version, app_name], [slug, version, "cast"]);
+  for (const href of [base, `${base}tag/cast-v0.6.6`, "https://example.com/releases/download/cast-v0.6.6/LumaCast.exe"]) assert.equal(installerDownload(href), null);
+});

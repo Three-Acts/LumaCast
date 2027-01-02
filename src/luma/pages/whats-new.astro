@@ -19,7 +19,7 @@ const { title, summary } = page("whats-new");
       </a>
     </div>
     {releases.map((release, i) => (
-      <article class="release" id={release.slug}>
+      <article class="release" data-link-area="release" id={release.slug}>
         <div>
           <a href={repository + "/releases/tag/cast-v" + release.version}>{text.brand} {release.version}</a>
           {i === 0 && <small>{text.releases.latest}</small>}

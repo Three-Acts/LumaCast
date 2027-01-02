@@ -13,7 +13,7 @@ const hero = page("home"),
 ---
 
 <Shell title={hero.title + " " + hero.body} summary={hero.summary} kind="home">
-  <section class="hero wrap">
+  <section class="hero wrap" data-link-area="hero">
     <h1 class="shine">
       {hero.title}
       <br />
@@ -43,7 +43,7 @@ const hero = page("home"),
       </a>
     </div>
   </section>
-  <section class="overview wrap">
+  <section class="overview wrap" data-link-area="overview">
     <div class="split">
       <h2>
         {overview.title}
@@ -64,7 +64,7 @@ const hero = page("home"),
       ))}
     </div>
   </section>
-  <section class="tour wrap" aria-label={text.home.tour}>
+  <section class="tour wrap" data-link-area="tour" aria-label={text.home.tour}>
     <h2 class="shine">{tour.title}</h2>
     <p>{tour.summary}</p>
     <div class="tabs" role="group" aria-label={text.home.workspaces}>
@@ -124,6 +124,7 @@ const hero = page("home"),
   <Callout />
 </Shell>
 <script>
+  import { recordSiteEvent } from "../../lib/analytics-events";
   const tour = document.querySelector<HTMLElement>(".tour")!;
   const stage = tour.querySelector<HTMLElement>(".stage")!;
   const tabs = [...tour.querySelectorAll<HTMLButtonElement>(".tabs button")];
@@ -164,12 +165,18 @@ const hero = page("home"),
     await next.querySelector("img")!.decode().catch(() => {});
     if (mine === turn) frames.forEach((frame) => frame.classList.toggle("on", frame === next));
   }
+  // Only what someone chooses counts, not what plays by itself.
+  function choose(i: number, j?: number) {
+    void show(i, j);
+    const feature = j === undefined ? undefined : groups[i]!.querySelectorAll("strong")[j]!.textContent.trim();
+    recordSiteEvent("tour_select", { workspace: tabs[i]!.id, ...(feature && { feature }) });
+  }
   tabs.forEach((tab, i) => {
-    tab.onclick = () => show(i);
+    tab.onclick = () => choose(i);
     tab.onpointerenter = () => load(i);
-    document.querySelectorAll(".mode-card")[i]!.addEventListener("click", () => show(i));
+    document.querySelectorAll(".mode-card")[i]!.addEventListener("click", () => choose(i));
     groups[i]!.querySelectorAll("button").forEach((button, j) => {
-      button.onclick = () => show(i, j);
+      button.onclick = () => choose(i, j);
       button.querySelector(".progress")!.addEventListener("animationend", () => show(mode, (j + 1) % 4));
     });
     if (location.hash === "#" + tab.id) show(i);

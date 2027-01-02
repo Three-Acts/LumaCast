@@ -94,7 +94,8 @@ function plausibleTracker(id: string, page: Page): Tracker {
   };
 }
 
-const eventKeys = ["percent_scrolled", "link_text", "link_url", "outbound", "content_type", "content_id"];
+/** Every detail an event has had on this page. */
+const eventKeys = new Set(["percent_scrolled", "link_text", "link_url", "outbound", "link_area", "content_type", "content_id"]);
 
 /** Google Analytics takes events directly. Tag Manager finds them in the data layer, where its container decides what happens next. */
 function googleTracker(provider: "ga4" | "gtm", id: string, page: Page, browser: AnalyticsWindow): Tracker {
@@ -139,7 +140,10 @@ function googleTracker(provider: "ga4" | "gtm", id: string, page: Page, browser:
     send(name, params) {
       if (provider === "ga4") command("event", name, { ...params, ...address, send_to: id });
       // The data layer keeps earlier values, so each event clears the ones it doesn't use.
-      else layer.push({ event: name, ...Object.fromEntries(eventKeys.map((key) => [key, undefined])), ...params, ...address });
+      else {
+        layer.push({ event: name, ...Object.fromEntries([...eventKeys].map((key) => [key, undefined])), ...params, ...address });
+        for (const key of Object.keys(params)) eventKeys.add(key);
+      }
     },
     revoke() {
       Reflect.set(browser, disabled, true);
@@ -197,7 +201,8 @@ function storedConsent(key: string): Consent | null {
   }
 }
 
-export function setupAnalytics(root: HTMLElement): void {
+/** `rememberVisit` keeps what brought the visitor for a form, booking or order. A website without any has no use for it. */
+export function setupAnalytics(root: HTMLElement, { rememberVisit = true } = {}): void {
   const { provider, analyticsId: id, consent: mode } = root.dataset as { provider: SiteAnalytics["provider"]; analyticsId: string; consent: SiteAnalytics["consent"] };
   const part = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
   const details = part<HTMLDetailsElement>("details");
@@ -246,6 +251,7 @@ export function setupAnalytics(root: HTMLElement): void {
 
   /** Beside the provider and without it, so it also works where the provider's script is blocked. */
   function follow(granted: boolean, firstAnswer: boolean) {
+    if (!rememberVisit) return;
     if (!granted) forgetVisit();
     else if (!following) followVisit(page?.referrer ?? "", { earlier: firstAnswer });
     following = granted;
@@ -311,7 +317,7 @@ export function setupAnalytics(root: HTMLElement): void {
     answeredElsewhere(storedConsent(key) ?? choice);
     following = allowed();
     apply();
-    if (following) followVisit(page?.referrer ?? "", { shownAgain: true });
+    if (following && rememberVisit) followVisit(page?.referrer ?? "", { shownAgain: true });
   });
   grant.addEventListener("click", () => choose("granted"));
   deny.addEventListener("click", () => choose("denied"));

@@ -6,7 +6,7 @@ const { name = "rehearsal" } = Astro.props;
 const { title, summary } = (await loadSite()).page(name);
 ---
 
-<section class:list={["callout", "wrap", name]}>
+<section class:list={["callout", "wrap", name]} data-link-area="page end">
   {name !== "next" && (
     <div class="tile">
       <Media icon name="logo" />

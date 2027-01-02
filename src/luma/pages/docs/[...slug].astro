@@ -37,7 +37,7 @@ const icons = [
       {text.docs.topics}
       <Media icon name="right" />
     </button>
-    <nav id="topics" aria-label={text.docs.label}>
+    <nav id="topics" data-link-area="docs menu" aria-label={text.docs.label}>
       {[...groups].map(([label, items], n) => (
         <div>
           <strong>
@@ -69,7 +69,7 @@ const icons = [
         });
       })();
     </script>
-    <article>
+    <article data-link-area="guide">
       <div class="crumb">
         <a href={guidePath(groups.get(section)![0]!)}>{section}</a> 
         <svg viewBox="0 0 14 14" aria-hidden="true">
@@ -80,7 +80,7 @@ const icons = [
       <h1>{title}</h1>
       <p class="lede">{summary}</p>
       <Article {body} />
-      <nav class="pager" aria-label={text.docs.order}>
+      <nav class="pager" data-link-area="guide pager" aria-label={text.docs.order}>
         {[guides[i - 1], guides[i + 1]].map((g, n) =>
           g ? (
             <a href={guidePath(g)}>
