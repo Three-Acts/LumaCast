@@ -12,6 +12,13 @@ export type RecordEvent = (name: string, params?: EventParams) => boolean;
 
 export const formSubmitted = "three-acts:form-submitted";
 
+const siteEvent = "three-acts:site-event";
+
+/** Records something only this website has, beside the events every website sends. Never pass on what someone typed. */
+export function recordSiteEvent(name: string, params: EventParams = {}): void {
+  if (import.meta.env.SITE_ANALYTICS) window.dispatchEvent(new CustomEvent(siteEvent, { detail: { name, params } }));
+}
+
 /** Forms that also count as a conversion of their own. */
 const conversions: Readonly<Record<string, string>> = {
   contact: "contact_submitted", inquiry: "enquiry_submitted", newsletter: "newsletter_signup_requested"
@@ -85,11 +92,19 @@ export function observePage(record: RecordEvent): void {
     const address = link ? linkAddress(link) : "";
     // Links to someone's account or cart can carry their name.
     if (address === null) return;
+    // A part of the page can name itself with data-link-area, to tell equal buttons apart.
+    const area = control.closest<HTMLElement>("[data-link-area]")?.dataset.linkArea;
     record("click", {
-      link_text: (control.textContent.trim() || control.getAttribute("aria-label") || "").replace(/\s+/g, " ").slice(0, 100),
-      link_url: address, outbound: String(Boolean(link?.host) && link?.host !== location.host)
+      link_text: (control.dataset.linkText || control.textContent.trim() || control.getAttribute("aria-label") || "").replace(/\s+/g, " ").slice(0, 100),
+      link_url: address, outbound: String(Boolean(link?.host) && link?.host !== location.host),
+      ...(area && { link_area: area })
     });
   }, { capture: true });
+
+  window.addEventListener(siteEvent, (event) => {
+    const { name, params } = (event as CustomEvent<{ name: string; params: EventParams }>).detail;
+    record(name, params);
+  });
 
   const started = new Set<string>();
   document.addEventListener("input", ({ target }) => {

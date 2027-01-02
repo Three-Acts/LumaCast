@@ -33,6 +33,10 @@
     "other": "{count} guides",
     "none": "No matches. Try a shorter phrase."
   },
+  "analytics": {
+    "title": "Analytics preferences",
+    "question": "Allow {service} to measure visits, scrolling, clicks and downloads on this website? What you type in the docs search is never included."
+  },
   "missing": {
     "title": "Page not found",
     "summary": "Find LumaCast downloads and documentation.",

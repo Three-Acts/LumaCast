@@ -3,6 +3,7 @@ import text from "../text/luma.json";
 import font from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "./theme.css";
 import Media from "./Media.astro";
+import Analytics from "./Analytics.astro";
 import { mediaUrl } from "./media-url";
 import { loadSite } from "./content";
 import { loadSiteSettings } from "../content/loaders";
@@ -111,7 +112,7 @@ const defaults =
       {text.shell.skip}
     </a>
     {!docs && <div class="sky"></div>}
-    <header class:list={["mast", !docs && "wrap"]}>
+    <header class:list={["mast", !docs && "wrap"]} data-link-area="header">
       <a class="brand" href="/">
         <Media icon name="logo" />
         {text.brand}
@@ -154,13 +155,14 @@ const defaults =
     <main id="main">
       <slot />
     </main>
-    <footer>
+    <footer data-link-area="footer">
       <div class="wrap">
         <span>© {new Date().getFullYear()} {text.brand}</span>
         <nav aria-label={text.shell.footer}>
           {links.map((l) => (
             <a href={l.path}>{l.title}</a>
           ))}
+          {import.meta.env.SITE_ANALYTICS && settings.analytics && <Analytics settings={settings.analytics} />}
         </nav>
       </div>
     </footer>

@@ -29,6 +29,18 @@ Every website records the same events, whichever provider it uses. The list is `
 
 A new form needs `data-form="its-name"` on its `<form>` and a call to `recordFormSubmit("its-name", honeypot)` after the platform accepts it. Forms from Source already have both.
 
+### Only on the LumaCast website
+
+`src/luma` adds these with `recordSiteEvent`. Source's reports don't read them, so look at them in Google Analytics.
+
+| Event | When | Details sent |
+| --- | --- | --- |
+| `file_download` | A visitor presses an installer link, on any page. Whether the download finished is unknown. | `installer_system`, `installer_version`, `app_name`, `file_name`, `file_extension`, `link_url` |
+| `tour_select` | A visitor chooses a workspace or point in the product tour. What plays by itself doesn't count. | `workspace`, `feature` |
+| `docs_search` | A search ends, by opening a guide or closing the search. The words are never sent. | `search_results`, `guide` |
+
+Each `click` there also has `link_area`, from the nearest `data-link-area`, because several buttons have the same words. Google's own download event misses `.dmg`, `.AppImage` and `.deb` files, so turn it off with the rest of Enhanced Measurement. LumaCast has no forms, so it remembers nothing about a visit in the browser.
+
 Source counts the forms themselves, so a form that analytics never hears of still counts. To explain the difference, each form also tells the platform whether this page was recorded: `recorded`, or why it wasn't.
 
 | Sent with a form | Why |
@@ -65,7 +77,7 @@ It travels in the `X-Visit-Source` header of `POST /forms/submit` and `POST /sho
 
 - **Plausible.** Allow browser connections to `https://plausible.io/api/event` if the site uses a content security policy. Events appear under their label, such as `Form submit`. Add the ones you need as goals. [Plausible Events API](https://plausible.io/docs/events-api)
 - **Google Analytics 4.** Use a dedicated tag without advertising destinations. Turn off Enhanced Measurement in the data stream, or page views, scrolls, clicks and forms are counted twice. Register the event-scoped custom dimensions `link_text` and `outbound` to see them in Google Analytics as well. Advertising consent is always denied. [Google tag privacy settings](https://developers.google.com/tag-platform/security/guides/privacy) · [Enhanced Measurement settings](https://support.google.com/analytics/answer/9216061)
-- **Google Tag Manager.** Enter the container ID. Each event is pushed to `dataLayer` under its own name with the details above, `page_location` and `page_referrer`. Add a GA4 event tag that sends the same parameters, triggered by a custom event that matches `page_view|scroll|click|form_.*|.*_submitted|newsletter_signup_requested`, and turn off automatic page views. The container loads only when tracking is allowed, with advertising consent denied. Whatever else the container loads is up to whoever manages it. [Data layer](https://developers.google.com/tag-platform/tag-manager/datalayer)
+- **Google Tag Manager.** Enter the container ID. Each event is pushed to `dataLayer` under its own name with the details above, `page_location` and `page_referrer`. Add a GA4 event tag that sends the same parameters, triggered by a custom event that matches `page_view|scroll|click|form_.*|.*_submitted|newsletter_signup_requested` (for LumaCast also `file_download|tour_select|docs_search`), and turn off automatic page views. The container loads only when tracking is allowed, with advertising consent denied. Whatever else the container loads is up to whoever manages it. [Data layer](https://developers.google.com/tag-platform/tag-manager/datalayer)
 - **Fathom.** Enter the site ID from Fathom. Its script loads from `https://cdn.usefathom.com` only after consent, with automatic tracking off. Allow that host for scripts, images and connections if the site uses a content security policy. The template sends a clean page address, but the script itself adds an external referrer and reads the page’s query string, including `name`, `q`, `s`, `keyword`, `ref`, `gclid` and `msclkid`. The template therefore sends nothing to Fathom while an address has any parameter other than the `utm_` campaign tags and the ad click tags `gclid`, `gad_source`, `gad_campaignid`, `gbraid`, `wbraid`, `msclkid` and `fbclid`. Ad visits are counted, and visits with any other parameter are not. It also sends a time-on-page request when a visitor leaves. Withdrawing consent sets Fathom’s own `blockFathomTracking` browser setting, which stops all of these. If browser storage is unavailable, that departure request can still be sent once. [Fathom script settings](https://usefathom.com/docs/script/script-advanced)
 
 After the first grant, withdrawing sets the Google tag’s measurement disable flag and queues a [consent update](https://developers.google.com/tag-platform/security/guides/consent) denying analytics storage. Granting again clears the flag and queues a granted update before the next event. Advertising consent stays denied. Plausible uses direct requests and has no loaded tag to reset. A local stub can verify the template’s commands and events. Verify actual provider storage and network behaviour separately for the deployed configuration.
