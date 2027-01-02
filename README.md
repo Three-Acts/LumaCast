@@ -1,6 +1,6 @@
 # LumaCast
 
-[Website](https://lumacast-tawny.vercel.app) · [Source](https://source.threeacts.dev/workspaces/three-acts/lumacast) · [Vercel](https://vercel.com/craig-chihururu/lumacast) · [Web checks](https://github.com/Three-Acts/LumaCast/actions/workflows/ci.yml)
+[Website](https://lumacast.psape.co.za) · [Source](https://source.threeacts.dev/workspaces/three-acts/lumacast) · [Vercel](https://vercel.com/craig-chihururu/lumacast) · [Web checks](https://github.com/Three-Acts/LumaCast/actions/workflows/ci.yml)
 
 The LumaCast website is a static Astro site with a React documentation search. The site's pages, theme and editorial model are in `src/luma`, and its own words are in `src/text/luma.json`. Astro selects this directory for workspace `three-acts` and site `lumacast`. Other site profiles use the Three Acts Web routes in `src/pages` for platform tests.
 

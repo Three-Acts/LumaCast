@@ -69,7 +69,7 @@ test(
     const config = {
       workspace: "three-acts",
       site: "lumacast",
-      siteUrl: "https://lumacast-tawny.vercel.app",
+      siteUrl: "https://lumacast.psape.co.za",
     };
     const marker = crypto.randomUUID();
     const collections = Object.fromEntries(
